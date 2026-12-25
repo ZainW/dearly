@@ -1,0 +1,883 @@
+/// Dearly's application state, messages, and update rules.
+namespace dearly
+
+pub const SCREEN_HOME: u8 = 0u8
+pub const SCREEN_SOLVE: u8 = 1u8
+pub const SCREEN_SUDOKU: u8 = 2u8
+
+pub const OVERLAY_NONE: u8 = 0u8
+pub const OVERLAY_HELP: u8 = 1u8
+pub const OVERLAY_LIBRARY: u8 = 2u8
+pub const OVERLAY_PAUSE: u8 = 3u8
+pub const OVERLAY_REVEAL: u8 = 4u8
+pub const OVERLAY_CLEAR: u8 = 5u8
+pub const OVERLAY_SOLVED: u8 = 6u8
+pub const OVERLAY_MENU: u8 = 7u8
+pub const OVERLAY_CLUES: u8 = 8u8
+pub const OVERLAY_REPLAY: u8 = 9u8
+
+/// `last_edit_ix` when Backspace and Check word should follow the cursor.
+pub const NO_EDIT: u64 = 999u64
+
+/// How long the completion confetti falls.
+pub const PARTY_MS: u32 = 2400u32
+/// How long the finished grid shows before the completion dialog covers it.
+pub const SOLVED_HOLD_MS: i64 = 720i64
+
+pub const TOAST_NEUTRAL: u8 = 0u8
+pub const TOAST_GOOD: u8 = 1u8
+pub const TOAST_WARN: u8 = 2u8
+
+@derive(Copy, Eq)
+pub enum Msg {
+    Boot,
+    /// The window changed size. Any message redraws, so this one has nothing else to do.
+    Resized,
+    /// The tab was hidden: stop the clock, but never resume it.
+    AutoPause,
+    GoHome,
+    OpenPuzzle { ix: u64 },
+    ReplayPuzzle { ix: u64 },
+    AskReplay,
+    ConfirmReplay,
+    /// Closes the completion dialog and leaves the finished grid on screen.
+    ViewSolved,
+    /// The finished grid has been seen: open the completion dialog.
+    ShowSolved { gen: u64 },
+    OpenLibrary,
+    OpenHelp,
+    OpenMenu,
+    OpenClues,
+    CloseOverlay,
+    Cell { ix: u8 },
+    Clue { ix: u16 },
+    Letter { ch: u8 },
+    Backspace,
+    Delete,
+    Left,
+    Right,
+    Up,
+    Down,
+    NextClue,
+    PrevClue,
+    ToggleDir,
+    ClueTab { tab: u8 },
+    CheckWord,
+    CheckAll,
+    AskReveal { scope: u8 },
+    ConfirmReveal,
+    AskClear,
+    ConfirmClear,
+    Pause,
+    Resume,
+    Tick { gen: u64 },
+    FlashEnd { gen: u64 },
+    ToastEnd { gen: u64 },
+    PartyTick { gen: u64 },
+    DismissToast,
+    /// The local date or hour may have changed while the page was open.
+    Today { day_key: u32, hour: u32 },
+    /// The system's reduced motion setting changed.
+    SetReduced { on: bool },
+    OpenSudoku,
+    SudokuCell { ix: u8 },
+    /// Writes a digit 1 to 9, or toggles its pencil mark while notes are on.
+    SudokuDigit { d: u8 },
+    SudokuErase,
+    SudokuNotes,
+    SudokuCheck,
+    SudokuReveal,
+}
+
+pub struct Model {
+    puzzles: Vec<Puzzle>,
+    games: Vec<Game>,
+    today_key: u32,
+    today_serial: i64,
+    hour: u32,
+    today_ix: u64,
+    /// Number of leading Large (15x15) puzzles used for the daily rotation.
+    daily_count: u64,
+    selected_ix: u64,
+    screen: u8,
+    overlay: u8,
+    overlay_return: u8,
+    pending_reveal: u8,
+    clue_tab: u8,
+    reduced: bool,
+    /// The main pointer is a finger, so the letter keys have to be on screen.
+    touch: bool,
+    toast: str,
+    toast_kind: u8,
+    /// The toast reports on letters, so changing one makes it out of date.
+    toast_check: bool,
+    toast_gen: u64,
+    flash_cells: [u8; 225],
+    flash_gen: u64,
+    /// Host time of the event being handled. Wasm has no clock of its own.
+    now_ns: u64,
+    party_start_ns: u64,
+    party_ms: u32,
+    party_gen: u64,
+    clock_gen: u64,
+    warned_full: bool,
+    solved_hold_gen: u64,
+    /// A puzzle was just finished and its completion dialog has not been shown yet.
+    pending_solved: bool,
+    /// The last square typed, until she moves the cursor herself. Else NO_EDIT.
+    last_edit_ix: u64,
+    last_edit_dir: u8,
+    sudoku_puzzle: SudokuPuzzle,
+    sudoku: SudokuGame,
+    /// The day `sudoku_puzzle` belongs to. It trails `today_serial` only while it is open.
+    sudoku_serial: i64,
+    /// Digits go in as pencil marks. Not saved.
+    sudoku_notes: bool,
+}
+
+pub fn Model.new(day_key: u32, hour: u32, reduced: bool, touch: bool) -> Model {
+    let ps = puzzles.build_all()
+    let gs: Vec<Game> = []
+    for i in 0..ps.len() { gs.push(new_game(ps[i])) }
+    let serial = day_serial(day_key)
+    // Large puzzles lead the bundle. The daily card cycles through those; minis and
+    // midis remain available any time in the library.
+    let large: u64 = 0u64
+    for i in 0..ps.len() { if ps[i].kind == "Large" { large += 1u64 } }
+    let daily_count = if large > 0u64 { large } else { ps.len() }
+    let today_ix = puzzle_for_serial(serial, daily_count)
+    let sudoku_puzzle = build_sudoku(sudoku_ix_for_serial(serial))
+    Model {
+        puzzles: move ps,
+        games: move gs,
+        today_key: day_key,
+        today_serial: serial,
+        hour,
+        today_ix,
+        daily_count,
+        selected_ix: today_ix,
+        screen: SCREEN_HOME,
+        overlay: OVERLAY_NONE,
+        overlay_return: OVERLAY_NONE,
+        pending_reveal: 0u8,
+        clue_tab: 0u8,
+        reduced,
+        touch,
+        toast: "",
+        toast_kind: TOAST_NEUTRAL,
+        toast_check: false,
+        toast_gen: 0u64,
+        flash_cells: [0u8; 225],
+        flash_gen: 0u64,
+        now_ns: 0u64,
+        party_start_ns: 0u64,
+        party_ms: PARTY_MS,
+        party_gen: 0u64,
+        clock_gen: 0u64,
+        warned_full: false,
+        solved_hold_gen: 0u64,
+        pending_solved: false,
+        last_edit_ix: NO_EDIT,
+        last_edit_dir: ACROSS,
+        sudoku_puzzle,
+        sudoku: new_sudoku_game(sudoku_puzzle),
+        sudoku_serial: serial,
+        sudoku_notes: false,
+    }
+}
+
+pub fn any_letters(g: Game) -> bool {
+    for i in 0..MAX_CELLS { if g.cells[i] != 0u8 { return true } }
+    false
+}
+
+pub fn archive_key(s: Model, offset: i64) -> u32 {
+    key_from_serial(s.today_serial - offset)
+}
+
+pub fn archive_ix(s: Model, offset: i64) -> u64 {
+    puzzle_for_serial(s.today_serial - offset, s.daily_count)
+}
+
+pub fn today_puzzle(s: Model) -> view Puzzle from { s } { s.puzzles[s.today_ix] }
+pub fn selected_puzzle(s: Model) -> view Puzzle from { s } { s.puzzles[s.selected_ix] }
+pub fn selected_game(s: Model) -> Game { s.games[s.selected_ix] }
+
+/// Whether the open screen is one with a game on it.
+pub fn playing(s: Model) -> bool { s.screen == SCREEN_SOLVE || s.screen == SCREEN_SUDOKU }
+
+/// Whether the game on the open screen has been solved.
+pub fn open_solved(s: Model) -> bool {
+    match s.screen {
+        SCREEN_SOLVE => s.games[s.selected_ix].solved
+        SCREEN_SUDOKU => s.sudoku.solved
+        _ => false
+    }
+}
+
+/// Whether the clock of the game on the open screen has been started.
+fn open_started(s: Model) -> bool {
+    match s.screen {
+        SCREEN_SOLVE => s.games[s.selected_ix].started
+        SCREEN_SUDOKU => s.sudoku.started
+        _ => false
+    }
+}
+
+/// Puts today's sudoku in place, from an empty grid.
+pub fn load_today_sudoku(mut s: Model) {
+    s.sudoku_puzzle = build_sudoku(sudoku_ix_for_serial(s.today_serial))
+    s.sudoku = new_sudoku_game(s.sudoku_puzzle)
+    s.sudoku_serial = s.today_serial
+    s.sudoku_notes = false
+}
+
+/// Moves on to today's sudoku if the day has changed. Progress on today's is kept.
+fn refresh_sudoku(mut s: Model) {
+    if s.sudoku_serial != s.today_serial { load_today_sudoku(mut s) }
+}
+
+fn set_toast(mut s: Model, text: str, kind: u8, mut cmds: ui.Cmds<Msg>) {
+    s.toast = text.clone()
+    s.toast_kind = kind
+    s.toast_check = false
+    s.toast_gen += 1u64
+    let gen = s.toast_gen
+    cmds.after(std.time.millis(4000), Msg.ToastEnd { gen })
+}
+
+/// A toast that is only true until the next edit.
+fn set_check_toast(mut s: Model, text: str, kind: u8, mut cmds: ui.Cmds<Msg>) {
+    set_toast(mut s, text, kind, mut cmds)
+    s.toast_check = true
+}
+
+fn clear_toast(mut s: Model) {
+    s.toast = ""
+    s.toast_check = false
+    s.toast_gen += 1u64
+}
+
+fn clear_flash(mut s: Model) {
+    s.flash_cells = [0u8; 225]
+    s.flash_gen += 1u64
+}
+
+/// Drops check results that the edit being made has put out of date.
+fn expire_check(mut s: Model) {
+    clear_flash(mut s)
+    if s.toast_check { clear_toast(mut s) }
+}
+
+fn forget_edit(mut s: Model) { s.last_edit_ix = NO_EDIT }
+
+/// Clears everything that belongs to the moment rather than the game: messages, marks in
+/// passing, the last edit, a completion dialog on its way, and confetti.
+pub fn settle(mut s: Model) {
+    clear_flash(mut s)
+    clear_toast(mut s)
+    forget_edit(mut s)
+    settle_party(mut s)
+    s.pending_reveal = 0u8
+    s.warned_full = false
+    s.solved_hold_gen += 1u64
+    s.pending_solved = false
+}
+
+/// If the cursor moved on by itself after the last letter, go back to that letter.
+fn return_to_edit(mut s: Model) -> bool {
+    let ix = s.last_edit_ix
+    if ix == NO_EDIT || ix == s.games[s.selected_ix].cursor.to_u64() { return false }
+    s.games[s.selected_ix].cursor = ix.to_u8()
+    s.games[s.selected_ix].dir = s.last_edit_dir
+    true
+}
+
+/// The entry Check word is about: the one just typed in, or else the one at the cursor.
+fn entry_to_check(s: Model, p: Puzzle, g: Game) -> i64 {
+    if s.last_edit_ix != NO_EDIT {
+        let slot = slot_of(p, s.last_edit_ix, s.last_edit_dir)
+        if slot >= 0i64 { return slot }
+    }
+    current_slot(p, g)
+}
+
+/// Starts a puzzle over from an empty grid.
+fn restart(mut s: Model, ix: u64) {
+    let p = s.puzzles[ix]
+    reset_game(p, mut s.games[ix])
+    s.selected_ix = ix
+    s.screen = SCREEN_SOLVE
+    s.overlay = OVERLAY_NONE
+    s.overlay_return = OVERLAY_NONE
+    s.clue_tab = 0u8
+    s.clock_gen += 1u64
+    settle(mut s)
+}
+
+/// Starts the open sudoku over from its givens.
+fn restart_sudoku(mut s: Model) {
+    s.sudoku = new_sudoku_game(s.sudoku_puzzle)
+    s.sudoku_notes = false
+    s.overlay = OVERLAY_NONE
+    s.overlay_return = OVERLAY_NONE
+    s.clock_gen += 1u64
+    settle(mut s)
+}
+
+fn go_home(mut s: Model) {
+    s.screen = SCREEN_HOME
+    s.overlay = OVERLAY_NONE
+    s.overlay_return = OVERLAY_NONE
+    s.clock_gen += 1u64
+    settle(mut s)
+    refresh_sudoku(mut s)
+}
+
+fn begin_timer(mut s: Model, mut cmds: ui.Cmds<Msg>) {
+    if !playing(s) || open_started(s) || open_solved(s) { return }
+    if s.screen == SCREEN_SUDOKU { s.sudoku.started = true } else { s.games[s.selected_ix].started = true }
+    s.clock_gen += 1u64
+    let gen = s.clock_gen
+    cmds.after(std.time.millis(1000), Msg.Tick { gen })
+}
+
+/// Shows the settled completion frame and drops any confetti tick still on its way.
+fn settle_party(mut s: Model) {
+    s.party_ms = PARTY_MS
+    s.party_gen += 1u64
+}
+
+/// Opens Help or the library, remembering a dialog that should still be there afterwards.
+fn open_over(mut s: Model, overlay: u8) {
+    if s.overlay == overlay { return }
+    if s.overlay == OVERLAY_SOLVED || s.overlay == OVERLAY_PAUSE {
+        s.overlay_return = s.overlay
+    } else if s.overlay != OVERLAY_HELP && s.overlay != OVERLAY_LIBRARY {
+        s.overlay_return = OVERLAY_NONE
+    }
+    settle_party(mut s)
+    s.overlay = overlay
+}
+
+fn pause(mut s: Model) {
+    if !playing(s) || s.overlay != OVERLAY_NONE || open_solved(s) { return }
+    s.overlay = OVERLAY_PAUSE
+    s.overlay_return = OVERLAY_NONE
+    s.clock_gen += 1u64
+}
+
+fn finish_puzzle(mut s: Model, mut cmds: ui.Cmds<Msg>) {
+    let g = s.games[s.selected_ix]
+    s.games[s.selected_ix].solved = true
+    s.games[s.selected_ix].assisted = g.reveals > 0u16
+    hold_solved(mut s, mut cmds)
+}
+
+fn finish_sudoku(mut s: Model, mut cmds: ui.Cmds<Msg>) {
+    s.sudoku.solved = true
+    s.sudoku.assisted = s.sudoku.reveals > 0u16
+    s.sudoku_notes = false
+    hold_solved(mut s, mut cmds)
+}
+
+/// Stops the clock and leaves the finished grid in view before its completion dialog.
+fn hold_solved(mut s: Model, mut cmds: ui.Cmds<Msg>) {
+    s.overlay = OVERLAY_NONE
+    s.overlay_return = OVERLAY_NONE
+    s.clock_gen += 1u64
+    settle(mut s)
+    s.pending_solved = true
+    let gen = s.solved_hold_gen
+    cmds.after(std.time.millis(SOLVED_HOLD_MS), Msg.ShowSolved { gen })
+}
+
+/// Opens the completion dialog if it is still owed and nothing is in its way.
+fn show_solved(mut s: Model, mut cmds: ui.Cmds<Msg>) {
+    if !s.pending_solved || s.overlay != OVERLAY_NONE { return }
+    s.pending_solved = false
+    if !open_solved(s) { return }
+    s.overlay = OVERLAY_SOLVED
+    s.overlay_return = OVERLAY_NONE
+    settle_party(mut s)
+    if !s.reduced {
+        s.party_ms = 0u32
+        s.party_start_ns = s.now_ns
+        let gen = s.party_gen
+        cmds.after(std.time.millis(16), Msg.PartyTick { gen })
+    }
+}
+
+fn after_edit(mut s: Model, mut cmds: ui.Cmds<Msg>) {
+    let p = s.puzzles[s.selected_ix]
+    let g = s.games[s.selected_ix]
+    if g.solved { return }
+    if is_complete(p, g) {
+        if is_correct(p, g) {
+            finish_puzzle(mut s, mut cmds)
+        } else if !s.warned_full {
+            s.warned_full = true
+            set_check_toast(mut s, "So close. A few squares need another look.", TOAST_WARN, mut cmds)
+        }
+    } else {
+        s.warned_full = false
+    }
+}
+
+fn after_sudoku_edit(mut s: Model, mut cmds: ui.Cmds<Msg>) {
+    if sudoku_filled(s.sudoku) < SUDOKU_CELLS {
+        s.warned_full = false
+    } else if sudoku_complete(s.sudoku_puzzle, s.sudoku) {
+        finish_sudoku(mut s, mut cmds)
+    } else if !s.warned_full {
+        s.warned_full = true
+        set_check_toast(mut s, "So close. Something needs another look.", TOAST_WARN, mut cmds)
+    }
+}
+
+/// Fills the selected sudoku square. A square that was already right is not help.
+fn reveal_sudoku_square(mut s: Model, mut cmds: ui.Cmds<Msg>) {
+    expire_check(mut s)
+    if !sudoku_reveal(s.sudoku_puzzle, mut s.sudoku) {
+        set_toast(mut s, "That one's already right.", TOAST_NEUTRAL, mut cmds)
+        return
+    }
+    begin_timer(mut s, mut cmds)
+    set_toast(mut s, "Square revealed.", TOAST_NEUTRAL, mut cmds)
+    after_sudoku_edit(mut s, mut cmds)
+}
+
+/// Whether the sudoku is open, unsolved, and not behind a dialog.
+fn sudoku_ready(s: Model) -> bool {
+    s.screen == SCREEN_SUDOKU && s.overlay == OVERLAY_NONE && !s.sudoku.solved
+}
+
+fn move_cursor(mut s: Model, dr: i64, dc: i64) {
+    if s.overlay != OVERLAY_NONE { return }
+    if s.screen == SCREEN_SUDOKU {
+        sudoku_move(mut s.sudoku, dr, dc)
+    } else if s.screen == SCREEN_SOLVE {
+        let p = s.puzzles[s.selected_ix]
+        forget_edit(mut s)
+        arrow(p, mut s.games[s.selected_ix], dr, dc)
+    }
+}
+
+fn schedule_resume(mut s: Model, mut cmds: ui.Cmds<Msg>) {
+    if open_started(s) && !open_solved(s) {
+        s.clock_gen += 1u64
+        let gen = s.clock_gen
+        cmds.after(std.time.millis(1000), Msg.Tick { gen })
+    }
+}
+
+pub fn on(mut s: Model, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
+    match msg {
+        Msg.Boot => schedule_resume(mut s, mut cmds),
+        Msg.Resized => {}
+        Msg.AutoPause => pause(mut s),
+        Msg.GoHome => go_home(mut s),
+        Msg.OpenPuzzle { ix } => {
+            if ix >= s.puzzles.len() { return move cmds }
+            s.selected_ix = ix
+            s.screen = SCREEN_SOLVE
+            s.overlay = OVERLAY_NONE
+            s.overlay_return = OVERLAY_NONE
+            s.clue_tab = 0u8
+            settle(mut s)
+            // A solved puzzle opens on its finished grid, to look at.
+            if s.games[ix].solved { s.clock_gen += 1u64 } else { schedule_resume(mut s, mut cmds) }
+        }
+        Msg.ReplayPuzzle { ix } => {
+            if ix >= s.puzzles.len() { return move cmds }
+            restart(mut s, ix)
+        }
+        Msg.AskReplay => {
+            if !open_solved(s) { return move cmds }
+            if s.overlay != OVERLAY_NONE && s.overlay != OVERLAY_SOLVED && s.overlay != OVERLAY_MENU { return move cmds }
+            // "Not yet" goes back to the completion dialog if that is where she asked.
+            s.overlay_return = if s.overlay == OVERLAY_SOLVED { OVERLAY_SOLVED } else { OVERLAY_NONE }
+            settle_party(mut s)
+            s.overlay = OVERLAY_REPLAY
+        }
+        Msg.ConfirmReplay => {
+            if s.overlay != OVERLAY_REPLAY { return move cmds }
+            if s.screen == SCREEN_SUDOKU { restart_sudoku(mut s) } else { restart(mut s, s.selected_ix) }
+        }
+        Msg.ViewSolved => {
+            if s.overlay == OVERLAY_SOLVED {
+                s.overlay = OVERLAY_NONE
+                s.overlay_return = OVERLAY_NONE
+                s.pending_solved = false
+                settle_party(mut s)
+            }
+        }
+        Msg.ShowSolved { gen } => {
+            // Behind another dialog it stays pending, and opens when that one closes.
+            if gen == s.solved_hold_gen { show_solved(mut s, mut cmds) }
+        }
+        Msg.OpenLibrary => {
+            // The library is crosswords only.
+            if s.screen != SCREEN_SUDOKU { open_over(mut s, OVERLAY_LIBRARY) }
+        }
+        Msg.OpenHelp => open_over(mut s, OVERLAY_HELP),
+        Msg.OpenMenu => {
+            if playing(s) && s.overlay == OVERLAY_NONE {
+                s.overlay = OVERLAY_MENU
+                s.overlay_return = OVERLAY_NONE
+            }
+        }
+        Msg.OpenClues => {
+            if s.screen == SCREEN_SOLVE && s.overlay == OVERLAY_NONE {
+                let g = s.games[s.selected_ix]
+                s.clue_tab = if g.dir == ACROSS { 0u8 } else { 1u8 }
+                s.overlay = OVERLAY_CLUES
+                s.overlay_return = OVERLAY_NONE
+            }
+        }
+        Msg.CloseOverlay => {
+            // Escape with nothing open must not cut the finished grid's moment short.
+            if s.overlay == OVERLAY_NONE { return move cmds }
+            match s.overlay {
+                OVERLAY_PAUSE => {
+                    s.overlay = OVERLAY_NONE
+                    schedule_resume(mut s, mut cmds)
+                }
+                OVERLAY_REVEAL => {
+                    s.overlay = OVERLAY_NONE
+                    s.pending_reveal = 0u8
+                }
+                OVERLAY_CLEAR => s.overlay = OVERLAY_NONE,
+                OVERLAY_SOLVED => go_home(mut s),
+                OVERLAY_HELP | OVERLAY_LIBRARY | OVERLAY_REPLAY => {
+                    s.overlay = s.overlay_return
+                    s.overlay_return = OVERLAY_NONE
+                }
+                OVERLAY_MENU | OVERLAY_CLUES => s.overlay = OVERLAY_NONE,
+                _ => {}
+            }
+            show_solved(mut s, mut cmds)
+        }
+        Msg.Cell { ix } => {
+            if s.overlay != OVERLAY_NONE || s.screen != SCREEN_SOLVE { return move cmds }
+            if s.games[s.selected_ix].solved { return move cmds }
+            let cell = ix.to_u64()
+            if cell >= MAX_CELLS { return move cmds }
+            let p = s.puzzles[s.selected_ix]
+            if p.solution[cell] == 0u8 { return move cmds }
+            forget_edit(mut s)
+            click_cell(p, mut s.games[s.selected_ix], cell)
+        }
+        Msg.Clue { ix } => {
+            if s.screen != SCREEN_SOLVE { return move cmds }
+            let slot = ix.to_u64()
+            if slot >= s.puzzles[s.selected_ix].slots.len() { return move cmds }
+            let p = s.puzzles[s.selected_ix]
+            forget_edit(mut s)
+            jump_to_slot(p, mut s.games[s.selected_ix], slot)
+            if s.overlay == OVERLAY_CLUES {
+                s.overlay = OVERLAY_NONE
+                show_solved(mut s, mut cmds)
+            }
+        }
+        Msg.Letter { ch } => {
+            if s.overlay != OVERLAY_NONE || s.screen != SCREEN_SOLVE { return move cmds }
+            if ch < 'A' || ch > 'Z' { return move cmds }
+            let g = s.games[s.selected_ix]
+            if g.solved { return move cmds }
+            begin_timer(mut s, mut cmds)
+            let p = s.puzzles[s.selected_ix]
+            expire_check(mut s)
+            s.last_edit_ix = g.cursor.to_u64()
+            s.last_edit_dir = if slot_of(p, g.cursor.to_u64(), g.dir) >= 0i64 { g.dir } else { 1u8 - g.dir }
+            type_letter(p, mut s.games[s.selected_ix], ch)
+            s.warned_full = false
+            after_edit(mut s, mut cmds)
+        }
+        Msg.Backspace => {
+            if s.overlay != OVERLAY_NONE || s.screen != SCREEN_SOLVE { return move cmds }
+            let g = s.games[s.selected_ix]
+            if g.solved || !g.started { return move cmds }
+            let p = s.puzzles[s.selected_ix]
+            expire_check(mut s)
+            // Undo the letter she just typed, not whatever is beside the square the cursor jumped to.
+            if return_to_edit(mut s) { delete_letter(mut s.games[s.selected_ix]) }
+            else { backspace(p, mut s.games[s.selected_ix]) }
+            forget_edit(mut s)
+            after_edit(mut s, mut cmds)
+        }
+        Msg.Delete => {
+            if s.overlay != OVERLAY_NONE || s.screen != SCREEN_SOLVE { return move cmds }
+            let g = s.games[s.selected_ix]
+            if g.solved || !g.started { return move cmds }
+            expire_check(mut s)
+            if g.cells[g.cursor.to_u64()] == 0u8 { return_to_edit(mut s) }
+            delete_letter(mut s.games[s.selected_ix])
+            forget_edit(mut s)
+            after_edit(mut s, mut cmds)
+        }
+        Msg.Left => move_cursor(mut s, 0i64, -1i64),
+        Msg.Right => move_cursor(mut s, 0i64, 1i64),
+        Msg.Up => move_cursor(mut s, -1i64, 0i64),
+        Msg.Down => move_cursor(mut s, 1i64, 0i64),
+        Msg.NextClue => {
+            if s.overlay != OVERLAY_NONE || s.screen != SCREEN_SOLVE { return move cmds }
+            let p = s.puzzles[s.selected_ix]
+            let g = s.games[s.selected_ix]
+            let nxt = adjacent_slot(p, current_slot(p, g), true)
+            forget_edit(mut s)
+            jump_to_slot(p, mut s.games[s.selected_ix], nxt)
+        }
+        Msg.PrevClue => {
+            if s.overlay != OVERLAY_NONE || s.screen != SCREEN_SOLVE { return move cmds }
+            let p = s.puzzles[s.selected_ix]
+            let g = s.games[s.selected_ix]
+            let prev = adjacent_slot(p, current_slot(p, g), false)
+            forget_edit(mut s)
+            jump_to_slot(p, mut s.games[s.selected_ix], prev)
+        }
+        Msg.ToggleDir => {
+            if s.overlay != OVERLAY_NONE || s.screen != SCREEN_SOLVE { return move cmds }
+            let p = s.puzzles[s.selected_ix]
+            let g = s.games[s.selected_ix]
+            let c = g.cursor.to_u64()
+            forget_edit(mut s)
+            if slot_of(p, c, 1u8 - g.dir) >= 0i64 { s.games[s.selected_ix].dir = 1u8 - g.dir }
+        }
+        Msg.ClueTab { tab } => {
+            if s.screen == SCREEN_SOLVE { s.clue_tab = if tab == 0u8 { 0u8 } else { 1u8 } }
+        }
+        Msg.CheckWord => {
+            if s.screen != SCREEN_SOLVE { return move cmds }
+            if s.overlay != OVERLAY_NONE && s.overlay != OVERLAY_MENU { return move cmds }
+            let g = s.games[s.selected_ix]
+            if g.solved { return move cmds }
+            let p = s.puzzles[s.selected_ix]
+            let slot = entry_to_check(s, p, g)
+            if slot < 0i64 { return move cmds }
+            s.overlay = OVERLAY_NONE
+            let flash: [u8; 225] = [0u8; 225]
+            let (wrong_n, right_n) = check_slot(p, mut s.games[s.selected_ix], slot.to_u64(), mut flash)
+            if wrong_n + right_n == 0u64 {
+                clear_flash(mut s)
+                set_check_toast(mut s, "Nothing to check yet.", TOAST_NEUTRAL, mut cmds)
+                return move cmds
+            }
+            if g.checks < MAX_COUNT { s.games[s.selected_ix].checks += 1u16 }
+            s.flash_cells = flash
+            s.flash_gen += 1u64
+            let gen = s.flash_gen
+            cmds.after(std.time.millis(720), Msg.FlashEnd { gen })
+            let name = slot_name(p, slot.to_u64())
+            if wrong_n > 0u64 {
+                let text = if wrong_n == 1u64 { "${name}: one letter needs another look." } else { "${name}: ${wrong_n} letters need another look." }
+                set_check_toast(mut s, text, TOAST_WARN, mut cmds)
+            } else if slot_is_filled(p, g, slot.to_u64()) {
+                set_check_toast(mut s, "${name} is looking good.", TOAST_GOOD, mut cmds)
+            } else {
+                set_check_toast(mut s, "${name}: no wrong letters so far.", TOAST_NEUTRAL, mut cmds)
+            }
+        }
+        Msg.CheckAll => {
+            if s.screen != SCREEN_SOLVE { return move cmds }
+            if s.overlay != OVERLAY_NONE && s.overlay != OVERLAY_MENU { return move cmds }
+            let g = s.games[s.selected_ix]
+            if g.solved { return move cmds }
+            s.overlay = OVERLAY_NONE
+            let p = s.puzzles[s.selected_ix]
+            let flash: [u8; 225] = [0u8; 225]
+            let (wrong_n, right_n) = check_all(p, mut s.games[s.selected_ix], mut flash)
+            if wrong_n + right_n == 0u64 {
+                clear_flash(mut s)
+                set_check_toast(mut s, "Nothing to check yet.", TOAST_NEUTRAL, mut cmds)
+                return move cmds
+            }
+            if g.checks < MAX_COUNT { s.games[s.selected_ix].checks += 1u16 }
+            s.flash_cells = flash
+            s.flash_gen += 1u64
+            let gen = s.flash_gen
+            cmds.after(std.time.millis(720), Msg.FlashEnd { gen })
+            if wrong_n > 0u64 {
+                let text = if wrong_n == 1u64 { "One square needs another look." } else { "${wrong_n} squares need another look." }
+                set_check_toast(mut s, text, TOAST_WARN, mut cmds)
+            } else {
+                set_check_toast(mut s, "No wrong letters so far. Keep going.", TOAST_GOOD, mut cmds)
+            }
+        }
+        Msg.AskReveal { scope } => {
+            if !playing(s) || open_solved(s) { return move cmds }
+            if s.overlay != OVERLAY_NONE && s.overlay != OVERLAY_MENU { return move cmds }
+            let g = s.games[s.selected_ix]
+            if s.screen == SCREEN_SUDOKU {
+                // One square at a time is the only help a sudoku gives.
+                if scope != 1u8 { return move cmds }
+                s.pending_reveal = 1u8
+            } else if scope == 1u8 {
+                let p = s.puzzles[s.selected_ix]
+                if current_slot(p, g) < 0i64 { return move cmds }
+                s.pending_reveal = 1u8
+            } else {
+                s.pending_reveal = 2u8
+            }
+            s.overlay = OVERLAY_REVEAL
+        }
+        Msg.ConfirmReveal => {
+            if s.overlay != OVERLAY_REVEAL { return move cmds }
+            if s.screen == SCREEN_SUDOKU {
+                s.overlay = OVERLAY_NONE
+                s.pending_reveal = 0u8
+                if !s.sudoku.solved { reveal_sudoku_square(mut s, mut cmds) }
+                return move cmds
+            }
+            let p = s.puzzles[s.selected_ix]
+            let scope = s.pending_reveal
+            let g0 = s.games[s.selected_ix]
+            if g0.solved { s.overlay = OVERLAY_NONE; s.pending_reveal = 0u8; return move cmds }
+            begin_timer(mut s, mut cmds)
+            let supplied: u64 = 0u64
+            if scope == 1u8 {
+                // The highlighted word, which is the one the question was about.
+                let slot = current_slot(p, g0)
+                if slot >= 0i64 {
+                    supplied = reveal_slot(p, mut s.games[s.selected_ix], slot.to_u64())
+                    leave_slot(p, mut s.games[s.selected_ix], slot.to_u64())
+                }
+            } else {
+                supplied = reveal_all(p, mut s.games[s.selected_ix])
+            }
+            // Revealing a word that was already right is not help.
+            if supplied > 0u64 {
+                if s.games[s.selected_ix].reveals < MAX_COUNT { s.games[s.selected_ix].reveals += 1u16 }
+                s.games[s.selected_ix].assisted = true
+            }
+            s.overlay = OVERLAY_NONE
+            settle(mut s)
+            let g = s.games[s.selected_ix]
+            if is_complete(p, g) && is_correct(p, g) {
+                finish_puzzle(mut s, mut cmds)
+            } else {
+                set_toast(mut s, if supplied > 0u64 { "Word revealed." } else { "You already had that one." }, TOAST_NEUTRAL, mut cmds)
+            }
+        }
+        Msg.AskClear => {
+            if !playing(s) { return move cmds }
+            if s.overlay != OVERLAY_NONE && s.overlay != OVERLAY_MENU { return move cmds }
+            s.overlay = OVERLAY_CLEAR
+        }
+        Msg.ConfirmClear => {
+            if s.overlay != OVERLAY_CLEAR { return move cmds }
+            if s.screen == SCREEN_SUDOKU {
+                restart_sudoku(mut s)
+                set_toast(mut s, "Fresh sudoku. Take two.", TOAST_NEUTRAL, mut cmds)
+            } else {
+                restart(mut s, s.selected_ix)
+                set_toast(mut s, "Fresh grid. Take two.", TOAST_NEUTRAL, mut cmds)
+            }
+        }
+        Msg.Pause => {
+            if s.overlay == OVERLAY_PAUSE {
+                s.overlay = OVERLAY_NONE
+                schedule_resume(mut s, mut cmds)
+            } else {
+                pause(mut s)
+            }
+        }
+        Msg.Resume => {
+            if s.overlay == OVERLAY_PAUSE {
+                s.overlay = OVERLAY_NONE
+                schedule_resume(mut s, mut cmds)
+            }
+        }
+        Msg.Tick { gen } => {
+            if gen == s.clock_gen && open_started(s) && !open_solved(s) {
+                // The clock waits behind every dialog, not only Pause.
+                if s.overlay == OVERLAY_NONE {
+                    if s.screen == SCREEN_SUDOKU { s.sudoku.elapsed_ms += 1000u64 }
+                    else { s.games[s.selected_ix].elapsed_ms += 1000u64 }
+                }
+                cmds.after(std.time.millis(1000), Msg.Tick { gen })
+            }
+        }
+        Msg.FlashEnd { gen } => {
+            if gen == s.flash_gen { s.flash_cells = [0u8; 225] }
+        }
+        Msg.ToastEnd { gen } => {
+            if gen == s.toast_gen { clear_toast(mut s) }
+        }
+        Msg.DismissToast => clear_toast(mut s),
+        Msg.Today { day_key, hour } => {
+            // Only the calendar moves. An open puzzle stays open.
+            s.today_key = day_key
+            s.hour = hour
+            s.today_serial = day_serial(day_key)
+            s.today_ix = puzzle_for_serial(s.today_serial, s.daily_count)
+            if s.screen != SCREEN_SUDOKU { refresh_sudoku(mut s) }
+        }
+        Msg.SetReduced { on } => {
+            s.reduced = on
+            if on { settle_party(mut s) }
+        }
+        Msg.PartyTick { gen } => {
+            if gen == s.party_gen && s.party_ms < PARTY_MS {
+                // Real elapsed time, so a slow device drops frames instead of playing in slow motion.
+                let elapsed = std.u64.saturating_sub(s.now_ns, s.party_start_ns) / 1_000_000u64
+                s.party_ms = std.num.min<u64>(elapsed, PARTY_MS.to_u64()).to_u32()
+                if s.party_ms < PARTY_MS {
+                    cmds.after(std.time.millis(16), Msg.PartyTick { gen })
+                }
+            }
+        }
+        Msg.OpenSudoku => {
+            refresh_sudoku(mut s)
+            s.screen = SCREEN_SUDOKU
+            s.overlay = OVERLAY_NONE
+            s.overlay_return = OVERLAY_NONE
+            s.clock_gen += 1u64
+            settle(mut s)
+            schedule_resume(mut s, mut cmds)
+        }
+        Msg.SudokuCell { ix } => {
+            if s.screen != SCREEN_SUDOKU || s.overlay != OVERLAY_NONE { return move cmds }
+            if ix.to_u64() < SUDOKU_CELLS { s.sudoku.cursor = ix }
+        }
+        Msg.SudokuDigit { d } => {
+            if !sudoku_ready(s) { return move cmds }
+            if !sudoku_enter(s.sudoku_puzzle, mut s.sudoku, d, s.sudoku_notes) { return move cmds }
+            begin_timer(mut s, mut cmds)
+            // Pencil marks change no digit, so what the last check said still holds.
+            if s.sudoku_notes { return move cmds }
+            expire_check(mut s)
+            after_sudoku_edit(mut s, mut cmds)
+        }
+        Msg.SudokuErase => {
+            if !sudoku_ready(s) { return move cmds }
+            if !sudoku_erase(s.sudoku_puzzle, mut s.sudoku) { return move cmds }
+            expire_check(mut s)
+            after_sudoku_edit(mut s, mut cmds)
+        }
+        Msg.SudokuNotes => {
+            if sudoku_ready(s) { s.sudoku_notes = !s.sudoku_notes }
+        }
+        Msg.SudokuCheck => {
+            if s.screen != SCREEN_SUDOKU || s.sudoku.solved { return move cmds }
+            if s.overlay != OVERLAY_NONE && s.overlay != OVERLAY_MENU { return move cmds }
+            s.overlay = OVERLAY_NONE
+            let (wrong_n, filled) = sudoku_check(s.sudoku_puzzle, mut s.sudoku)
+            if filled == 0u64 {
+                set_check_toast(mut s, "Nothing to check yet.", TOAST_NEUTRAL, mut cmds)
+                return move cmds
+            }
+            if s.sudoku.checks < MAX_COUNT { s.sudoku.checks += 1u16 }
+            if wrong_n == 0u64 {
+                set_check_toast(mut s, "No mistakes so far.", TOAST_GOOD, mut cmds)
+            } else {
+                let text = if wrong_n == 1u64 { "One square needs another look." } else { "${wrong_n} squares need another look." }
+                set_check_toast(mut s, text, TOAST_WARN, mut cmds)
+            }
+        }
+        Msg.SudokuReveal => {
+            if sudoku_ready(s) { reveal_sudoku_square(mut s, mut cmds) }
+        }
+    }
+    move cmds
+}

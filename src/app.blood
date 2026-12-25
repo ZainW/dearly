@@ -1,0 +1,82 @@
+/// Dearly's root view and keyboard bindings.
+namespace dearly
+
+fn bind_keys(s: Model, mut v: ui.View<Msg>) {
+    // Hotkeys are messages from the web host, not from the keyboard.
+    v.key(ui.KeyIn.Hotkey { id: 97u32 }, ui.Mods {}, Msg.AutoPause)
+    v.key(ui.KeyIn.Hotkey { id: 98u32 }, ui.Mods {}, Msg.Resized)
+    v.key(ui.KeyIn.Hotkey { id: 99u32 }, ui.Mods {}, Msg.Boot)
+    v.key(ui.KeyIn.Escape, ui.Mods {}, Msg.CloseOverlay)
+    v.key(ui.KeyIn.F { n: 1u8 }, ui.Mods {}, Msg.OpenHelp)
+    v.key(ui.KeyIn.F { n: 4u8 }, ui.Mods {}, Msg.Pause)
+    // F3, F5 and F6 stay with the browser. "?" and "." may need Shift, depending on the layout.
+    for mods in [ui.Mods {}, ui.Mods { shift: true }] {
+        v.key(ui.KeyIn.Char { ch: '?' }, mods, Msg.OpenHelp)
+        v.key(ui.KeyIn.Char { ch: '.' }, mods, Msg.OpenMenu)
+    }
+    if s.screen == SCREEN_SUDOKU { bind_sudoku_keys(s, mut v) }
+    if s.screen != SCREEN_SOLVE { return }
+    v.key(ui.KeyIn.F { n: 2u8 }, ui.Mods {}, Msg.CheckWord)
+    // A-Z: lowercase, uppercase (Caps Lock), and Shift+uppercase all type the same letter.
+    for i in 0..26u64 {
+        let lo = 'a' + i.to_u32()
+        let hi = 'A' + i.to_u32()
+        v.key(ui.KeyIn.Char { ch: lo }, ui.Mods {}, Msg.Letter { ch: hi.to_u8() })
+        v.key(ui.KeyIn.Char { ch: hi }, ui.Mods {}, Msg.Letter { ch: hi.to_u8() })
+        v.key(ui.KeyIn.Char { ch: hi }, ui.Mods { shift: true }, Msg.Letter { ch: hi.to_u8() })
+    }
+    v.key(ui.KeyIn.Backspace, ui.Mods {}, Msg.Backspace)
+    v.key(ui.KeyIn.Delete, ui.Mods {}, Msg.Delete)
+    // While a dialog is open, Tab, arrows, Space and Enter belong to its buttons.
+    if s.overlay != OVERLAY_NONE { return }
+    v.key(ui.KeyIn.Left, ui.Mods {}, Msg.Left)
+    v.key(ui.KeyIn.Right, ui.Mods {}, Msg.Right)
+    v.key(ui.KeyIn.Up, ui.Mods {}, Msg.Up)
+    v.key(ui.KeyIn.Down, ui.Mods {}, Msg.Down)
+    v.key(ui.KeyIn.Tab, ui.Mods {}, Msg.NextClue)
+    v.key(ui.KeyIn.Tab, ui.Mods { shift: true }, Msg.PrevClue)
+    v.key(ui.KeyIn.Enter, ui.Mods {}, Msg.NextClue)
+    v.key(ui.KeyIn.Enter, ui.Mods { shift: true }, Msg.PrevClue)
+    v.key(ui.KeyIn.Space, ui.Mods {}, Msg.ToggleDir)
+}
+
+fn bind_sudoku_keys(s: Model, mut v: ui.View<Msg>) {
+    v.key(ui.KeyIn.F { n: 2u8 }, ui.Mods {}, Msg.SudokuCheck)
+    // While a dialog is open, every other key belongs to it.
+    if s.overlay != OVERLAY_NONE { return }
+    for i in 0..9u64 {
+        let key = ui.KeyIn.Char { ch: '1' + i.to_u32() }
+        let d = i.to_u8() + 1u8
+        // Some layouts need Shift for digits.
+        v.key(key, ui.Mods {}, Msg.SudokuDigit { d })
+        v.key(key, ui.Mods { shift: true }, Msg.SudokuDigit { d })
+    }
+    v.key(ui.KeyIn.Char { ch: 'n' }, ui.Mods {}, Msg.SudokuNotes)
+    v.key(ui.KeyIn.Char { ch: 'N' }, ui.Mods {}, Msg.SudokuNotes)
+    v.key(ui.KeyIn.Char { ch: 'N' }, ui.Mods { shift: true }, Msg.SudokuNotes)
+    v.key(ui.KeyIn.Backspace, ui.Mods {}, Msg.SudokuErase)
+    v.key(ui.KeyIn.Delete, ui.Mods {}, Msg.SudokuErase)
+    v.key(ui.KeyIn.Left, ui.Mods {}, Msg.Left)
+    v.key(ui.KeyIn.Right, ui.Mods {}, Msg.Right)
+    v.key(ui.KeyIn.Up, ui.Mods {}, Msg.Up)
+    v.key(ui.KeyIn.Down, ui.Mods {}, Msg.Down)
+}
+
+pub fn draw(s: Model, mut v: ui.View<Msg>) {
+    let vp = v.vp()
+    let w = vp.w
+    let h = vp.h
+    bind_keys(s, mut v)
+    let root = v.style(ui.Style { bg: .Some(solid(PAPER)) })
+    v.stack("root", ui.Box { w: .Fill, h: .Fill, style: root }, |mut v| {
+        if s.screen == SCREEN_HOME {
+            draw_home(s, mut v, w, h)
+        } else if s.screen == SCREEN_SUDOKU {
+            draw_sudoku(s, mut v, w, h)
+        } else {
+            draw_solve(s, mut v, w, h)
+        }
+        draw_toast(s, mut v, w, h)
+        draw_overlays(s, mut v, w, h)
+    })
+}

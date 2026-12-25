@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#F3EDE2">
+  <meta name="color-scheme" content="only light">
+  <meta name="description" content="Dearly — a little puzzle page, just for you.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Dearly</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="surface.wasm" as="fetch" type="application/wasm" crossorigin>
+  <link rel="modulepreload" href="host.js">
+  <link rel="modulepreload" href="abi.js">
+  <link rel="modulepreload" href="editor.js">
+  <link rel="modulepreload" href="window.js">
+  <link rel="modulepreload" href="render.js">
+  <link rel="modulepreload" href="trap.js">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <div id="surface" data-height="auto" data-capture-scroll="true" role="application" aria-label="Dearly puzzle page">
+      <canvas id="back" aria-hidden="true"></canvas>
+      <canvas id="labels" aria-hidden="true"></canvas>
+      <div id="access"></div>
+    </div>
+  </main>
+  <div id="loading" aria-hidden="true">
+    <div class="loading-mark">Dearly<span>•</span></div>
+    <p>Setting the table…</p>
+  </div>
+  <div id="fatal" role="alert" hidden>
+    <h1 id="fatal-title">That didn’t load.</h1>
+    <p id="fatal-text">Refresh to try again.</p>
+    <button id="fatal-retry" type="button">Try again</button>
+  </div>
+  <div id="storage-warning" role="status" hidden>This tab can’t save. Keep it open while you play.</div>
+  <noscript>Dearly needs JavaScript to run.</noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+/// Thin Wasm export wrapper binding Dearly's Model/Msg to ui.web.Surface.
+namespace preview
+
+struct State {
+    model: dearly.Model
+    surface: ui.web.Surface<dearly.Msg>
+}
+
+@export("open_surface")
+pub fn open_surface(width: f32, height: f32, reduced: bool, day_key: u32, hour: u32, touch: bool) -> u64 {
+    std.hot.box_new<State>(State {
+        model: dearly.Model.new(day_key, hour, reduced, touch)
+        surface: ui.web.Surface.open<dearly.Msg>(width, height, reduced)
+    })
+}
+
+@export("close_surface")
+pub fn close_surface(handle: u64) -> bool {
+    std.hot.try_box_drop<State>(handle)
+}
+
+/// Tells the model the local date and hour. The host steps the surface afterwards to show it.
+@export("dearly_set_today")
+pub fn set_today(handle: u64, day_key: u32, hour: u32) -> bool {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return false }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let cmds: ui.Cmds<dearly.Msg> = ui.Cmds.new<dearly.Msg>()
+    cmds = dearly.on(mut s.model, dearly.Msg.Today { day_key, hour }, move cmds)
+    cmds.is_empty()
+}
+
+/// Follows a change to the system's reduced motion setting, in the model and in the window.
+@export("dearly_set_reduced")
+pub fn set_reduced(handle: u64, reduced: bool) -> bool {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return false }
+    defer { std.hot.box_put<State>(handle, move s) }
+    s.surface.win.prefer(if reduced { .Reduced } else { .Full })
+    let cmds: ui.Cmds<dearly.Msg> = ui.Cmds.new<dearly.Msg>()
+    cmds = dearly.on(mut s.model, dearly.Msg.SetReduced { on: reduced }, move cmds)
+    cmds.is_empty()
+}
+
+@export("step_surface")
+pub fn step_surface(
+    handle: u64, now_ns: u64, kind: u32, mods: u32, a: i32, b: i32, mut header: [u32],
+) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    s.model.now_ns = now_ns
+    let h = s.surface.step_with(mut s.model, now_ns, kind, mods, a, b, dearly.draw, dearly.on)
+    ui.web.write_header(h, mut header)
+}
+
+@export("edit_surface")
+pub fn edit_surface(
+    handle: u64, id: u64, time_ns: u64, basis: u64, command: u32, anchor: u32, caret: u32, data: [u8],
+) -> bool {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return false }
+    defer { std.hot.box_put<State>(handle, move s) }
+    s.model.now_ns = time_ns
+    s.surface.edit_with(mut s.model, id, time_ns, basis, command, anchor, caret, data, dearly.draw, dearly.on)
+}
+
+@export("read_surface_text")
+pub fn read_surface_text(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_text(mut out[0u64..len])
+}
+
+@export("read_surface_quads")
+pub fn read_surface_quads(handle: u64, mut out: [ui.engine.QuadInst]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_quads(mut out[0u64..len])
+}
+
+@export("read_surface_tris")
+pub fn read_surface_tris(handle: u64, mut out: [ui.engine.TriInst]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_tris(mut out[0u64..len])
+}
+
+@export("read_surface_icons")
+pub fn read_surface_icons(handle: u64, mut out: [ui.engine.IconRun]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_icons(mut out[0u64..len])
+}
+
+@export("read_surface_runs")
+pub fn read_surface_runs(handle: u64, mut out: [ui.engine.TextRun]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_runs(mut out[0u64..len])
+}
+
+@export("read_surface_glyphs")
+pub fn read_surface_glyphs(handle: u64, mut out: [ui.engine.GlyphInst]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_glyphs(mut out[0u64..len])
+}
+
+@export("read_surface_strokes")
+pub fn read_surface_strokes(handle: u64, mut out: [ui.engine.StrokeInst]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_strokes(mut out[0u64..len])
+}
+
+@export("read_surface_images")
+pub fn read_surface_images(handle: u64, mut out: [ui.engine.ImageInst]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_images(mut out[0u64..len])
+}
+
+@export("read_surface_clips")
+pub fn read_surface_clips(handle: u64, mut out: [ui.engine.ClipRect]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_clips(mut out[0u64..len])
+}
+
+@export("read_surface_controls")
+pub fn read_surface_controls(handle: u64, mut out: [ui.engine.A11yNode]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_controls(mut out[0u64..len])
+}
+
+@export("read_surface_names")
+pub fn read_surface_names(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_names(mut out[0u64..len])
+}
+
+@export("read_surface_surfaces")
+pub fn read_surface_surfaces(handle: u64, mut out: [ui.web.SurfaceWire]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let len = out.len()
+    s.surface.copy_surfaces(mut out[0u64..len])
+}
+
+// ---------------------------------------------------------------------------
+// Save / restore. The save holds only player progress; puzzles stay in the binary.
+// ---------------------------------------------------------------------------
+
+/// Version 4 is version 3 with a sudoku block after the crossword games.
+priv const SAVE_VERSION: u8 = 4u8
+priv const SAVE_VERSION_NO_SUDOKU: u8 = 3u8
+priv const SAVE_HEADER: u64 = 9u64
+priv const SAVE_GAME: u64 = 690u64
+priv const SAVE_SUDOKU: u64 = 427u64
+
+fn put_u16(mut out: [u8], pos: u64, v: u16) {
+    out[pos] = (v & 255u16).to_u8()
+    out[pos + 1u64] = ((v >> 8u16) & 255u16).to_u8()
+}
+
+fn put_u64(mut out: [u8], pos: u64, v: u64) {
+    for i in 0..8u64 { out[pos + i] = ((v >> (i * 8u64).to_u32()) & 255u64).to_u8() }
+}
+
+fn get_u16(data: [u8], pos: u64) -> u16 {
+    data[pos].to_u16() | (data[pos + 1u64].to_u16() << 8u16)
+}
+
+fn get_u64(data: [u8], pos: u64) -> u64 {
+    let v: u64 = 0u64
+    for i in 0..8u64 { v |= data[pos + i].to_u64() << (i * 8u64).to_u32() }
+    v
+}
+
+/// flags 0, elapsed 1, checks 9, reveals 11, cursor 13, day serial 14, cells 22,
+/// notes 103 (u16 each), revealed 265, wrong 346.
+fn put_sudoku(mut out: [u8], b: u64, g: dearly.SudokuGame, serial: i64) {
+    out[b] = (if g.started { 1u8 } else { 0u8 }) | (if g.solved { 2u8 } else { 0u8 }) | (if g.assisted { 4u8 } else { 0u8 })
+    put_u64(mut out, b + 1u64, g.elapsed_ms)
+    put_u16(mut out, b + 9u64, g.checks)
+    put_u16(mut out, b + 11u64, g.reveals)
+    out[b + 13u64] = g.cursor
+    put_u64(mut out, b + 14u64, serial.to_u64())
+    for c in 0..81u64 {
+        out[b + 22u64 + c] = g.cells[c]
+        put_u16(mut out, b + 103u64 + c * 2u64, g.notes[c])
+        out[b + 265u64 + c] = g.revealed[c]
+        out[b + 346u64 + c] = g.wrong[c]
+    }
+}
+
+fn get_sudoku(data: [u8], b: u64) -> dearly.SudokuGame {
+    let flags = data[b]
+    let g = dearly.SudokuGame {}
+    g.started = (flags & 1u8) != 0u8
+    g.solved = (flags & 2u8) != 0u8
+    g.assisted = (flags & 4u8) != 0u8
+    g.elapsed_ms = get_u64(data, b + 1u64)
+    g.checks = get_u16(data, b + 9u64)
+    g.reveals = get_u16(data, b + 11u64)
+    g.cursor = data[b + 13u64]
+    for c in 0..81u64 {
+        g.cells[c] = data[b + 22u64 + c]
+        g.notes[c] = get_u16(data, b + 103u64 + c * 2u64)
+        g.revealed[c] = data[b + 265u64 + c]
+        g.wrong[c] = data[b + 346u64 + c]
+    }
+    g
+}
+
+@export("dearly_save_state")
+pub fn save_state(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return 0u32 }
+    defer { std.hot.box_put<State>(handle, move s) }
+    let m = s.model
+    let count = m.games.len()
+    let sudoku_at = SAVE_HEADER + count * SAVE_GAME
+    let needed = sudoku_at + SAVE_SUDOKU
+    if out.len() < needed { return 0u32 }
+    out[0u64] = 68u8
+    out[1u64] = 82u8
+    out[2u64] = 76u8
+    out[3u64] = 89u8
+    out[4u64] = SAVE_VERSION
+    out[5u64] = count.to_u8()
+    out[6u64] = m.screen
+    out[7u64] = m.selected_ix.to_u8()
+    out[8u64] = m.clue_tab
+    for i in 0..count {
+        let g = m.games[i]
+        let b = SAVE_HEADER + i * SAVE_GAME
+        let flags: u8 = (if g.started { 1u8 } else { 0u8 }) | (if g.solved { 2u8 } else { 0u8 }) | (if g.assisted { 4u8 } else { 0u8 })
+        out[b] = flags
+        put_u64(mut out, b + 1u64, g.elapsed_ms)
+        put_u16(mut out, b + 9u64, g.checks)
+        put_u16(mut out, b + 11u64, g.reveals)
+        out[b + 13u64] = g.cursor
+        out[b + 14u64] = g.dir
+        for c in 0..225u64 {
+            out[b + 15u64 + c] = g.cells[c]
+            out[b + 240u64 + c] = g.revealed[c]
+            out[b + 465u64 + c] = g.wrong[c]
+        }
+    }
+    put_sudoku(mut out, sudoku_at, m.sudoku, m.sudoku_serial)
+    needed.to_u32()
+}
+
+@export("dearly_load_state")
+pub fn load_state(handle: u64, data: [u8]) -> bool {
+    let .Some(s) = std.hot.try_box_take<State>(handle) else { return false }
+    defer { std.hot.box_put<State>(handle, move s) }
+    if data.len() < SAVE_HEADER { return false }
+    if data[0u64] != 68u8 || data[1u64] != 82u8 || data[2u64] != 76u8 || data[3u64] != 89u8 { return false }
+    if data[4u64] != SAVE_VERSION && data[4u64] != SAVE_VERSION_NO_SUDOKU { return false }
+    let count = data[5u64].to_u64()
+    if count != s.model.games.len() { return false }
+    if data.len() < SAVE_HEADER + count * SAVE_GAME { return false }
+    let selected = data[7u64].to_u64()
+    if selected >= count { return false }
+    for i in 0..count {
+        let b = SAVE_HEADER + i * SAVE_GAME
+        let flags = data[b]
+        let g = s.model.games[i]
+        g.started = (flags & 1u8) != 0u8
+        g.solved = (flags & 2u8) != 0u8
+        g.assisted = (flags & 4u8) != 0u8
+        g.elapsed_ms = get_u64(data, b + 1u64)
+        g.checks = get_u16(data, b + 9u64)
+        g.reveals = get_u16(data, b + 11u64)
+        g.cursor = data[b + 13u64]
+        g.dir = data[b + 14u64]
+        for c in 0..225u64 {
+            g.cells[c] = data[b + 15u64 + c]
+            g.revealed[c] = data[b + 240u64 + c]
+            g.wrong[c] = data[b + 465u64 + c]
+        }
+        // A damaged game starts over by itself. The others keep their letters.
+        s.model.games[i] = dearly.repaired_game(s.model.puzzles[i], g)
+    }
+    // Only today's sudoku comes back. Anything else, or an older save, leaves a fresh one.
+    dearly.load_today_sudoku(mut s.model)
+    let sudoku_at = SAVE_HEADER + count * SAVE_GAME
+    let has_sudoku = data[4u64] == SAVE_VERSION && data.len() >= sudoku_at + SAVE_SUDOKU
+        && get_u64(data, sudoku_at + 14u64) == s.model.today_serial.to_u64()
+    if has_sudoku { s.model.sudoku = dearly.repaired_sudoku(s.model.sudoku_puzzle, get_sudoku(data, sudoku_at)) }
+    s.model.selected_ix = selected
+    s.model.screen = match data[6u64] {
+        1u8 => dearly.SCREEN_SOLVE
+        2u8 => if has_sudoku { dearly.SCREEN_SUDOKU } else { dearly.SCREEN_HOME }
+        _ => dearly.SCREEN_HOME
+    }
+    // A solved game comes back to the home screen.
+    if dearly.open_solved(s.model) { s.model.screen = dearly.SCREEN_HOME }
+    s.model.clue_tab = if data[8u64] == 0u8 { 0u8 } else { 1u8 }
+    s.model.overlay = 0u8
+    s.model.overlay_return = 0u8
+    s.model.clock_gen += 1u64
+    dearly.settle(mut s.model)
+    true
+}

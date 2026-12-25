@@ -1,0 +1,934 @@
+ABBEY|Monks' home
+ABODE|Home, sweet home
+ABOUT|Roughly
+ABOVE|Overhead
+ACORN|Oak's start
+ACUTE|Less than 90 degrees
+ADAGE|Old saying
+ADAPT|Roll with the changes
+ADMIT|Let in
+ADOBE|Sun-dried brick
+ADOPT|Take in, as a shelter pet
+AFTER|"Happily ever ___"
+AGAIN|Once more
+AGATE|Banded gemstone
+AGENT|Actor's representative
+AGILE|Nimble
+AGLOW|Lit up
+AGREE|See eye to eye
+AHEAD|In the lead
+AISLE|Wedding walkway
+ALBUM|Collection of photos or songs
+ALERT|On the ball
+ALIKE|Like two peas in a pod
+ALIVE|"___ and well"
+ALLOW|Give the OK to
+ALOFT|Flying high
+ALOHA|Hawaiian hello
+ALONE|By oneself
+ALONG|Word after "sing" or "tag"
+ALOUD|How bedtime stories are read
+ALTAR|Where "I do"s are exchanged
+ALTER|Take in or let out
+AMAZE|Wow
+AMBER|Fossilized tree resin
+AMPLE|More than enough
+AMUSE|Tickle
+ANGEL|Tree topper, often
+ANGLE|Geometry figure measured in degrees
+ANKLE|Joint just above the foot
+ANVIL|Blacksmith's block
+APART|Separately
+APPLE|Teacher's desk gift, traditionally
+APPLY|Put in for a job
+ARBOR|Shady garden structure
+ARENA|Hockey rink building
+ARGUE|Debate
+ARISE|Come up
+AROMA|Bakery draw
+ARROW|Cupid's projectile
+ARTSY|Fond of galleries, say
+ASIDE|Stage whisper to the audience
+ASPEN|Quaking tree
+ASSET|Valuable quality
+ATLAS|Book of maps
+ATTIC|Top-floor storage space
+AUDIO|Sound portion
+AVOID|Steer clear of
+AWAIT|Be in store for
+AWAKE|No longer dreaming
+AWARD|Trophy or medal
+AZURE|Sky blue
+BADGE|Merit ___ (scout's award)
+BAKER|One who kneads the dough?
+BALMY|Pleasantly warm
+BANJO|Twangy five-string instrument
+BARGE|Flat-bottomed freight boat
+BASIC|Fundamental
+BASIN|Sink bowl
+BASTE|Moisten a roasting turkey
+BATCH|Dozen cookies, perhaps
+BATHE|Soak in a tub
+BATON|Conductor's stick
+BEARD|Santa feature
+BEGIN|Get going
+BEIGE|Sandy shade
+BELLE|Star of the ball
+BELOW|Lower down
+BERET|Flat French cap
+BINGO|Game with a free space
+BIRCH|White-barked tree
+BIRTH|Kind of certificate or announcement
+BISON|Shaggy Great Plains grazer
+BLANK|Unfilled space on a form
+BLAZE|Roaring fire
+BLEND|Mix thoroughly
+BLESS|Respond to a sneeze, in a way
+BLIMP|Airship over a stadium
+BLINK|Lose a staring contest
+BLISS|Perfect happiness
+BLOCK|Toddler's stackable toy
+BLUFF|Fake it at the card table
+BLURB|Book jacket praise
+BLUSH|Rosy makeup
+BOARD|Surfer's ride
+BONGO|Small hand drum
+BONUS|Year-end addition to a paycheck
+BOOST|Lift
+BOOTH|Diner seating option
+BOUGH|Tree limb
+BRAID|Three-strand hairstyle
+BRAIN|What a tough puzzle exercises
+BRAKE|Pedal next to the gas
+BRAND|Company's identity
+BRASS|Trumpets and trombones, collectively
+BRAVE|Courageous
+BREAD|Sandwich bookends
+BREAK|Coffee ___
+BRICK|Chimney block
+BRIDE|Veil wearer, often
+BRIEF|Short and to the point
+BRINE|Pickle juice
+BRING|Carry along
+BRISK|Like a quick autumn walk
+BROAD|Expansive
+BROIL|Cook under high heat
+BROOK|Babbling stream
+BROOM|Dustpan's partner
+BROTH|Soup base
+BROWN|Color of chocolate
+BRUSH|Painter's tool
+BUDDY|Chum
+BUGGY|Horse-drawn carriage
+BUGLE|Reveille instrument
+BUILD|Put together
+BUNCH|Banana group
+BUNNY|Hopping pet
+BURST|Pop, as a bubble
+BUSHY|Like a squirrel's tail
+CABIN|Log home in the woods
+CABLE|___ car (San Francisco ride)
+CACAO|Chocolate bean
+CADDY|Golfer's bag carrier
+CAMEL|Humped desert traveler
+CAMEO|Brief appearance by a star
+CANOE|Paddled boat
+CAPER|Pickled bud in chicken piccata
+CARAT|Diamond weight unit
+CARGO|Freight
+CAROL|"Jingle Bells," for one
+CARRY|Tote
+CATCH|Backyard game with a ball and mitt
+CAUSE|Reason
+CEDAR|Fragrant closet wood
+CELLO|Bowed instrument held between the knees
+CHALK|Sidewalk artist's medium
+CHANT|Stadium cheer in unison
+CHARM|Bracelet dangler
+CHART|Bar graph or pie graph
+CHASE|Run after
+CHEAP|Inexpensive
+CHECK|Mark in a to-do list box
+CHEEK|Blush spot
+CHESS|Game with knights and bishops
+CHEST|Treasure container
+CHICK|Fluffy hatchling
+CHIEF|Head honcho
+CHILD|Kid
+CHILI|Cook-off dish
+CHILL|Relax, informally
+CHIME|Doorbell sound
+CHIPS|Salsa's partner
+CHIRP|Cricket's sound
+CHIVE|Baked potato sprinkle
+CHOIR|Group in robes, often
+CHORD|Three notes played together
+CHORE|Mowing the lawn, for one
+CHURN|Make butter the old way
+CINCH|Easy task
+CIVIC|Like jury duty
+CLAIM|Baggage ___
+CLASP|Necklace fastener
+CLASS|School period
+CLEAN|Spick-and-span
+CLEAR|Cloudless
+CLERK|Hotel desk worker
+CLICK|Mouse sound
+CLIFF|Seaside drop-off
+CLIMB|Go up
+CLOAK|Wizard's wrap
+CLOSE|Nearby
+CLOTH|Napkin material
+CLOVE|Garlic segment
+CLOWN|Circus performer with a red nose
+COACH|Team leader on the sidelines
+COLOR|Crayon choice
+COMIC|Stand-up performer
+COMMA|Pause on a page
+CONDO|Unit in a high-rise, maybe
+CORAL|Reef builder
+CORGI|Queen Elizabeth II's favorite dog breed
+COUNT|Go "1, 2, 3 ..."
+COURT|Tennis venue
+COVER|Lid
+CRAFT|Knitting or woodworking
+CRANE|Bird folded in origami
+CRATE|Wooden shipping box
+CRAVE|Really want
+CRAWL|Baby's way of getting around
+CREPE|Thin French pancake
+CREST|Top of a wave
+CRISP|Like a fresh apple
+CROAK|Frog's sound
+CROWD|Stadium throng
+CROWN|Royal headwear
+CRUMB|Cookie bit
+CRUST|Pie's outer layer
+CUBBY|Preschooler's storage nook
+CUMIN|Taco seasoning spice
+CURIO|Knickknack
+CURLY|Like a pig's tail
+CURRY|Spicy stew served with rice
+CURVE|Bend in the road
+CYCLE|Washer setting
+DAILY|Like a morning newspaper
+DAIRY|Milk and cheese aisle
+DANDY|Fine and ___
+DEBUT|First appearance
+DECAF|Late-night coffee order
+DECAL|Bumper sticker, basically
+DELAY|Put off
+DELTA|River's mouth formation
+DENIM|Sturdy blue fabric
+DEPOT|Train station
+DEPTH|Deep-end measurement
+DIGIT|Any number from 0 to 9
+DINER|Place for pie and coffee
+DITTO|"Same here"
+DIVER|Coral reef explorer
+DIZZY|Like someone just off a merry-go-round
+DODGE|Sidestep
+DOILY|Lacy mat under a vase
+DOLLY|Mover's wheeled helper
+DONOR|Giver
+DOUGH|Baker's raw material
+DOZEN|Egg carton count
+DRAFT|First version of an essay
+DRAKE|Male duck
+DRAPE|Window hanging
+DRAWL|Slow Southern way of speaking
+DRAWN|Sketched
+DRESS|Prom purchase
+DRIFT|Snow pile made by wind
+DRILL|Fire ___
+DRINK|Sip
+DRUMS|Kit played with sticks
+DRYER|Laundry room appliance
+DUSTY|Like long-shelved books
+DUVET|Fluffy bed topper
+DWELL|Reside
+EAGLE|Two under par
+EASEL|Painter's stand
+EBONY|Black piano key wood
+EIGHT|Figure skater's figure
+ELATE|Thrill
+ELBOW|Macaroni shape
+ELDER|Older and wiser one
+ELECT|Vote into office
+ELITE|Top-tier
+ELOPE|Skip the big wedding
+EMBER|Glowing bit in a fireplace
+EMPTY|Vacant
+ENJOY|Have a good time with
+ENTER|Come in
+ENTRY|Contest submission
+EPOCH|Long stretch of history
+EQUAL|Fifty-fifty, as shares
+ERASE|Rub out, as pencil marks
+ERROR|Baseball blunder
+ESSAY|College application piece
+ETHIC|Work ___
+EVENT|Wedding or concert
+EVERY|___ now and then
+EXACT|Precise
+EXCEL|Shine
+EXTRA|Movie crowd scene actor
+FACET|Polished surface of a gem
+FAIRY|Tooth ___ (pillow visitor)
+FAITH|Leap of ___
+FALSE|Quiz answer option
+FANCY|Dressed to the nines
+FAUNA|Animal life
+FAVOR|Small gift at a party
+FENCE|Yard border
+FETCH|Game for a dog and a tennis ball
+FIBER|Bran benefit
+FIFTH|Like May, among the months
+FIFTY|Half a hundred
+FINAL|Exam at semester's end
+FINCH|Small songbird at the feeder
+FIRST|Blue-ribbon place
+FJORD|Norwegian inlet
+FLAIR|Pizzazz
+FLAKE|Snow bit
+FLAME|Candle topper
+FLASH|Camera feature
+FLEET|Group of ships
+FLOAT|Parade vehicle
+FLOCK|Bird group
+FLOOR|Dance ___
+FLORA|Plant life
+FLOSS|Dentist's string
+FLUFF|Plump up, as a pillow
+FLUTE|Champagne glass
+FOAMY|Like a cappuccino's top
+FOCUS|Concentrate
+FORGE|Blacksmith's workplace
+FORTH|Back and ___
+FORTY|___ winks (short nap)
+FORUM|Online discussion site
+FOUND|Lost and ___
+FOYER|Entrance hall
+FRAME|Picture holder
+FRESH|Just-baked
+FRILL|Lacy trim
+FROND|Palm leaf
+FRONT|Weather map line
+FROST|Winter window coating
+FRUIT|Apple or orange
+FUDGE|Chocolaty confection
+FUNNY|Laugh-out-loud
+FURRY|Like a kitten
+FUZZY|Like a peach's skin
+GAUGE|Dashboard dial
+GAVEL|Judge's hammer
+GECKO|Wall-climbing lizard
+GENIE|Lamp dweller
+GENRE|Mystery or romance
+GIANT|Beanstalk dweller
+GIDDY|Lightheaded with joy
+GIVEN|Sure thing
+GLASS|Window material
+GLAZE|Doughnut coating
+GLEAM|Sparkle
+GLIDE|Move like a skater
+GLINT|Tiny flash of light
+GLOBE|Spinnable classroom map
+GLORY|Morning ___ (garden climber)
+GNOME|Garden statue with a pointy hat
+GOOSE|Honker in a V formation
+GOURD|Hard-shelled squash relative
+GRACE|Mealtime blessing
+GRADE|Report card mark
+GRAIN|Oat or barley
+GRAND|Kind of piano
+GRANT|Scholar's funding
+GRAPH|Plot with an x and a y
+GRASS|Lawn makeup
+GRATE|Shred, as cheese
+GRAVY|Mashed potato topper
+GRAZE|Nibble in the pasture
+GREAT|Terrific
+GREEN|Go-ahead color
+GREET|Say hi to
+GRILL|Backyard cookout appliance
+GRIND|Prepare coffee beans
+GROOM|Man of the hour at a wedding
+GROUP|Trio or quartet
+GROVE|Cluster of citrus trees
+GROWN|Fully mature
+GUARD|Palace gate sentry
+GUAVA|Tropical fruit with pink flesh
+GUESS|Take a stab
+GUEST|One on the invite list
+GUIDE|Museum tour leader
+GUILD|Craftspeople's group
+GUMBO|Okra stew of Louisiana
+GUPPY|Tiny aquarium fish
+GUSTO|Hearty enthusiasm
+HABIT|Routine
+HAIKU|Poem with 17 syllables
+HALVE|Cut in two
+HANDY|Good with tools
+HARDY|Able to survive the winter, as a plant
+HASTE|It makes waste, in a saying
+HATCH|Emerge from an egg
+HAZEL|Eye color between brown and green
+HEART|Valentine shape
+HEAVY|Hard to lift
+HEDGE|Leafy fence
+HELIX|Shape of a spiral staircase
+HERON|Long-legged marsh bird
+HIKER|Trail user
+HINGE|Door swinger
+HIPPO|River "horse" of Africa
+HOBBY|Stamp collecting or birdwatching
+HOIST|Raise, as a sail
+HOLLY|Christmas greenery with red berries
+HONOR|Maid of ___
+HORSE|Stable resident
+HOTEL|Place with a lobby and room service
+HOUND|Basset, for one
+HOVER|Hang in the air like a hummingbird
+HOWDY|Cowboy's greeting
+HUMAN|Like you and me
+HUMID|Muggy
+HUMOR|Wit
+HUNCH|Gut feeling
+HURRY|Get a move on
+HUSKY|Sled dog
+ICING|Cupcake topper
+IDEAL|Perfect
+IDIOM|"Piece of cake," for one
+IGLOO|House made of snow blocks
+IMAGE|Picture
+INBOX|Email landing spot
+INDEX|Back-of-the-book list
+INLET|Small bay
+INNER|___ circle
+INPUT|Suggestions from the group
+IRONY|A plumber's leaky faucet, for one
+ISSUE|Magazine edition
+IVORY|Piano key color
+JAZZY|Snazzy
+JEANS|Casual Friday pants
+JELLY|Peanut butter's partner
+JEWEL|Crown sparkler
+JIFFY|Instant
+JOINT|Shared, as a bank account
+JOKER|Card with a jester
+JOUST|Knights' contest
+JUDGE|Talent show panelist
+JUICY|Like a ripe peach
+JUMBO|Extra-large
+JUROR|One of twelve in a box
+KARMA|What goes around comes around
+KAYAK|Palindromic paddle boat
+KEBAB|Skewered meal
+KHAKI|Tan pants fabric
+KIOSK|Mall stand
+KITTY|Cat, affectionately
+KNACK|Natural talent
+KNEAD|Work, as bread dough
+KNIFE|Butter spreader
+KNOCK|Rap on the door
+KOALA|Eucalyptus-munching marsupial
+KUDOS|Praise
+LABEL|Jar sticker
+LADLE|Soup server
+LAPEL|Boutonniere's place
+LARGE|T-shirt size
+LASER|Light beam that cats chase
+LATCH|Gate fastener
+LATER|"See you ___!"
+LAYER|Cake tier
+LEAFY|Like kale and spinach
+LEARN|Pick up
+LEASE|Apartment agreement
+LEASH|Dog walker's line
+LEAST|"Last but not ___"
+LEAVE|Head out
+LEDGE|Narrow shelf on a cliff
+LEGAL|Yellow ___ pad
+LEMUR|Ring-tailed Madagascar primate
+LEVEL|Carpenter's bubble tool
+LEVER|Seesaw, essentially
+LIMBO|How-low-can-you-go dance
+LIMIT|Speed ___
+LINEN|Fabric made from flax
+LINER|Cruise ship
+LINGO|Jargon
+LLAMA|Andean pack animal
+LOBBY|Hotel entrance area
+LOCAL|From around here
+LODGE|Ski resort building
+LOFTY|Sky-high
+LOGIC|Sudoku solver's skill
+LOOSE|Like a wobbly tooth
+LOTUS|Flower that names a yoga pose
+LOYAL|True-blue
+LUCKY|Fortunate
+LUNAR|Kind of eclipse
+LYRIC|Line in a song
+MAGIC|Rabbit-from-a-hat stuff
+MAIZE|Corn
+MAJOR|College focus
+MAKER|Coffee ___ (kitchen appliance)
+MAMBO|Cuban dance
+MANGO|Tropical fruit with a big flat pit
+MANOR|Estate house
+MARCH|Parade step
+MARRY|Tie the knot
+MARSH|Cattail habitat
+MASON|Bricklayer
+MATCH|Candle lighter
+MAYBE|"We'll see"
+MAYOR|City hall leader
+MEDAL|Podium prize
+MEDIA|TV, radio and newspapers
+MERCY|"Have ___!"
+MERGE|Zip together, as traffic lanes
+MERIT|Worth
+METAL|Gold or silver
+METER|Parking spot fixture
+MIGHT|Word of possibility
+MIMIC|Copycat
+MINCE|Chop finely
+MINOR|Kind of key in music
+MINTY|Like toothpaste, often
+MIRTH|Glee
+MISTY|Lightly foggy
+MIXER|Kitchen appliance for batter
+MODEL|Runway walker
+MOGUL|Bump on a ski run
+MOIST|Like a good cake
+MOLAR|Back tooth
+MONEY|It doesn't grow on trees, they say
+MONTH|Calendar page
+MOOSE|Antlered animal of the north woods
+MOPED|Small motorbike
+MORAL|Lesson of a story
+MOSSY|Like a shady forest floor
+MOTEL|Roadside inn
+MOTOR|Engine
+MOTTO|Words to live by
+MOUND|Pitcher's place
+MOUNT|Climb onto, as a horse
+MOUSE|Computer clicker
+MOUTH|River's end
+MOVER|One carrying couches for a living
+MULCH|Garden bed topping
+MUNCH|Snack noisily
+MURAL|Wall art
+MUSHY|Overly sentimental
+NACHO|Cheesy chip
+NANNY|Mary Poppins, for one
+NEIGH|Stable sound
+NERVE|Boldness
+NEVER|Not once
+NEWLY|As of recently
+NIECE|Brother's daughter
+NIFTY|Pretty cool
+NINTH|Like the final inning, typically
+NOBLE|High-minded
+NOISE|Din
+NOMAD|Wanderer
+NORTH|Up, on most maps
+NOTCH|V-shaped cut
+NUDGE|Gentle push
+NURSE|Hospital caregiver
+NUTTY|Like pecan pie
+NYLON|Parachute fabric
+OASIS|Desert watering hole
+OCCUR|Happen
+OFFER|Proposal on the table
+ONSET|Beginning
+OPERA|Art form with arias
+OPTIC|Fiber-___ cable
+ORDER|What a waiter takes
+ORGAN|Church instrument with pipes
+OTTER|Playful river swimmer
+OUNCE|Sixteenth of a pound
+OUTER|Farther from the center
+OWNER|One with the title
+OZONE|Kind of layer in the stratosphere
+PAINT|Hardware store purchase sold by the gallon
+PANDA|Bamboo-munching bear
+PANEL|Comic strip frame
+PANSY|Garden flower with a "face"
+PARKA|Hooded winter coat
+PARTY|Occasion for balloons and cake
+PASTE|Glue
+PATCH|Elbow cover on a professor's jacket
+PAUSE|Remote control button
+PEARL|Oyster's gem
+PECAN|Praline nut
+PEDAL|Bike part under your foot
+PENNE|Tube pasta cut on a slant
+PENNY|One-cent coin
+PERCH|Bird's resting spot
+PERKY|Chipper
+PESTO|Basil-based sauce
+PHONE|Pocket ringer
+PHOTO|Scrapbook image
+PIANO|Instrument with 88 keys
+PIECE|Jigsaw bit
+PILOT|First episode of a TV series
+PINCH|Recipe amount of salt
+PITCH|Sales talk
+PIVOT|Turn on one foot
+PIXEL|Tiny dot on a screen
+PIXIE|Short haircut
+PLACE|Where it's at
+PLAID|Flannel shirt pattern
+PLAIN|No-frills
+PLANK|Core-strengthening exercise
+PLAZA|Town square
+PLEAT|Skirt fold
+PLUCK|Play, as a harp string
+PLUMP|Pleasantly round
+PLUSH|Soft and luxurious
+POINT|Tip of a pencil
+POISE|Composure
+POKER|Game with a flop and a river
+POLAR|Like the Arctic
+POLKA|___ dots
+POPPY|Red flower with tiny edible seeds
+POUCH|Kangaroo's pocket
+POWER|Electricity
+PRANK|April Fools' Day stunt
+PRESS|Iron
+PRICE|Tag number
+PRIDE|Group of lions
+PRIME|Like 7 or 11
+PRINT|Not write in cursive
+PRISM|Rainbow maker
+PRIZE|Raffle reward
+PROOF|Mathematician's work
+PROUD|Like a parent at graduation
+PRUNE|Trim, as a rosebush
+PULSE|Wrist beat
+PUNCH|Party bowl drink
+PUPIL|Teacher's charge
+PUPPY|Young dog
+PUREE|Blend until smooth
+PURSE|Shoulder bag
+PUTTY|Window sealer
+QUACK|Duck's remark
+QUART|Milk carton size
+QUEEN|Most powerful chess piece
+QUEST|Knight's adventure
+QUICK|Fast
+QUILT|Patchwork bedcover
+QUIRK|Odd little habit
+QUOTA|Sales target
+QUOTE|Repeat word for word
+RADAR|Palindromic tracking system
+RAISE|Pay bump
+RALLY|Tennis back-and-forth
+RANCH|Salad dressing choice
+RANGE|"Home on the ___"
+RAPID|Swift
+RATIO|3:1, for one
+RAVEN|Black bird in a Poe poem
+REACH|Stretch for
+READY|Good to go
+REALM|Kingdom
+REGAL|Fit for a queen
+REIGN|Time on the throne
+RELAX|Kick back
+RELAY|Race with a baton
+RENEW|Extend, as a library book
+REPLY|Answer
+RERUN|Episode you've seen before
+RETRO|Stylishly old-fashioned
+REUSE|Opt for a tote bag again, say
+RHYME|June, to moon
+RIDER|One in the saddle
+RIDGE|Long, narrow hilltop
+RIGHT|Correct
+RINSE|Shampoo follow-up
+RIPEN|Turn from green to yellow, as a banana
+RIVAL|Competitor
+ROAST|Sunday dinner centerpiece, maybe
+ROBIN|Red-breasted bird
+ROBOT|Mechanical helper
+RODEO|Event with roping and riding
+ROOMY|Having space to stretch out
+ROOST|Where chickens sleep
+ROUGH|Like sandpaper
+ROUND|Circular
+ROYAL|Kind of flush in poker
+RUGBY|Sport with scrums
+RULER|Foot-long measuring stick
+RUMOR|Grapevine item
+RURAL|Out in the country
+RUSTY|Out of practice
+SAINT|Very patient person, figuratively
+SALON|Haircut place
+SALSA|Dance or dip
+SALTY|Like pretzels and seawater
+SANDY|Like dunes
+SATIN|Glossy fabric
+SAUNA|Hot room at a spa
+SAVOR|Enjoy slowly
+SAVVY|Street smarts
+SCALE|Do-re-mi sequence
+SCARF|Winter neck warmer
+SCENT|What a candle may add to a room
+SCOOP|Ice cream serving
+SCORE|Music for a film
+SCOUT|Talent seeker
+SEDAN|Four-door car
+SENSE|Smell or hearing
+SEPIA|Old photo tint
+SERVE|Start a tennis point
+SEVEN|Days in a week
+SHADE|Beach umbrella's offering
+SHAKE|Diner drink made with ice cream
+SHAPE|Circle or square
+SHARE|Split with a friend
+SHARP|Musical opposite of flat
+SHAWL|Shoulder wrap
+SHEAR|Clip wool
+SHEEN|Glossy finish
+SHEEP|Animals counted at bedtime
+SHEET|Cookie baking surface
+SHIFT|Keyboard key for capitals
+SHINY|Like a new penny
+SHIRT|Top with buttons, often
+SHORT|Opposite of tall
+SHOUT|Holler
+SHRUB|Bush
+SIEVE|Flour sifter
+SIGHT|Tourist's must-see
+SILKY|Smooth and lustrous
+SILLY|Goofy
+SINCE|"Ever ___"
+SIXTH|Kind of sense for the intuitive
+SIXTY|Minutes in an hour
+SKATE|Rink footwear
+SKIER|Chairlift rider
+SKILL|Know-how
+SKIRT|Tutu, for one
+SLANG|Informal speech
+SLATE|Chalkboard material
+SLEEK|Streamlined
+SLEEP|Catch some z's
+SLICE|Piece of pie
+SLIDE|Playground chute
+SLOPE|Ski run
+SLOTH|Slow-moving tree hanger
+SMALL|Tiny
+SMART|Bright
+SMOCK|Art class cover-up
+SNAIL|___ mail
+SNARE|Kind of drum
+SNORE|Saw logs
+SNOWY|Like a white Christmas
+SOGGY|Like cereal left too long in milk
+SOLAR|Powered by the sun
+SOLID|Not liquid or gas
+SOLVE|Crack, as a puzzle
+SONIC|Kind of boom
+SOUND|Noise
+SOUTH|Where geese head for the winter
+SPADE|Garden digger
+SPARE|Extra tire
+SPEAK|Dog trick command
+SPEED|Miles per hour
+SPELL|Compete in a bee
+SPEND|Shell out
+SPICE|Rack item in the kitchen
+SPICY|Having a kick
+SPINE|Book part that faces out on a shelf
+SPLIT|Banana ___ (sundae)
+SPOKE|Bicycle wheel rod
+SPOOF|Parody
+SPOOL|Thread holder
+SPORT|Tennis or golf
+SPOUT|Teapot part
+SPRAY|Mist
+SPREE|Shopping binge
+SPRIG|Parsley bit
+SQUAD|Cheerleading team
+STACK|Pancake order
+STAFF|Lines for musical notes
+STAGE|Theater platform
+STAIR|One step in a flight
+STAKE|Tomato plant support
+STAND|Lemonade seller's setup
+STARE|Gaze
+START|Green flag's meaning
+STASH|Hidden supply
+STATE|Ohio or Oregon
+STEED|Knight's horse
+STEEL|Skyscraper framework material
+STEEP|Soak, as tea
+STEER|Take the wheel
+STERN|Back of a boat
+STICK|Popsicle handle
+STILL|Motionless
+STOCK|Share on Wall Street
+STONE|It may be skipped across a pond
+STOOL|Counter seat
+STORE|Mall unit
+STORK|Long-legged baby bringer, in myth
+STRAP|Backpack part
+STRAW|Scarecrow stuffing
+STRIP|Comic ___
+STRUM|Play a guitar casually
+STUDY|Hit the books
+STUFF|Things
+STYLE|Panache
+SUAVE|Smooth and sophisticated
+SUEDE|Soft leather
+SUITE|Fancy hotel booking
+SUPER|Excellent
+SURGE|Sudden rush
+SUSHI|Dish served with wasabi and ginger
+SWEEP|Win every game of a series
+SWIFT|Fast on one's feet
+SWING|Porch seat that sways
+SWIRL|Soft-serve twist
+SWOOP|Dive like a hawk
+TABBY|Striped house cat
+TAFFY|Saltwater ___
+TALLY|Count up
+TANGO|It takes two to do it, they say
+TAPER|Slender candle
+TASTE|Try a bite of
+TASTY|Delicious
+TEACH|Give lessons
+TEASE|Rib playfully
+TEDDY|Kind of bear at bedtime
+TEMPO|Speed of a song
+TENOR|Voice above baritone
+TENTH|Dime, to a dollar
+TEPID|Lukewarm
+THANK|Show gratitude to
+THEME|Puzzle's unifying idea
+THICK|Like a good milkshake
+THING|Whatchamacallit
+THINK|Ponder
+THIRD|Base before home
+THREE|Count of little pigs
+THROW|Couch blanket
+THUMB|Green ___ (gardener's gift)
+TIARA|Princess's headwear
+TIDAL|___ pool (seaside habitat)
+TIGER|Striped big cat
+TIGHT|Snug
+TIMID|Shy
+TITLE|Name on a book's spine
+TOKEN|Arcade coin
+TONIC|Mixer with quinine
+TOOTH|Comb part
+TOPAZ|November birthstone
+TOPIC|Subject
+TORCH|Olympic flame carrier
+TOTAL|Bottom line on a receipt
+TOUCH|One of the five senses
+TOUGH|Hard to chew
+TOWER|Rapunzel's home
+TRACE|Copy through thin paper
+TRACK|Running oval
+TRADE|Baseball card deal
+TRAIT|Characteristic
+TREAD|Tire pattern
+TREND|What's in
+TRIAL|Free ___ (sample period)
+TRICK|Magician's bit
+TROOP|Scout group
+TROUT|Fly-fishing catch
+TRUCE|Pillow fight ender
+TRULY|"Yours ___"
+TRUNK|Elephant's nose
+TRUST|Rely on
+TRUTH|Dare alternative
+TUBER|Potato or yam
+TULLE|Ballet skirt netting
+TUNER|Guitarist's pitch gadget
+TUNIC|Loose, long top
+TUTOR|After-school helper
+TWEED|Woolly fabric from Scotland
+TWICE|Two times
+TWINE|Strong string
+TWIRL|Spin, as a baton
+TWIST|Plot surprise
+ULTRA|Beyond the ordinary
+UNCLE|Mom's brother
+UNDER|Covered by
+UNION|Workers' group
+UNITE|Join forces
+UNITY|Togetherness
+UNTIL|"___ we meet again"
+UNZIP|Open, as a jacket
+UPPER|Like a top bunk
+UPSET|Underdog's win
+URBAN|City-related
+USAGE|Grammar guide topic
+USUAL|"The ___" (regular's order)
+UTTER|Absolute
+VAGUE|Fuzzy on details
+VALET|Parking attendant
+VALID|Not expired
+VALUE|Bang for the buck
+VALVE|Trumpet part pressed by a finger
+VAPOR|Steam, for one
+VAULT|Gymnastics event
+VENUE|Wedding planner's booking
+VERSE|Song section before the chorus
+VIDEO|Streaming clip
+VIGOR|Pep
+VILLA|Tuscan vacation rental
+VINYL|Turntable disc material
+VIOLA|String quartet's alto voice
+VISIT|Drop in on
+VISOR|Car's flip-down sun shield
+VITAL|Essential
+VIVID|Bright, as colors
+VOCAL|Sung part
+VOICE|Singer's instrument
+VOTER|Ballot caster
+VOUCH|Give a personal guarantee, with "for"
+VOWEL|A, E, I, O or U
+WACKY|Zany
+WAFER|Thin, crisp cookie
+WAIST|Belt's place
+WALTZ|Dance in 3/4 time
+WAVER|Be indecisive
+WEARY|Ready for a nap
+WEAVE|Work on a loom
+WEDGE|Doorstop shape
+WEIGH|Put on a scale
+WHALE|Spouting sea mammal
+WHARF|Pier
+WHEAT|Grain in most bread
+WHEEL|Potter's spinner
+WHERE|"___ to?" (cabbie's question)
+WHICH|"___ way did they go?"
+WHIFF|Slight smell
+WHILE|"Once in a ___"
+WHIRL|Give it a ___ (try)
+WHITE|Like fresh snow
+WHOLE|Entire
+WIDTH|Side-to-side measurement
+WORDY|Long-winded
+WORLD|"It's a small ___ after all"
+WORRY|Fret
+WORTH|Net ___
+WOULD|"___ you mind?"
+WOVEN|Like baskets, often
+WRIST|Bracelet's place
+WRONG|Off base
+WROTE|Penned
+YACHT|Marina showpiece
+YEARN|Long
+YEAST|Bread riser
+YIELD|Triangular road sign word
+YODEL|Sing in the Alps
+YOUNG|Like kittens and puppies
+YOUTH|Fountain of ___
+ZEBRA|Striped grazer
+ZESTY|Tangy

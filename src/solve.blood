@@ -1,0 +1,623 @@
+/// Dearly's solving screen. Laptop first: the grid takes every point of height it can,
+/// the clue lists sit beside it, and check/reveal live in the header instead of under the grid.
+namespace dearly
+
+pub fn u8_text(n: u8) -> str {
+    let s = ""
+    std.text.push_u64(mut s, n.to_u64())
+    s
+}
+
+/// Layout-only markers (`View.surface` slots). The web host reads where they land and scrolls
+/// the matching list so the current clue is always in view.
+const MARK_ACROSS: u32 = 1u32
+const MARK_DOWN: u32 = 2u32
+
+const GRID_LINE: f32 = 1.0
+const GRID_EDGE: f32 = 2.0
+
+/// Every measurement the solve screen shares between its parts, on whole points so lines stay crisp.
+@derive(Copy)
+pub struct SolveGeom {
+    /// Laptop: the clue lists sit beside the grid and the actions live in the header.
+    wide: bool,
+    /// Phone or tablet on its side: grid on the left; clue, actions, and keyboard on the right.
+    split: bool,
+    narrow: bool,
+    /// Check, Reveal, and Clues have their own row. Without it they move to More and the clue text.
+    actions: bool,
+    header_h: f32,
+    top: f32,
+    gap: f32,
+    clue_h: f32,
+    cell: f32,
+    grid: f32,
+    /// Width of the column beside the grid (`wide` and `split`).
+    card_w: f32,
+    left: f32,
+    content_w: f32,
+    key_h: f32,
+    action_h: f32,
+    /// Tablet: height of the clue list between the actions and the keyboard, else 0.
+    list_h: f32,
+    /// Height of everything under the header when it cannot all fit and has to scroll, else 0.
+    scroll_h: f32,
+}
+
+const KEY_GAP: f32 = 6.0
+const ACTION_H: f32 = 44.0
+const SPLIT_GUTTER: f32 = 12.0
+const TABLET_GUTTER: f32 = 20.0
+
+/// `touch` means a finger is the main pointer, so letter keys have to be on screen at any width.
+pub fn solve_geom(size: u8, w: f32, h: f32, touch: bool) -> SolveGeom {
+    let n = size.to_f32()
+    let edges = GRID_EDGE * 2.0 + GRID_LINE * (n - 1.0)
+    let narrow = w < 620.0
+    if w >= 1040.0 && !touch {
+        let short = h < 840.0
+        let header_h: f32 = if short { 52.0 } else { 60.0 }
+        let top: f32 = if short { 12.0 } else { 18.0 }
+        let clue_h: f32 = if short { 56.0 } else { 64.0 }
+        let gap: f32 = if short { 10.0 } else { 12.0 }
+        let bottom: f32 = if short { 16.0 } else { 24.0 }
+        let gutter: f32 = 28.0
+        let room_h = h - header_h - 1.0 - top - clue_h - gap - bottom
+        let room_w = w - 48.0 - gutter - 380.0
+        let cap: f32 = if n > 9.0 { 50.0 } else if n > 5.0 { 84.0 } else { 108.0 }
+        let cell = std.num.clamp<f32>(((std.num.min<f32>(room_h, room_w) - edges) / n).floor(), 20.0, cap)
+        let grid = cell * n + edges
+        let card_w = std.num.clamp<f32>(w - 48.0 - gutter - grid, 380.0, 540.0)
+        let content_w = grid + gutter + card_w
+        // Small grids do not fill a tall window; settle them slightly above centre.
+        let slack = std.num.max<f32>((room_h - grid) * 0.4, 0.0).floor()
+        let body = top + clue_h + gap + grid + bottom
+        return SolveGeom {
+            wide: true, split: false, narrow, actions: false, header_h, top: top + slack, gap, clue_h, cell, grid, card_w,
+            left: ((w - content_w) * 0.5).floor(), content_w, key_h: 0.0, action_h: 0.0, list_h: 0.0,
+            scroll_h: if grid > room_h { body } else { 0.0 },
+        }
+    }
+    // Under 640 points wide the side column gets too thin for a clue, so a zoomed-in page stacks and scrolls.
+    if w >= 640.0 && w > h {
+        if h < 560.0 { return split_geom(n, edges, narrow, w, h) }
+        if touch { return tablet_geom(n, edges, w, h) }
+    }
+    let compact = h < 600.0
+    let short = h < 700.0
+    let header_h: f32 = if compact { 44.0 } else if narrow { 52.0 } else { 60.0 }
+    let gap: f32 = if compact { 5.0 } else if short { 6.0 } else { 8.0 }
+    let clue_h: f32 = if short { 52.0 } else if h >= 780.0 { 66.0 } else { 60.0 }
+    let key_h: f32 = if compact { 40.0 } else if short { 46.0 } else { 52.0 }
+    let content_w = std.num.min<f32>(w - (if narrow { 12.0 } else { 48.0 }), 620.0).floor()
+    let row_h = if compact { 0.0 } else { ACTION_H + gap }
+    let fixed = header_h + 1.0 + gap * 5.0 + clue_h + row_h + key_h * 3.0 + KEY_GAP * 2.0 + 2.0
+    let by_w = ((content_w - edges) / n).floor()
+    let by_h = ((h - fixed - edges) / n).floor()
+    // Once the page has to scroll anyway, squares go back to a readable size.
+    let fit = if by_h < 14.0 { if n > 9.0 { 20.0 } else if n > 5.0 { 32.0 } else { 44.0 } } else { by_h }
+    let cell = std.num.clamp<f32>(std.num.min<f32>(by_w, fit), 14.0, 96.0)
+    let grid = cell * n + edges
+    SolveGeom {
+        wide: false, split: false, narrow, actions: !compact, header_h, top: gap, gap, clue_h, cell, grid, card_w: 0.0,
+        left: ((w - content_w) * 0.5).floor(), content_w, key_h, action_h: if compact { 0.0 } else { ACTION_H }, list_h: 0.0,
+        scroll_h: if fixed + grid > h { fixed + grid - header_h - 1.0 } else { 0.0 },
+    }
+}
+
+fn split_geom(n: f32, edges: f32, narrow: bool, w: f32, h: f32) -> SolveGeom {
+    let header_h: f32 = 44.0
+    let gap: f32 = 6.0
+    let key_h: f32 = 40.0
+    let action_h: f32 = 40.0
+    let room = h - header_h - 1.0 - gap * 2.0
+    // The right column keeps enough width for ten keys before the grid takes the rest.
+    let grid_w = w - 16.0 - SPLIT_GUTTER - 270.0
+    let cell = std.num.clamp<f32>(((std.num.min<f32>(room, grid_w) - edges) / n).floor(), 14.0, 96.0)
+    let grid = cell * n + edges
+    let card_w = std.num.min<f32>(w - 16.0 - SPLIT_GUTTER - grid, 520.0).floor()
+    let content_w = grid + SPLIT_GUTTER + card_w
+    let under_clue = gap * 2.0 + action_h + key_h * 3.0 + KEY_GAP * 2.0
+    // The clue takes the spare height beside the grid, up to four easy lines.
+    let clue_h = std.num.clamp<f32>(room - under_clue, 52.0, 88.0).floor()
+    let body = std.num.max<f32>(grid, clue_h + under_clue)
+    SolveGeom {
+        wide: false, split: true, narrow, actions: true, header_h, top: gap, gap, clue_h, cell, grid, card_w,
+        left: ((w - content_w) * 0.5).floor(), content_w, key_h, action_h, list_h: 0.0,
+        scroll_h: if body > room { body + gap * 2.0 } else { 0.0 },
+    }
+}
+
+/// A tablet on its side: the phone's split layout with room for a clue list above the keys.
+fn tablet_geom(n: f32, edges: f32, w: f32, h: f32) -> SolveGeom {
+    let header_h: f32 = 60.0
+    let gap: f32 = 12.0
+    let key_h: f32 = if h < 700.0 { 48.0 } else { 56.0 }
+    let clue_h: f32 = 88.0
+    let room = h - header_h - 1.0 - gap * 2.0
+    let sides = 48.0 + TABLET_GUTTER
+    let card_min = std.num.clamp<f32>(w * 0.37, 290.0, 380.0)
+    let cap: f32 = if n > 9.0 { 64.0 } else if n > 5.0 { 84.0 } else { 108.0 }
+    let cell = std.num.clamp<f32>(((std.num.min<f32>(room, w - sides - card_min) - edges) / n).floor(), 14.0, cap)
+    let grid = cell * n + edges
+    let card_w = std.num.min<f32>(w - sides - grid, 480.0).floor()
+    let content_w = grid + TABLET_GUTTER + card_w
+    let controls = clue_h + ACTION_H + key_h * 3.0 + KEY_GAP * 2.0 + gap * 2.0
+    // The list ends level with the grid; beside a small grid it may run on a little further.
+    let spare = std.num.max<f32>(grid, std.num.min<f32>(room, controls + gap + 220.0)) - controls - gap
+    let list_h: f32 = if spare >= 120.0 { spare.floor() } else { 0.0 }
+    let body = std.num.max<f32>(grid, controls + (if list_h > 0.0 { list_h + gap } else { 0.0 }))
+    let slack = std.num.max<f32>((room - body) * 0.4, 0.0).floor()
+    SolveGeom {
+        wide: false, split: true, narrow: false, actions: true, header_h, top: gap + slack, gap, clue_h, cell, grid, card_w,
+        left: ((w - content_w) * 0.5).floor(), content_w, key_h, action_h: ACTION_H, list_h,
+        scroll_h: if body > room { body + gap * 2.0 } else { 0.0 },
+    }
+}
+
+fn gutter_w(m: SolveGeom) -> f32 { if m.header_h > 52.0 { TABLET_GUTTER } else { SPLIT_GUTTER } }
+
+/// Height of the letter keys and the action row above them: what the solved panel takes over.
+fn controls_h(m: SolveGeom) -> f32 {
+    m.key_h * 3.0 + KEY_GAP * 2.0 + (if m.actions { m.action_h + m.gap } else { 0.0 })
+}
+
+/// Every square filled with something wrong in it: one check should cover the whole grid.
+fn full_but_wrong(p: Puzzle, g: Game) -> bool { !g.solved && is_complete(p, g) }
+
+fn check_button(p: Puzzle, g: Game) -> (str, Msg) {
+    if full_but_wrong(p, g) { ("Check puzzle", Msg.CheckAll) } else { ("Check word", Msg.CheckWord) }
+}
+
+/// "Solved in 12:05", or "Solved, together." when some of it was revealed.
+pub fn solved_text(g: Game) -> str {
+    if g.assisted { "Solved, together." } else { "Solved in ${format_time(g.elapsed_ms)}" }
+}
+
+fn solve_header(s: Model, mut v: ui.View<Msg>, w: f32, m: SolveGeom) {
+    let pad = if m.wide { m.left } else { std.num.max<f32>(m.left, 8.0) }
+    let g = selected_game(s)
+    let p = selected_puzzle(s)
+    let bh: f32 = if m.wide || m.header_h < 52.0 { 40.0 } else { 44.0 }
+    v.row("solve-header", ui.Box { w: .Fill, h: .Fixed { pt: m.header_h }, align: .Center, justify: .SpaceBetween, style: v.style(ui.Style { pad: ui.Insets.xy(pad, 0.0) }) }, |mut v| {
+        v.row("left", ui.Box { w: .Hug, h: .Hug, gap: 14.0, align: .Center }, |mut v| {
+            if m.wide { wordmark(mut v, 25.0) }
+            button_ghost(mut v, "back", "‹  Today", Msg.GoHome, false, bh)
+            v.describe(0u8, "Today")
+        })
+        v.row("right", ui.Box { w: .Hug, h: .Hug, gap: 6.0, align: .Center }, |mut v| {
+            if m.wide && g.solved {
+                button_ghost(mut v, "replay", "Play again", Msg.AskReplay, false, bh)
+                v.spacer("split", .Fixed { pt: 4.0 }, .Fixed { pt: 1.0 })
+            } else if m.wide {
+                let (check, check_msg) = check_button(p, g)
+                button_ghost(mut v, "check", check, check_msg, false, bh)
+                button_ghost(mut v, "reveal", "Reveal word", Msg.AskReveal { scope: 1u8 }, false, bh)
+                v.spacer("split", .Fixed { pt: 4.0 }, .Fixed { pt: 1.0 })
+            }
+            let time = format_time(g.elapsed_ms)
+            v.row("timer", ui.Box { w: .Fixed { pt: clock_w(time, 14.5) + 31.0 }, h: .Fixed { pt: bh }, align: .Center, justify: .Center, gap: 7.0 }, |mut v| {
+                dot(mut v, "dot", 7.0, if g.solved { MINT_INK } else if g.started { tone_bright(p.tone) } else { 0xC9BDACu32 })
+                clock(mut v, "time", time, 14.5, ui.FACE_SEMIBOLD, INK, 20.0)
+            })
+            if !g.solved { button_secondary(mut v, "pause", "Pause", Msg.Pause, false, bh) }
+            button_secondary(mut v, "more", "More", Msg.OpenMenu, false, bh)
+        })
+    })
+    hairline(mut v, "header-rule", LINE_SOFT)
+    let _ = w
+}
+
+/// Lines of height `line_h` that fit in the clue bar.
+fn bar_fit(m: SolveGeom, line_h: f32) -> u64 { ((m.clue_h - 4.0) / line_h).floor().to_u64() }
+
+/// Lines a clue may take before its type steps down: two, or whatever fits in the taller split bar.
+fn bar_lines(m: SolveGeom, line_h: f32) -> u64 { if m.split { bar_fit(m, line_h) } else { 2u64 } }
+
+fn clue_pad(m: SolveGeom) -> f32 { if m.wide { 12.0 } else { 6.0 } }
+fn clue_nav(m: SolveGeom) -> f32 { if m.wide { 40.0 } else { 44.0 } }
+fn clue_chip(m: SolveGeom) -> f32 { if m.narrow || m.split { 46.0 } else { 86.0 } }
+fn clue_gap(m: SolveGeom) -> f32 { if m.wide { 12.0 } else { 8.0 } }
+
+/// Room for the clue itself in a bar `width` points wide.
+pub fn clue_text_w(m: SolveGeom, width: f32) -> f32 {
+    width - clue_pad(m) * 2.0 - 2.0 - clue_chip(m) - clue_gap(m) * 2.0 - clue_nav(m) * 2.0
+}
+
+/// How one clue is set in the bar.
+@derive(Copy)
+pub struct ClueType {
+    size: f32,
+    line_h: f32,
+    max_lines: u64,
+}
+
+fn clue_size(m: SolveGeom) -> f32 {
+    if m.wide { if m.clue_h > 60.0 { 17.5 } else { 16.5 } } else if m.clue_h > 62.0 { 17.0 } else if m.clue_h > 56.0 { 16.0 } else { 15.0 }
+}
+
+/// Two lines at full size; a long clue steps down, then takes as many small lines as the bar holds.
+pub fn clue_type(m: SolveGeom, text: str, width: f32) -> ClueType {
+    let size = clue_size(m)
+    for z in [size, size - 1.5] {
+        let line_h = (z * 1.26).ceil()
+        let max_lines = bar_lines(m, line_h)
+        if wrap_lines(nice(text), width, z, ui.FACE_MEDIUM, 9u64).len() <= max_lines { return ClueType { size: z, line_h, max_lines } }
+    }
+    ClueType { size: 13.0, line_h: 16.0, max_lines: bar_fit(m, 16.0) }
+}
+
+/// The clue being solved. A fixed height, so the grid beside or under it never moves.
+fn clue_bar(s: Model, mut v: ui.View<Msg>, width: f32, m: SolveGeom) {
+    let p = selected_puzzle(s)
+    let g = selected_game(s)
+    let slot_ix = current_slot(p, g)
+    let card = v.style(ui.Style {
+        bg: .Some(solid(CARD)), border_w: 1.0, border: .Some(solid(LINE)), radius: 16.0, pad: ui.Insets.xy(clue_pad(m), 0.0),
+    })
+    let nav = clue_nav(m)
+    let chip = clue_chip(m)
+    v.row("clue-bar", ui.Box { w: .Fixed { pt: width }, h: .Fixed { pt: m.clue_h }, align: .Center, gap: clue_gap(m), style: card }, |mut v| {
+        if slot_ix < 0i64 {
+            line(mut v, "none", "Pick a square to begin.", clue_size(m), ui.FACE_MEDIUM, MUTED, 24.0)
+        } else {
+            let slot = p.slots[slot_ix.to_u64()]
+            let label = if m.narrow || m.split { "${slot.number}${if slot.dir == ACROSS { "A" } else { "D" }}" } else { "${slot.number} ${dir_name(slot.dir)}" }
+            v.col("chip", ui.Box { w: .Fixed { pt: chip }, h: .Hug }, |mut v| {
+                button_box_chip(mut v, label, chip, nav)
+                v.describe(0u8, "${slot.number} ${dir_name(slot.dir)}, ${nice(slot.text)}, ${slot.len} letters, switch direction")
+            })
+            let text_width = clue_text_w(m, width)
+            let t = clue_type(m, slot.text, text_width)
+            if m.wide {
+                text_block(mut v, "clue", slot.text, text_width, t.size, ui.FACE_MEDIUM, INK, t.line_h, t.max_lines, false)
+            } else {
+                // Tapping the clue turns it, or opens the list where there is no Clues button.
+                let tap = v.style(ui.Style { bg: .Some(col(CARD, 0.0)), pressed_bg: .Some(solid(HOVER)), radius: 8.0, pad: ui.Insets.zero() })
+                v.col("clue-tap", ui.Box { w: .Fixed { pt: text_width }, h: .Fixed { pt: m.clue_h - 4.0 }, justify: .Center, style: tap }, |mut v| {
+                    v.on_click(if m.actions { Msg.ToggleDir } else { Msg.OpenClues })
+                    v.describe(0u8, "${nice(slot.text)}, ${if m.actions { "switch direction" } else { "open clues" }}")
+                    text_block(mut v, "clue", slot.text, text_width, t.size, ui.FACE_MEDIUM, INK, t.line_h, t.max_lines, false)
+                })
+            }
+            v.row("arrows", ui.Box { w: .Fixed { pt: nav * 2.0 }, h: .Hug, gap: 0.0, align: .Center }, |mut v| {
+                button_chevron(mut v, "prev", "‹", Msg.PrevClue, nav)
+                v.describe(0u8, "Previous clue")
+                button_chevron(mut v, "next", "›", Msg.NextClue, nav)
+                v.describe(0u8, "Next clue")
+            })
+        }
+    })
+}
+
+/// Blue always means "you are here", whatever the puzzle's own color.
+/// Fixed width, so stepping from "1 Across" to "12 Down" never shifts the clue beside it.
+fn button_box_chip(mut v: ui.View<Msg>, label: str, w: f32, h: f32) {
+    let st = v.style(ui.Style {
+        bg: .Some(solid(WORD_BG)), hover_bg: .Some(col(COBALT, 0.16)), pressed_bg: .Some(col(COBALT, 0.20)),
+        color: .Some(solid(COBALT)), font: font_center(13.5, ui.FACE_SEMIBOLD), radius: 10.0, pad: ui.Insets.zero(),
+    })
+    v.button_box("dir", label, .Fixed { pt: w }, .Fixed { pt: h }, st, Msg.ToggleDir)
+}
+
+pub fn dir_name(dir: u8) -> str { if dir == ACROSS { "Across" } else { "Down" } }
+
+/// What a screen reader says for a square: "Row 1, column 4, blank, 1 Across, 4 Down, selected".
+pub fn cell_label(p: Puzzle, g: Game, idx: u64) -> str {
+    let n = p.size.to_u64()
+    let out = "Row ${idx / n + 1u64}, column ${idx % n + 1u64}, "
+    if g.cells[idx] == 0u8 { out.push("blank") } else { out.push("letter ${str_from_byte(g.cells[idx])}") }
+    for dir in [ACROSS, DOWN] {
+        let slot = slot_of(p, idx, dir)
+        if slot >= 0i64 { out.push(", ${p.slots[slot.to_u64()].number} ${dir_name(dir)}") }
+    }
+    if idx == g.cursor.to_u64() && !g.solved { out.push(", selected") }
+    if g.wrong[idx] != 0u8 { out.push(", needs another look") }
+    if g.revealed[idx] != 0u8 { out.push(", revealed") }
+    out
+}
+
+fn cell_view(s: Model, mut v: ui.View<Msg>, p: Puzzle, g: Game, idx: u64, cell_px: f32, active_slot: i64) {
+    let size: ui.Sizing = .Fixed { pt: cell_px }
+    if p.solution[idx] == 0u8 {
+        v.stack_ix(idx, ui.Box { w: size, h: size }, |mut v| { v.decorative() })
+        return
+    }
+    let cursor = idx == g.cursor.to_u64() && !g.solved
+    let in_word = active_slot >= 0i64 && (p.across_slot[idx].to_i64() == active_slot || p.down_slot[idx].to_i64() == active_slot)
+    let wrong = g.wrong[idx] != 0u8
+    let revealed = g.revealed[idx] != 0u8
+    let flash = s.flash_cells[idx] != 0u8
+    let bg = if g.solved { if in_word { MINT_WORD } else { MINT } }
+        else if flash { MINT }
+        else if cursor { BUTTER }
+        else if wrong { PEACH }
+        else if in_word { WORD_BG }
+        else { WHITE_CELL }
+    let ink = if wrong { TOMATO_DEEP } else if g.solved || flash { MINT_INK } else if revealed { COBALT } else { INK }
+    let st = v.style(ui.Style {
+        bg: .Some(solid(bg)),
+        hover_bg: .Some(solid(if cursor || g.solved || flash || wrong { bg } else if in_word { 0xCFDFF0u32 } else { 0xF6EFDFu32 })),
+        pressed_bg: .Some(solid(bg)),
+        border_w: if cursor { 2.0 } else { 0.0 },
+        border: if cursor { .Some(solid(INK)) } else { .None },
+    })
+    let big = cell_px >= 60.0
+    let letter_size: f32 = std.num.clamp<f32>(cell_px * (if big { 0.48 } else { 0.56 }), 11.0, 50.0).round()
+    // On phone-size squares the clue number keeps a readable floor and the letter makes room for it.
+    let phone = cell_px < 30.0
+    let num_size: f32 = if big { std.num.clamp<f32>(cell_px * 0.15, 10.0, 14.0) }
+        else if cell_px < 18.0 { 7.5 }
+        else if phone { std.num.clamp<f32>(cell_px * 0.32, 8.0, 11.0) }
+        else { std.num.clamp<f32>(cell_px * 0.26, 6.5, 11.0) }
+    let inset: f32 = if big { 6.0 } else if phone { 1.5 } else { 3.0 }
+    v.stack_ix(idx, ui.Box { w: size, h: size, style: st }, |mut v| {
+        v.on_click(Msg.Cell { ix: idx.to_u8() })
+        v.describe(0u8, cell_label(p, g, idx))
+        if p.numbers[idx] > 0u8 {
+            let pad = v.style(ui.Style { pad: ui.Insets { left: inset, top: (inset * 0.7).round(), right: 0.0, bottom: 0.0, specified: true } })
+            v.col("num", ui.Box { w: .Fill, h: .Hug, style: pad }, |mut v| {
+                line(mut v, "n", u8_text(p.numbers[idx]), num_size, ui.FACE_MEDIUM, if cursor { INK } else { INK_SOFT }, (num_size * 1.15).ceil())
+            })
+        }
+        if g.cells[idx] != 0u8 {
+            // Letters sit a touch low, clear of the clue number.
+            let drop = v.style(ui.Style { pad: ui.Insets { left: 0.0, top: if big { 0.0 } else { (cell_px * (if phone { 0.21 } else { 0.19 })).round() }, right: 0.0, bottom: 0.0, specified: true } })
+            v.col("letter", ui.Box { w: .Fill, h: .Fill, justify: .Center, style: drop }, |mut v| {
+                line_center(mut v, "l", str_from_byte(g.cells[idx]), letter_size, ui.FACE_SEMIBOLD, ink, letter_size)
+            })
+        }
+        if wrong || revealed {
+            let d: f32 = if big { 7.0 } else if cell_px >= 30.0 { 5.0 } else { 3.0 }
+            v.col("mark", ui.Box { w: .Fill, h: .Fill, align: .End, style: v.style(ui.Style { pad: ui.Insets.all(if big { 6.0 } else { 3.0 }) }) }, |mut v| {
+                dot(mut v, "d", d, if wrong { TOMATO } else { COBALT })
+            })
+        }
+    })
+}
+
+fn grid_view(s: Model, mut v: ui.View<Msg>, m: SolveGeom) {
+    let p = selected_puzzle(s)
+    let g = selected_game(s)
+    let n = p.size.to_u64()
+    let active_slot = current_slot(p, g)
+    let st = v.style(ui.Style {
+        bg: .Some(solid(INK)), radius: 4.0, pad: ui.Insets.all(GRID_EDGE), clip_children: true,
+        shadow_blur: 22.0, shadow_dy: 8.0, shadow_alpha: 0.10,
+    })
+    v.col("grid", ui.Box { w: .Fixed { pt: m.grid }, h: .Fixed { pt: m.grid }, gap: GRID_LINE, style: st }, |mut v| {
+        for r in 0..n {
+            v.row_ix(r, ui.Box { w: .Fill, h: .Fixed { pt: m.cell }, gap: GRID_LINE }, |mut v| {
+                for c in 0..n { cell_view(s, mut v, p, g, r * n + c, m.cell, active_slot) }
+            })
+        }
+    })
+}
+
+fn clue_row(s: Model, mut v: ui.View<Msg>, slot_ix: u64, width: f32, size: f32, pad_y: f32) {
+    let p = selected_puzzle(s)
+    let g = selected_game(s)
+    let slot = p.slots[slot_ix]
+    let active = slot_ix.to_i64() == current_slot(p, g)
+    let cross = !active && slot_ix.to_i64() == crossing_slot(p, g) && !g.solved
+    // Finished clues step back while she solves. In a solved puzzle they are all worth reading again.
+    let filled = !g.solved && slot_is_filled(p, g, slot_ix)
+    let lh = (size * 1.32).ceil()
+    let num_w: f32 = 25.0
+    let text_width = width - 16.0 - 1.0 - num_w
+    let lines = wrap_lines(nice(slot.text), text_width, size, ui.FACE_REGULAR, 4u64)
+    let text_h = lines.len().to_f32() * lh
+    let st = v.style(ui.Style {
+        bg: .Some(if active { solid(WORD_BG) } else { col(PAPER, 0.0) }),
+        hover_bg: .Some(if active { solid(WORD_BG) } else { solid(HOVER) }),
+        pressed_bg: .Some(solid(PAPER_DEEP)),
+        radius: 8.0,
+        pad: ui.Insets.xy(8.0, pad_y),
+    })
+    v.row("clue-${slot_ix}", ui.Box { w: .Fixed { pt: width }, h: .Fixed { pt: text_h + pad_y * 2.0 }, align: .Start, gap: 0.0, style: st }, |mut v| {
+        v.on_click(Msg.Clue { ix: slot_ix.to_u16() })
+        v.describe(0u8, "${slot.number} ${dir_name(slot.dir)}, ${nice(slot.text)}${if filled { ", filled in" } else { "" }}")
+        if active || cross {
+            v.surface("mark", if slot.dir == ACROSS { MARK_ACROSS } else { MARK_DOWN }, .Fixed { pt: 1.0 }, .Fixed { pt: text_h })
+        } else {
+            v.spacer("mark", .Fixed { pt: 1.0 }, .Fixed { pt: 1.0 })
+        }
+        let num_ink = if active || cross { COBALT } else if filled { MUTED } else { INK_SOFT }
+        v.text_box("num", u8_text(slot.number), .Fixed { pt: num_w }, .Fixed { pt: lh }, v.style(text_style(size - 1.5, if active || cross { ui.FACE_BOLD } else { ui.FACE_SEMIBOLD }, num_ink, 1.0)))
+        text_lines(mut v, "clue", lines, text_width, size, ui.FACE_REGULAR, if active { INK } else if filled { MUTED } else { INK }, lh, false)
+    })
+}
+
+/// One scrolling clue list. The same column serves the laptop card and the phone sheet.
+pub fn clue_list(s: Model, mut v: ui.View<Msg>, dir: u8, width: f32, size: f32, pad_y: f32) {
+    let p = selected_puzzle(s)
+    v.scroll(if dir == ACROSS { "across-list" } else { "down-list" }, ui.Box { w: .Fixed { pt: width }, h: .Fill }, |mut v| {
+        v.col("items", ui.Box { w: .Fill, h: .Hug, gap: 1.0 }, |mut v| {
+            v.spacer("start", .Fill, .Fixed { pt: 5.0 })
+            if dir == ACROSS {
+                for slot_ix in p.across { clue_row(s, mut v, slot_ix, width, size, pad_y) }
+            } else {
+                for slot_ix in p.down { clue_row(s, mut v, slot_ix, width, size, pad_y) }
+            }
+            v.spacer("end", .Fill, .Fixed { pt: 10.0 })
+        })
+    })
+}
+
+fn clue_card(s: Model, mut v: ui.View<Msg>, m: SolveGeom) {
+    let p = selected_puzzle(s)
+    let large = p.size > 9u8
+    let pad_x: f32 = 12.0
+    let card = v.style(ui.Style {
+        bg: .Some(solid(CARD)), border_w: 1.0, border: .Some(solid(LINE)), radius: 16.0,
+        pad: ui.Insets { left: pad_x, top: 14.0, right: pad_x, bottom: 0.0, specified: true }, clip_children: true,
+    })
+    let col_w = ((m.card_w - 2.0 - pad_x * 2.0 - 8.0) * 0.5).floor()
+    let size: f32 = if large { 14.0 } else if p.size > 5u8 { 15.5 } else { 16.0 }
+    let pad_y: f32 = if large { 5.0 } else if p.size > 5u8 { 10.0 } else { 13.0 }
+    v.col("clue-card", ui.Box { w: .Fixed { pt: m.card_w }, h: .Fixed { pt: m.clue_h + m.gap + m.grid }, style: card, gap: 0.0 }, |mut v| {
+        let head = v.style(ui.Style { pad: ui.Insets.xy(8.0, 0.0) })
+        v.row("clue-head", ui.Box { w: .Fill, h: .Fixed { pt: 30.0 }, align: .Center, justify: .SpaceBetween, style: head }, |mut v| {
+            line(mut v, "title", p.title, 24.0, FACE_SERIF, INK, 30.0)
+            line(mut v, "meta", "${p.size.to_u64()}×${p.size.to_u64()}  ·  ${difficulty_label(p.difficulty)}", 12.5, ui.FACE_MEDIUM, MUTED, 18.0)
+        })
+        if !large {
+            v.col("note-wrap", ui.Box { w: .Fill, h: .Hug, style: head }, |mut v| {
+                text_block(mut v, "note", p.note, m.card_w - 2.0 - pad_x * 2.0 - 16.0, 15.0, FACE_SERIF_ITALIC, INK_SOFT, 22.0, 1u64, false)
+            })
+        }
+        v.spacer("g1", .Fill, .Fixed { pt: if large { 9.0 } else { 14.0 } })
+        v.row("clue-cols", ui.Box { w: .Fill, h: .Fill, gap: 8.0, align: .Start }, |mut v| {
+            for dir in 0..2u64 {
+                v.col_ix(dir, ui.Box { w: .Fixed { pt: col_w }, h: .Fill, gap: 0.0 }, |mut v| {
+                    v.row("head", ui.Box { w: .Fill, h: .Fixed { pt: 25.0 }, style: head }, |mut v| {
+                        line(mut v, "label", if dir == 0u64 { "ACROSS" } else { "DOWN" }, 11.0, FACE_CAPS, MUTED, 18.0)
+                    })
+                    // Clues slide under this rule as the list scrolls.
+                    hairline(mut v, "rule", LINE)
+                    clue_list(s, mut v, dir.to_u8(), col_w, size, pad_y)
+                })
+            }
+        })
+    })
+}
+
+fn key_style(tinted: bool, size: f32) -> ui.Style {
+    ui.Style {
+        bg: .Some(solid(if tinted { TOMATO_TINT } else { WHITE_CELL })),
+        pressed_bg: .Some(solid(if tinted { 0xF0C5B3u32 } else { BUTTER })),
+        border_w: 1.0,
+        border: .Some(solid(if tinted { 0xEBC9BAu32 } else { LINE })),
+        color: .Some(solid(if tinted { TOMATO_DEEP } else { INK })),
+        font: font_center(size, ui.FACE_SEMIBOLD),
+        radius: 7.0,
+        pad: ui.Insets.zero(),
+    }
+}
+
+/// Turns the word. Both directions are named, with the current one inked in, so it reads as a switch.
+fn direction_key(mut v: ui.View<Msg>, dir: u8, w: f32, h: f32) {
+    let size: f32 = if w < 46.0 { 11.0 } else { 12.0 }
+    v.col("dir", ui.Box { w: .Fixed { pt: w }, h: .Fixed { pt: h }, gap: 0.0, justify: .Center, style: v.style(key_style(true, 12.0)) }, |mut v| {
+        v.on_click(Msg.ToggleDir)
+        v.describe(0u8, "Switch to ${dir_name(1u8 - dir)}")
+        for d in [ACROSS, DOWN] {
+            let on = d == dir
+            line_center(mut v, dir_name(d), dir_name(d), size, if on { ui.FACE_BOLD } else { ui.FACE_REGULAR }, if on { TOMATO_DEEP } else { MUTED }, 16.0)
+        }
+    })
+}
+
+/// Three rows, like the phone keyboards a thumb already knows. Direction and delete flank the last one.
+fn on_screen_keyboard(s: Model, mut v: ui.View<Msg>, m: SolveGeom, width: f32) {
+    let g = selected_game(s)
+    let gap: f32 = if m.narrow || m.split { 4.0 } else { 6.0 }
+    let key_w = ((width - 9.0 * gap) / 10.0).floor()
+    let rows: [str; 3] = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"]
+    v.col("keyboard", ui.Box { w: .Fixed { pt: width }, h: .Hug, gap: KEY_GAP }, |mut v| {
+        let st = v.style(key_style(false, if m.narrow || m.split { 18.0 } else { 20.0 }))
+        for r in 0..3u64 {
+            v.row_ix(r, ui.Box { w: .Fill, h: .Fixed { pt: m.key_h }, gap, align: .Center, justify: .Center }, |mut v| {
+                let side = (key_w * 1.5 + gap * 0.5).floor()
+                if r == 2u64 { direction_key(mut v, g.dir, side, m.key_h) }
+                let row = rows[r]
+                for j in 0..row.len() {
+                    let ch = row.byte(j)
+                    let label = str_from_byte(ch)
+                    v.button_box(label, label, .Fixed { pt: key_w }, .Fixed { pt: m.key_h }, st, Msg.Letter { ch })
+                }
+                if r == 2u64 {
+                    v.button_box("del", "Delete", .Fixed { pt: side }, .Fixed { pt: m.key_h }, v.style(key_style(false, if side < 46.0 { 11.0 } else { 12.5 })), Msg.Backspace)
+                }
+            })
+        }
+    })
+}
+
+fn action_row(s: Model, mut v: ui.View<Msg>, h: f32) {
+    let (check, check_msg) = check_button(selected_puzzle(s), selected_game(s))
+    v.row("actions", ui.Box { w: .Fill, h: .Fixed { pt: h }, gap: 8.0 }, |mut v| {
+        button_secondary(mut v, "check", check, check_msg, true, h)
+        button_secondary(mut v, "reveal", "Reveal word", Msg.AskReveal { scope: 1u8 }, true, h)
+        button_secondary(mut v, "clues", "Clues", Msg.OpenClues, true, h)
+    })
+}
+
+/// What replaces the keys and actions once a puzzle is solved. Exactly as tall, so the grid never moves.
+fn solved_panel(s: Model, mut v: ui.View<Msg>, m: SolveGeom, width: f32) {
+    v.col("solved-panel", ui.Box { w: .Fixed { pt: width }, h: .Fixed { pt: controls_h(m) }, gap: 0.0, justify: .Center }, |mut v| {
+        line_center(mut v, "done", solved_text(selected_game(s)), 19.0, FACE_SERIF, MINT_INK, 26.0)
+        v.spacer("g1", .Fill, .Fixed { pt: 8.0 })
+        v.row("review", ui.Box { w: .Fill, h: .Fixed { pt: 44.0 }, gap: 8.0 }, |mut v| {
+            button_secondary(mut v, "clues", "Clues", Msg.OpenClues, true, 44.0)
+            button_secondary(mut v, "replay", "Play again", Msg.AskReplay, true, 44.0)
+        })
+        v.spacer("g2", .Fill, .Fixed { pt: 8.0 })
+        button_primary(mut v, "home", "Back to today", Msg.GoHome, true, 44.0)
+    })
+}
+
+/// The clues in the direction being solved, for a tablet's side column.
+fn side_list(s: Model, mut v: ui.View<Msg>, m: SolveGeom) {
+    let dir = selected_game(s).dir
+    let card = v.style(ui.Style {
+        bg: .Some(solid(CARD)), border_w: 1.0, border: .Some(solid(LINE)), radius: 16.0,
+        pad: ui.Insets { left: 8.0, top: 8.0, right: 8.0, bottom: 0.0, specified: true }, clip_children: true,
+    })
+    v.col("side-list", ui.Box { w: .Fixed { pt: m.card_w }, h: .Fixed { pt: m.list_h }, gap: 0.0, style: card }, |mut v| {
+        v.row("head", ui.Box { w: .Fill, h: .Fixed { pt: 24.0 }, style: v.style(ui.Style { pad: ui.Insets.xy(8.0, 0.0) }) }, |mut v| {
+            line(mut v, "label", if dir == ACROSS { "ACROSS" } else { "DOWN" }, 11.0, FACE_CAPS, MUTED, 18.0)
+        })
+        hairline(mut v, "rule", LINE)
+        clue_list(s, mut v, dir, m.card_w - 18.0, 15.0, 11.0)
+    })
+}
+
+/// Everything under the header.
+fn solve_body(s: Model, mut v: ui.View<Msg>, m: SolveGeom) {
+    let solved = selected_game(s).solved
+    v.spacer("top", .Fill, .Fixed { pt: m.top })
+    v.row("body", ui.Box { w: .Fill, h: .Fill, gap: 0.0, align: .Start }, |mut v| {
+        v.spacer("left", .Fixed { pt: m.left }, .Fixed { pt: 1.0 })
+        if m.wide {
+            v.col("board", ui.Box { w: .Fixed { pt: m.grid }, h: .Hug, gap: m.gap }, |mut v| {
+                clue_bar(s, mut v, m.grid, m)
+                grid_view(s, mut v, m)
+            })
+            v.spacer("gutter", .Fixed { pt: 28.0 }, .Fixed { pt: 1.0 })
+            clue_card(s, mut v, m)
+        } else if m.split {
+            grid_view(s, mut v, m)
+            v.spacer("gutter", .Fixed { pt: gutter_w(m) }, .Fixed { pt: 1.0 })
+            v.col("side", ui.Box { w: .Fixed { pt: m.card_w }, h: .Hug, gap: m.gap }, |mut v| {
+                clue_bar(s, mut v, m.card_w, m)
+                if !solved { action_row(s, mut v, m.action_h) }
+                if m.list_h > 0.0 { side_list(s, mut v, m) }
+                if solved { solved_panel(s, mut v, m, m.card_w) } else { on_screen_keyboard(s, mut v, m, m.card_w) }
+            })
+        } else {
+            v.col("stacked", ui.Box { w: .Fixed { pt: m.content_w }, h: .Fill, gap: m.gap, align: .Center }, |mut v| {
+                clue_bar(s, mut v, m.content_w, m)
+                grid_view(s, mut v, m)
+                if m.actions && !solved { action_row(s, mut v, m.action_h) }
+                v.spacer("push", .Fill, .Fill)
+                if solved { solved_panel(s, mut v, m, m.content_w) } else { on_screen_keyboard(s, mut v, m, m.content_w) }
+                v.spacer("safe", .Fill, .Fixed { pt: 2.0 })
+            })
+        }
+    })
+}
+
+pub fn draw_solve(s: Model, mut v: ui.View<Msg>, w: f32, h: f32) {
+    let m = solve_geom(selected_puzzle(s).size, w, h, s.touch)
+    v.col("solve", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+        solve_header(s, mut v, w, m)
+        if m.scroll_h > 0.0 {
+            v.scroll("solve-scroll", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+                v.col("page", ui.Box { w: .Fill, h: .Fixed { pt: m.scroll_h }, gap: 0.0 }, |mut v| { solve_body(s, mut v, m) })
+            })
+        } else {
+            solve_body(s, mut v, m)
+        }
+    })
+}

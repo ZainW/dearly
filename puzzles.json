@@ -1,0 +1,3755 @@
+[
+  {
+    "id": "L01",
+    "title": "Dig Here",
+    "kind": "Large",
+    "size": 15,
+    "tone": 3,
+    "difficulty": 2,
+    "par_minutes": 12,
+    "note": "A little mystery, a good map, and nowhere to be.",
+    "rows": [
+      "TWAS.DANUBE....",
+      "REST.EDISON.FLY",
+      "EASE.REPEAL.LIE",
+      "KNEECAP.DRACULA",
+      "..SPLIT..DRAMAS",
+      "UNSEAL..NEGLECT",
+      "SEEDY.LAUREL...",
+      "ADD..TEXTS..PAY",
+      "...BARNES.SHALE",
+      "STEERED..STASIS",
+      "CAMERA..COURT..",
+      "EMPRESS.RIBBONS",
+      "NET.SUPPER.ORAL",
+      "TRY.TROUPE.RATE",
+      "....SETTEE.SLOW"
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "TWAS",
+        "text": "\"___ the night before Christmas ...\""
+      },
+      {
+        "dir": "A",
+        "answer": "DANUBE",
+        "text": "River through Vienna and Budapest"
+      },
+      {
+        "dir": "A",
+        "answer": "REST",
+        "text": "Relax"
+      },
+      {
+        "dir": "A",
+        "answer": "EDISON",
+        "text": "Menlo Park inventor"
+      },
+      {
+        "dir": "A",
+        "answer": "FLY",
+        "text": "Buzz around"
+      },
+      {
+        "dir": "A",
+        "answer": "EASE",
+        "text": "Comfort"
+      },
+      {
+        "dir": "A",
+        "answer": "REPEAL",
+        "text": "Strike from the books, as a law"
+      },
+      {
+        "dir": "A",
+        "answer": "LIE",
+        "text": "Fib"
+      },
+      {
+        "dir": "A",
+        "answer": "KNEECAP",
+        "text": "Patella, familiarly"
+      },
+      {
+        "dir": "A",
+        "answer": "DRACULA",
+        "text": "Stoker's count"
+      },
+      {
+        "dir": "A",
+        "answer": "SPLIT",
+        "text": "Banana ___ (sundae)"
+      },
+      {
+        "dir": "A",
+        "answer": "DRAMAS",
+        "text": "\"Succession\" and \"The Crown,\" for two"
+      },
+      {
+        "dir": "A",
+        "answer": "UNSEAL",
+        "text": "Open, as an envelope"
+      },
+      {
+        "dir": "A",
+        "answer": "NEGLECT",
+        "text": "Fail to tend"
+      },
+      {
+        "dir": "A",
+        "answer": "SEEDY",
+        "text": "Like a dive bar, often"
+      },
+      {
+        "dir": "A",
+        "answer": "LAUREL",
+        "text": "Wreath leaf for a winner"
+      },
+      {
+        "dir": "A",
+        "answer": "ADD",
+        "text": "Sum up"
+      },
+      {
+        "dir": "A",
+        "answer": "TEXTS",
+        "text": "Thumb-typed messages"
+      },
+      {
+        "dir": "A",
+        "answer": "PAY",
+        "text": "Spend money"
+      },
+      {
+        "dir": "A",
+        "answer": "BARNES",
+        "text": "Noble's partner in bookselling"
+      },
+      {
+        "dir": "A",
+        "answer": "SHALE",
+        "text": "Layered rock"
+      },
+      {
+        "dir": "A",
+        "answer": "STEERED",
+        "text": "Took the wheel"
+      },
+      {
+        "dir": "A",
+        "answer": "STASIS",
+        "text": "State of no change"
+      },
+      {
+        "dir": "A",
+        "answer": "CAMERA",
+        "text": "Shutterbug's device"
+      },
+      {
+        "dir": "A",
+        "answer": "COURT",
+        "text": "Woo, old-style"
+      },
+      {
+        "dir": "A",
+        "answer": "EMPRESS",
+        "text": "Catherine the Great, for one"
+      },
+      {
+        "dir": "A",
+        "answer": "RIBBONS",
+        "text": "County fair prizes"
+      },
+      {
+        "dir": "A",
+        "answer": "NET",
+        "text": "Tennis divider"
+      },
+      {
+        "dir": "A",
+        "answer": "SUPPER",
+        "text": "Evening meal"
+      },
+      {
+        "dir": "A",
+        "answer": "ORAL",
+        "text": "Spoken"
+      },
+      {
+        "dir": "A",
+        "answer": "TRY",
+        "text": "Attempt"
+      },
+      {
+        "dir": "A",
+        "answer": "TROUPE",
+        "text": "Band of performers"
+      },
+      {
+        "dir": "A",
+        "answer": "RATE",
+        "text": "Price per hour"
+      },
+      {
+        "dir": "A",
+        "answer": "SETTEE",
+        "text": "Small sofa"
+      },
+      {
+        "dir": "A",
+        "answer": "SLOW",
+        "text": "Not speedy"
+      },
+      {
+        "dir": "D",
+        "answer": "TREK",
+        "text": "Long hike"
+      },
+      {
+        "dir": "D",
+        "answer": "USA",
+        "text": "Chant at the Olympics"
+      },
+      {
+        "dir": "D",
+        "answer": "SCENT",
+        "text": "What a candle gives a room"
+      },
+      {
+        "dir": "D",
+        "answer": "WEAN",
+        "text": "Gradually detach (from)"
+      },
+      {
+        "dir": "D",
+        "answer": "NED",
+        "text": "Flanders of Springfield"
+      },
+      {
+        "dir": "D",
+        "answer": "TAMER",
+        "text": "Big-top whip cracker"
+      },
+      {
+        "dir": "D",
+        "answer": "ASSESSED",
+        "text": "Sized up"
+      },
+      {
+        "dir": "D",
+        "answer": "EMPTY",
+        "text": "Vacant"
+      },
+      {
+        "dir": "D",
+        "answer": "STEEPED",
+        "text": "Like tea left in the pot"
+      },
+      {
+        "dir": "D",
+        "answer": "BEER",
+        "text": "Pub pint"
+      },
+      {
+        "dir": "D",
+        "answer": "CLAY",
+        "text": "Potter's material"
+      },
+      {
+        "dir": "D",
+        "answer": "ARRESTS",
+        "text": "Police blotter entries"
+      },
+      {
+        "dir": "D",
+        "answer": "DERAIL",
+        "text": "Throw off track"
+      },
+      {
+        "dir": "D",
+        "answer": "TREASURE",
+        "text": "Chest contents, perhaps"
+      },
+      {
+        "dir": "D",
+        "answer": "ADEPT",
+        "text": "Highly skilled"
+      },
+      {
+        "dir": "D",
+        "answer": "LEND",
+        "text": "Loan out"
+      },
+      {
+        "dir": "D",
+        "answer": "SPOT",
+        "text": "Mark"
+      },
+      {
+        "dir": "D",
+        "answer": "NIP",
+        "text": "Little bite"
+      },
+      {
+        "dir": "D",
+        "answer": "AXE",
+        "text": "Lumberjack's tool"
+      },
+      {
+        "dir": "D",
+        "answer": "PUT",
+        "text": "Place"
+      },
+      {
+        "dir": "D",
+        "answer": "USED",
+        "text": "Secondhand"
+      },
+      {
+        "dir": "D",
+        "answer": "NUTS",
+        "text": "Bolts' partners"
+      },
+      {
+        "dir": "D",
+        "answer": "CREPE",
+        "text": "Thin French pancake"
+      },
+      {
+        "dir": "D",
+        "answer": "BOARDERS",
+        "text": "Rooming house residents"
+      },
+      {
+        "dir": "D",
+        "answer": "SOIREE",
+        "text": "Evening party"
+      },
+      {
+        "dir": "D",
+        "answer": "ENLARGE",
+        "text": "Blow up, as a photo"
+      },
+      {
+        "dir": "D",
+        "answer": "STUB",
+        "text": "Ticket end"
+      },
+      {
+        "dir": "D",
+        "answer": "CALL",
+        "text": "Umpire's decision"
+      },
+      {
+        "dir": "D",
+        "answer": "HARBORS",
+        "text": "Safe places for ships"
+      },
+      {
+        "dir": "D",
+        "answer": "FLUME",
+        "text": "Log ride channel"
+      },
+      {
+        "dir": "D",
+        "answer": "PASTORAL",
+        "text": "Like a scene of shepherds and sheep"
+      },
+      {
+        "dir": "D",
+        "answer": "LILAC",
+        "text": "Purple spring bloom"
+      },
+      {
+        "dir": "D",
+        "answer": "ALI",
+        "text": "Boxer who \"floated like a butterfly\""
+      },
+      {
+        "dir": "D",
+        "answer": "NATO",
+        "text": "Brussels-based defense alliance"
+      },
+      {
+        "dir": "D",
+        "answer": "YEAST",
+        "text": "Bread riser"
+      },
+      {
+        "dir": "D",
+        "answer": "YES",
+        "text": "\"Absolutely!\""
+      },
+      {
+        "dir": "D",
+        "answer": "SLEW",
+        "text": "Whole bunch"
+      }
+    ]
+  },
+  {
+    "id": "L02",
+    "title": "Lights Left On",
+    "kind": "Large",
+    "size": 15,
+    "tone": 4,
+    "difficulty": 2,
+    "par_minutes": 13,
+    "note": "A cozy little haunting. Blanket recommended.",
+    "rows": [
+      "PROSPER..ROAD..",
+      "RECEIVE..UNLOAD",
+      "ESCAPES..MEAGRE",
+      "ACUTE.UNDO.SHOP",
+      "CUPS.CLEARS.OUT",
+      "HEY.ALTAR.CRUSH",
+      "...SPA.RELEASE.",
+      ".POURS...UNFED.",
+      ".APROPOS.PET...",
+      "PREEN.BASIS.LAG",
+      "EAR.STEFAN.SETH",
+      "SPAT.EYED.GUSTO",
+      "TETHER..DRESSES",
+      "STEALS..LENIENT",
+      "..DIME..EXTENDS"
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "PROSPER",
+        "text": "\"Live long and ___\""
+      },
+      {
+        "dir": "A",
+        "answer": "ROAD",
+        "text": "Highway"
+      },
+      {
+        "dir": "A",
+        "answer": "RECEIVE",
+        "text": "Get, as a package"
+      },
+      {
+        "dir": "A",
+        "answer": "UNLOAD",
+        "text": "Empty the dishwasher"
+      },
+      {
+        "dir": "A",
+        "answer": "ESCAPES",
+        "text": "Houdini specialties"
+      },
+      {
+        "dir": "A",
+        "answer": "MEAGRE",
+        "text": "Scanty, to a Brit"
+      },
+      {
+        "dir": "A",
+        "answer": "ACUTE",
+        "text": "Less than 90 degrees"
+      },
+      {
+        "dir": "A",
+        "answer": "UNDO",
+        "text": "Reverse"
+      },
+      {
+        "dir": "A",
+        "answer": "SHOP",
+        "text": "Store"
+      },
+      {
+        "dir": "A",
+        "answer": "CUPS",
+        "text": "Sixteen of them make a gallon"
+      },
+      {
+        "dir": "A",
+        "answer": "CLEARS",
+        "text": "Makes it over, as a hurdle"
+      },
+      {
+        "dir": "A",
+        "answer": "OUT",
+        "text": "Not in"
+      },
+      {
+        "dir": "A",
+        "answer": "HEY",
+        "text": "\"Yo!\""
+      },
+      {
+        "dir": "A",
+        "answer": "ALTAR",
+        "text": "Where \"I do\"s are exchanged"
+      },
+      {
+        "dir": "A",
+        "answer": "CRUSH",
+        "text": "Schoolyard infatuation"
+      },
+      {
+        "dir": "A",
+        "answer": "SPA",
+        "text": "Relaxing retreat"
+      },
+      {
+        "dir": "A",
+        "answer": "RELEASE",
+        "text": "Let go"
+      },
+      {
+        "dir": "A",
+        "answer": "POURS",
+        "text": "Rains cats and dogs"
+      },
+      {
+        "dir": "A",
+        "answer": "UNFED",
+        "text": "Still waiting for dinner, say"
+      },
+      {
+        "dir": "A",
+        "answer": "APROPOS",
+        "text": "Fitting, from the French"
+      },
+      {
+        "dir": "A",
+        "answer": "PET",
+        "text": "Furry friend"
+      },
+      {
+        "dir": "A",
+        "answer": "PREEN",
+        "text": "Fuss over feathers"
+      },
+      {
+        "dir": "A",
+        "answer": "BASIS",
+        "text": "Foundation for an argument"
+      },
+      {
+        "dir": "A",
+        "answer": "LAG",
+        "text": "Fall behind"
+      },
+      {
+        "dir": "A",
+        "answer": "EAR",
+        "text": "Corn unit"
+      },
+      {
+        "dir": "A",
+        "answer": "STEFAN",
+        "text": "Salvatore of \"The Vampire Diaries\""
+      },
+      {
+        "dir": "A",
+        "answer": "SETH",
+        "text": "Late-night host Meyers"
+      },
+      {
+        "dir": "A",
+        "answer": "SPAT",
+        "text": "Petty quarrel"
+      },
+      {
+        "dir": "A",
+        "answer": "EYED",
+        "text": "Gave the once-over"
+      },
+      {
+        "dir": "A",
+        "answer": "GUSTO",
+        "text": "Hearty enthusiasm"
+      },
+      {
+        "dir": "A",
+        "answer": "TETHER",
+        "text": "Leash"
+      },
+      {
+        "dir": "A",
+        "answer": "DRESSES",
+        "text": "Frocks"
+      },
+      {
+        "dir": "A",
+        "answer": "STEALS",
+        "text": "Bargains too good to pass up"
+      },
+      {
+        "dir": "A",
+        "answer": "LENIENT",
+        "text": "Going easy, as a judge"
+      },
+      {
+        "dir": "A",
+        "answer": "DIME",
+        "text": "Ten-cent coin"
+      },
+      {
+        "dir": "A",
+        "answer": "EXTENDS",
+        "text": "Pushes back, as a deadline"
+      },
+      {
+        "dir": "D",
+        "answer": "PREACH",
+        "text": "\"Practice what you ___\""
+      },
+      {
+        "dir": "D",
+        "answer": "PESTS",
+        "text": "Exterminator's targets"
+      },
+      {
+        "dir": "D",
+        "answer": "RESCUE",
+        "text": "Kind of dog from a shelter"
+      },
+      {
+        "dir": "D",
+        "answer": "PARAPET",
+        "text": "Low wall atop a castle"
+      },
+      {
+        "dir": "D",
+        "answer": "OCCUPY",
+        "text": "Keep busy"
+      },
+      {
+        "dir": "D",
+        "answer": "OPERATED",
+        "text": "Performed surgery"
+      },
+      {
+        "dir": "D",
+        "answer": "SEATS",
+        "text": "Stadium count"
+      },
+      {
+        "dir": "D",
+        "answer": "SURE",
+        "text": "Certain"
+      },
+      {
+        "dir": "D",
+        "answer": "THAI",
+        "text": "Pad ___ (noodle dish)"
+      },
+      {
+        "dir": "D",
+        "answer": "PIPE",
+        "text": "Plumber's tube"
+      },
+      {
+        "dir": "D",
+        "answer": "APRONS",
+        "text": "Cooks tie them on"
+      },
+      {
+        "dir": "D",
+        "answer": "ELM",
+        "text": "Shade tree"
+      },
+      {
+        "dir": "D",
+        "answer": "EVE",
+        "text": "Night before"
+      },
+      {
+        "dir": "D",
+        "answer": "CLASP",
+        "text": "Necklace fastener"
+      },
+      {
+        "dir": "D",
+        "answer": "TERSE",
+        "text": "Curt in reply"
+      },
+      {
+        "dir": "D",
+        "answer": "RESULT",
+        "text": "Outcome"
+      },
+      {
+        "dir": "D",
+        "answer": "OBEY",
+        "text": "Follow orders"
+      },
+      {
+        "dir": "D",
+        "answer": "NEAR",
+        "text": "Close by"
+      },
+      {
+        "dir": "D",
+        "answer": "SAFE",
+        "text": "Secure"
+      },
+      {
+        "dir": "D",
+        "answer": "DARE",
+        "text": "Double-dog challenge"
+      },
+      {
+        "dir": "D",
+        "answer": "SADDLE",
+        "text": "It's cinched before a trail ride"
+      },
+      {
+        "dir": "D",
+        "answer": "RUMOR",
+        "text": "Grapevine item"
+      },
+      {
+        "dir": "D",
+        "answer": "LUPIN",
+        "text": "Werewolf professor at Hogwarts"
+      },
+      {
+        "dir": "D",
+        "answer": "REX",
+        "text": "T. ___ (dinosaur)"
+      },
+      {
+        "dir": "D",
+        "answer": "ONE",
+        "text": "Single"
+      },
+      {
+        "dir": "D",
+        "answer": "SCENES",
+        "text": "Parts of an act"
+      },
+      {
+        "dir": "D",
+        "answer": "GENT",
+        "text": "Polite fellow"
+      },
+      {
+        "dir": "D",
+        "answer": "ALAS",
+        "text": "\"Woe is me!\""
+      },
+      {
+        "dir": "D",
+        "answer": "RAFT",
+        "text": "River float"
+      },
+      {
+        "dir": "D",
+        "answer": "SUSIE",
+        "text": "\"Wake Up Little ___\" (Everly Brothers hit)"
+      },
+      {
+        "dir": "D",
+        "answer": "DOGHOUSE",
+        "text": "Where a troublemaker is said to be"
+      },
+      {
+        "dir": "D",
+        "answer": "LESSEN",
+        "text": "Ease off"
+      },
+      {
+        "dir": "D",
+        "answer": "AROUSED",
+        "text": "Stirred from sleep"
+      },
+      {
+        "dir": "D",
+        "answer": "ATTEND",
+        "text": "Show up for"
+      },
+      {
+        "dir": "D",
+        "answer": "DEPTH",
+        "text": "Deep-end measurement"
+      },
+      {
+        "dir": "D",
+        "answer": "GHOSTS",
+        "text": "Pac-Man pursuers"
+      }
+    ]
+  },
+  {
+    "id": "L03",
+    "title": "Night-Light",
+    "kind": "Large",
+    "size": 15,
+    "tone": 2,
+    "difficulty": 2,
+    "par_minutes": 13,
+    "note": "Soft glow, big pillow.",
+    "rows": [
+      ".STRAPS..SHADES",
+      "ACROBAT.ELEMENT",
+      "PRIVATE.VERANDA",
+      "PETE.SECEDE.OUT",
+      "LEO.TYPO...SURE",
+      "ENNUI..DOGGONE.",
+      "...SPED.LILAC..",
+      "..MAPLE.ALIKE..",
+      "..OBESE.FADE...",
+      ".FOLDERS..EDIFY",
+      "DANE...RAGS.MOE",
+      "EBB.ENTIRE.SARA",
+      "BLEEDER.ENGAGES",
+      "REALITY.NEAREST",
+      "ADMITS..ASSIST."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "STRAPS",
+        "text": "Backpack loops"
+      },
+      {
+        "dir": "A",
+        "answer": "SHADES",
+        "text": "Sunglasses, casually"
+      },
+      {
+        "dir": "A",
+        "answer": "ACROBAT",
+        "text": "Circus tumbler"
+      },
+      {
+        "dir": "A",
+        "answer": "ELEMENT",
+        "text": "Periodic table entry"
+      },
+      {
+        "dir": "A",
+        "answer": "PRIVATE",
+        "text": "Rank below corporal"
+      },
+      {
+        "dir": "A",
+        "answer": "VERANDA",
+        "text": "Wraparound porch"
+      },
+      {
+        "dir": "A",
+        "answer": "PETE",
+        "text": "Seeger or Sampras"
+      },
+      {
+        "dir": "A",
+        "answer": "SECEDE",
+        "text": "Break away from the union"
+      },
+      {
+        "dir": "A",
+        "answer": "OUT",
+        "text": "Umpire's cry"
+      },
+      {
+        "dir": "A",
+        "answer": "LEO",
+        "text": "Sign of the lion"
+      },
+      {
+        "dir": "A",
+        "answer": "TYPO",
+        "text": "Misprint"
+      },
+      {
+        "dir": "A",
+        "answer": "SURE",
+        "text": "\"You bet!\""
+      },
+      {
+        "dir": "A",
+        "answer": "ENNUI",
+        "text": "Fancy word for boredom"
+      },
+      {
+        "dir": "A",
+        "answer": "DOGGONE",
+        "text": "Darned, to a cowpoke"
+      },
+      {
+        "dir": "A",
+        "answer": "SPED",
+        "text": "Earned a ticket, maybe"
+      },
+      {
+        "dir": "A",
+        "answer": "LILAC",
+        "text": "Pale purple hue"
+      },
+      {
+        "dir": "A",
+        "answer": "MAPLE",
+        "text": "Leaf on Canada's flag"
+      },
+      {
+        "dir": "A",
+        "answer": "ALIKE",
+        "text": "Cut from the same cloth"
+      },
+      {
+        "dir": "A",
+        "answer": "OBESE",
+        "text": "Like Garfield, according to his vet"
+      },
+      {
+        "dir": "A",
+        "answer": "FADE",
+        "text": "Dim, as light"
+      },
+      {
+        "dir": "A",
+        "answer": "FOLDERS",
+        "text": "Desktop icons that hold files"
+      },
+      {
+        "dir": "A",
+        "answer": "EDIFY",
+        "text": "Instruct and uplift"
+      },
+      {
+        "dir": "A",
+        "answer": "DANE",
+        "text": "Hamlet, for one"
+      },
+      {
+        "dir": "A",
+        "answer": "RAGS",
+        "text": "Start of a \"to riches\" story"
+      },
+      {
+        "dir": "A",
+        "answer": "MOE",
+        "text": "Stooge with a bowl cut"
+      },
+      {
+        "dir": "A",
+        "answer": "EBB",
+        "text": "Flow's counterpart"
+      },
+      {
+        "dir": "A",
+        "answer": "ENTIRE",
+        "text": "Whole"
+      },
+      {
+        "dir": "A",
+        "answer": "SARA",
+        "text": "Singer Bareilles"
+      },
+      {
+        "dir": "A",
+        "answer": "BLEEDER",
+        "text": "Weakly hit single, in baseball lingo"
+      },
+      {
+        "dir": "A",
+        "answer": "ENGAGES",
+        "text": "Draws into conversation"
+      },
+      {
+        "dir": "A",
+        "answer": "REALITY",
+        "text": "TV genre with confessionals"
+      },
+      {
+        "dir": "A",
+        "answer": "NEAREST",
+        "text": "Closest"
+      },
+      {
+        "dir": "A",
+        "answer": "ADMITS",
+        "text": "Owns up to"
+      },
+      {
+        "dir": "A",
+        "answer": "ASSIST",
+        "text": "Pass leading to a basket"
+      },
+      {
+        "dir": "D",
+        "answer": "APPLE",
+        "text": "Teacher's desk gift, traditionally"
+      },
+      {
+        "dir": "D",
+        "answer": "DEBRA",
+        "text": "Actress Messing or Winger"
+      },
+      {
+        "dir": "D",
+        "answer": "SCREEN",
+        "text": "Movie theater surface"
+      },
+      {
+        "dir": "D",
+        "answer": "FABLED",
+        "text": "Legendary"
+      },
+      {
+        "dir": "D",
+        "answer": "TRITON",
+        "text": "Neptune's largest moon"
+      },
+      {
+        "dir": "D",
+        "answer": "MOONBEAM",
+        "text": "Ray in the night sky"
+      },
+      {
+        "dir": "D",
+        "answer": "ROVE",
+        "text": "Wander widely"
+      },
+      {
+        "dir": "D",
+        "answer": "USABLE",
+        "text": "Fit for service"
+      },
+      {
+        "dir": "D",
+        "answer": "ELI",
+        "text": "Whitney who invented the cotton gin"
+      },
+      {
+        "dir": "D",
+        "answer": "ABA",
+        "text": "Lawyers' org."
+      },
+      {
+        "dir": "D",
+        "answer": "TIPPED",
+        "text": "Left something for the server"
+      },
+      {
+        "dir": "D",
+        "answer": "EDIT",
+        "text": "Polish prose"
+      },
+      {
+        "dir": "D",
+        "answer": "PATSY",
+        "text": "Country legend Cline"
+      },
+      {
+        "dir": "D",
+        "answer": "ELSE",
+        "text": "Otherwise"
+      },
+      {
+        "dir": "D",
+        "answer": "NETS",
+        "text": "Brooklyn hoopsters"
+      },
+      {
+        "dir": "D",
+        "answer": "STEEP",
+        "text": "Like a black-diamond ski run"
+      },
+      {
+        "dir": "D",
+        "answer": "DEER",
+        "text": "Doe or stag"
+      },
+      {
+        "dir": "D",
+        "answer": "TRY",
+        "text": "Give it a go"
+      },
+      {
+        "dir": "D",
+        "answer": "COD",
+        "text": "Fish in fish and chips"
+      },
+      {
+        "dir": "D",
+        "answer": "SRI",
+        "text": "___ Lanka"
+      },
+      {
+        "dir": "D",
+        "answer": "EVE",
+        "text": "New Year's ___"
+      },
+      {
+        "dir": "D",
+        "answer": "OLAF",
+        "text": "Snowman in \"Frozen\""
+      },
+      {
+        "dir": "D",
+        "answer": "ARENA",
+        "text": "Hockey rink building"
+      },
+      {
+        "dir": "D",
+        "answer": "SLED",
+        "text": "Snow slider"
+      },
+      {
+        "dir": "D",
+        "answer": "GILA",
+        "text": "___ monster (desert lizard)"
+      },
+      {
+        "dir": "D",
+        "answer": "GENES",
+        "text": "Inherited instructions"
+      },
+      {
+        "dir": "D",
+        "answer": "HERE",
+        "text": "Present"
+      },
+      {
+        "dir": "D",
+        "answer": "GLIDES",
+        "text": "Moves like a skater"
+      },
+      {
+        "dir": "D",
+        "answer": "GAS",
+        "text": "Car fuel"
+      },
+      {
+        "dir": "D",
+        "answer": "AMA",
+        "text": "Reddit Q&A session, for short"
+      },
+      {
+        "dir": "D",
+        "answer": "SOAKED",
+        "text": "Wet through"
+      },
+      {
+        "dir": "D",
+        "answer": "SARI",
+        "text": "Draped garment of Delhi"
+      },
+      {
+        "dir": "D",
+        "answer": "DENOUNCE",
+        "text": "Condemn publicly"
+      },
+      {
+        "dir": "D",
+        "answer": "IMAGES",
+        "text": "JPEGs and PNGs"
+      },
+      {
+        "dir": "D",
+        "answer": "ENDURE",
+        "text": "Stand the test of time"
+      },
+      {
+        "dir": "D",
+        "answer": "FOREST",
+        "text": "Woods"
+      },
+      {
+        "dir": "D",
+        "answer": "STATE",
+        "text": "Ohio or Oregon"
+      },
+      {
+        "dir": "D",
+        "answer": "YEAST",
+        "text": "Baker's packet"
+      }
+    ]
+  },
+  {
+    "id": "L04",
+    "title": "Look Up",
+    "kind": "Large",
+    "size": 15,
+    "tone": 1,
+    "difficulty": 3,
+    "par_minutes": 14,
+    "note": "The sky is putting on a show.",
+    "rows": [
+      "TRUSS....FEMALE",
+      "RANTING.SEVERED",
+      "ADMIRAL.TEARING",
+      "PIER.VOWEL.EDDY",
+      "SIT.FIBERS.....",
+      "...NEGATE.FRUIT",
+      ".SPINAL.ORLANDO",
+      "SELECT...HAZILY",
+      "PROCEED.DEVOTE.",
+      "AFTER.EDITOR...",
+      ".....SAILOR.EGG",
+      "BRIM.EDGAR.AREA",
+      "RECITAL.TISSUES",
+      "ANOMALY.ECLIPSE",
+      "GENIUS....YATES"
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "TRUSS",
+        "text": "Bridge support framework"
+      },
+      {
+        "dir": "A",
+        "answer": "FEMALE",
+        "text": "Like a doe or a ewe"
+      },
+      {
+        "dir": "A",
+        "answer": "RANTING",
+        "text": "Going off on a tirade"
+      },
+      {
+        "dir": "A",
+        "answer": "SEVERED",
+        "text": "Cut clean off"
+      },
+      {
+        "dir": "A",
+        "answer": "ADMIRAL",
+        "text": "Fleet commander"
+      },
+      {
+        "dir": "A",
+        "answer": "TEARING",
+        "text": "Ripping to shreds"
+      },
+      {
+        "dir": "A",
+        "answer": "PIER",
+        "text": "Dock"
+      },
+      {
+        "dir": "A",
+        "answer": "VOWEL",
+        "text": "A, E, I, O or U"
+      },
+      {
+        "dir": "A",
+        "answer": "EDDY",
+        "text": "Small whirlpool"
+      },
+      {
+        "dir": "A",
+        "answer": "SIT",
+        "text": "Take a seat"
+      },
+      {
+        "dir": "A",
+        "answer": "FIBERS",
+        "text": "Threads in a fabric"
+      },
+      {
+        "dir": "A",
+        "answer": "NEGATE",
+        "text": "Cancel out"
+      },
+      {
+        "dir": "A",
+        "answer": "FRUIT",
+        "text": "Apple or orange"
+      },
+      {
+        "dir": "A",
+        "answer": "SPINAL",
+        "text": "___ Tap, band whose amps go to 11"
+      },
+      {
+        "dir": "A",
+        "answer": "ORLANDO",
+        "text": "Home of the Magic"
+      },
+      {
+        "dir": "A",
+        "answer": "SELECT",
+        "text": "Pick out"
+      },
+      {
+        "dir": "A",
+        "answer": "HAZILY",
+        "text": "How distant memories may be recalled"
+      },
+      {
+        "dir": "A",
+        "answer": "PROCEED",
+        "text": "Go ahead"
+      },
+      {
+        "dir": "A",
+        "answer": "DEVOTE",
+        "text": "Set aside lovingly"
+      },
+      {
+        "dir": "A",
+        "answer": "AFTER",
+        "text": "\"Happily ever ___\""
+      },
+      {
+        "dir": "A",
+        "answer": "EDITOR",
+        "text": "Manuscript fixer"
+      },
+      {
+        "dir": "A",
+        "answer": "SAILOR",
+        "text": "Deckhand"
+      },
+      {
+        "dir": "A",
+        "answer": "EGG",
+        "text": "Nest find"
+      },
+      {
+        "dir": "A",
+        "answer": "BRIM",
+        "text": "Sunhat's shade-giver"
+      },
+      {
+        "dir": "A",
+        "answer": "EDGAR",
+        "text": "Writer ___ Allan Poe"
+      },
+      {
+        "dir": "A",
+        "answer": "AREA",
+        "text": "Region or zone"
+      },
+      {
+        "dir": "A",
+        "answer": "RECITAL",
+        "text": "Piano student's big night"
+      },
+      {
+        "dir": "A",
+        "answer": "TISSUES",
+        "text": "Kleenex products"
+      },
+      {
+        "dir": "A",
+        "answer": "ANOMALY",
+        "text": "Blip in the data"
+      },
+      {
+        "dir": "A",
+        "answer": "ECLIPSE",
+        "text": "Sun-blocking event"
+      },
+      {
+        "dir": "A",
+        "answer": "GENIUS",
+        "text": "Einstein, notably"
+      },
+      {
+        "dir": "A",
+        "answer": "YATES",
+        "text": "David who directed four Harry Potter films"
+      },
+      {
+        "dir": "D",
+        "answer": "TRAPS",
+        "text": "Sandy hazards on a golf course"
+      },
+      {
+        "dir": "D",
+        "answer": "SPA",
+        "text": "Place for a facial"
+      },
+      {
+        "dir": "D",
+        "answer": "BRAG",
+        "text": "Toot one's own horn"
+      },
+      {
+        "dir": "D",
+        "answer": "RADII",
+        "text": "Thumb-side forearm bones"
+      },
+      {
+        "dir": "D",
+        "answer": "SERF",
+        "text": "Feudal field worker"
+      },
+      {
+        "dir": "D",
+        "answer": "RENE",
+        "text": "Philosopher Descartes"
+      },
+      {
+        "dir": "D",
+        "answer": "UNMET",
+        "text": "Like needs that go unfulfilled"
+      },
+      {
+        "dir": "D",
+        "answer": "PLOT",
+        "text": "Storyline"
+      },
+      {
+        "dir": "D",
+        "answer": "ICON",
+        "text": "Small screen symbol"
+      },
+      {
+        "dir": "D",
+        "answer": "STIR",
+        "text": "Mix"
+      },
+      {
+        "dir": "D",
+        "answer": "NIECE",
+        "text": "Brother's daughter"
+      },
+      {
+        "dir": "D",
+        "answer": "MIMI",
+        "text": "\"La Boh\u00e8me\" heroine"
+      },
+      {
+        "dir": "D",
+        "answer": "SIR",
+        "text": "Knight's title"
+      },
+      {
+        "dir": "D",
+        "answer": "FENCER",
+        "text": "One who might cry \"En garde!\""
+      },
+      {
+        "dir": "D",
+        "answer": "TAU",
+        "text": "Greek T"
+      },
+      {
+        "dir": "D",
+        "answer": "NAVIGATE",
+        "text": "Find one's way through"
+      },
+      {
+        "dir": "D",
+        "answer": "SEALS",
+        "text": "Barking beach loungers"
+      },
+      {
+        "dir": "D",
+        "answer": "GLOBAL",
+        "text": "Worldwide"
+      },
+      {
+        "dir": "D",
+        "answer": "DEADLY",
+        "text": "Like the seven most notorious sins"
+      },
+      {
+        "dir": "D",
+        "answer": "WET",
+        "text": "Soggy"
+      },
+      {
+        "dir": "D",
+        "answer": "DIG",
+        "text": "Use a shovel"
+      },
+      {
+        "dir": "D",
+        "answer": "STEREO",
+        "text": "Two-speaker setup"
+      },
+      {
+        "dir": "D",
+        "answer": "DILATE",
+        "text": "Widen, as pupils"
+      },
+      {
+        "dir": "D",
+        "answer": "FEELS",
+        "text": "Emotions, in internet slang"
+      },
+      {
+        "dir": "D",
+        "answer": "RHETORIC",
+        "text": "Art of persuasion"
+      },
+      {
+        "dir": "D",
+        "answer": "EVA",
+        "text": "Longoria of \"Desperate Housewives\""
+      },
+      {
+        "dir": "D",
+        "answer": "FLAVOR",
+        "text": "Vanilla or chocolate"
+      },
+      {
+        "dir": "D",
+        "answer": "SLY",
+        "text": "Cunning"
+      },
+      {
+        "dir": "D",
+        "answer": "MERE",
+        "text": "\"A ___ trifle!\""
+      },
+      {
+        "dir": "D",
+        "answer": "RAZOR",
+        "text": "Occam's tool?"
+      },
+      {
+        "dir": "D",
+        "answer": "ASIA",
+        "text": "Home to more than half the world's people"
+      },
+      {
+        "dir": "D",
+        "answer": "ARID",
+        "text": "Bone-dry"
+      },
+      {
+        "dir": "D",
+        "answer": "UNIT",
+        "text": "Single thing"
+      },
+      {
+        "dir": "D",
+        "answer": "ERUPT",
+        "text": "Blow one's top"
+      },
+      {
+        "dir": "D",
+        "answer": "LEND",
+        "text": "___ a hand (help out)"
+      },
+      {
+        "dir": "D",
+        "answer": "IDLE",
+        "text": "Not busy"
+      },
+      {
+        "dir": "D",
+        "answer": "GEESE",
+        "text": "V-formation fliers"
+      },
+      {
+        "dir": "D",
+        "answer": "EDGY",
+        "text": "Provocative, as humor"
+      },
+      {
+        "dir": "D",
+        "answer": "TOY",
+        "text": "Plaything"
+      },
+      {
+        "dir": "D",
+        "answer": "GASES",
+        "text": "Helium and neon"
+      }
+    ]
+  },
+  {
+    "id": "L05",
+    "title": "Pull Up a Log",
+    "kind": "Large",
+    "size": 15,
+    "tone": 0,
+    "difficulty": 2,
+    "par_minutes": 13,
+    "note": "The fire is just getting good.",
+    "rows": [
+      "...SAFEST..UCLA",
+      "..CHIANTI..SOIL",
+      ".SHERIDAN..EDNA",
+      "TOAD.RUG.LADDER",
+      "ANN.HERETIC.LAM",
+      "BONFIRE.YORKERS",
+      "BREED..APNEA...",
+      "YALE.MINOS.PERK",
+      "...LEANT..APRON",
+      "DESSERT.BECAUSE",
+      "ELM.LIONESS.DIE",
+      "PLEASE.ART.PILL",
+      "TILL..POLARITY.",
+      "HOLE..IMITATE..",
+      "STYX..NINETY..."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "SAFEST",
+        "text": "Least risky"
+      },
+      {
+        "dir": "A",
+        "answer": "UCLA",
+        "text": "Bruins' sch."
+      },
+      {
+        "dir": "A",
+        "answer": "CHIANTI",
+        "text": "Tuscan red"
+      },
+      {
+        "dir": "A",
+        "answer": "SOIL",
+        "text": "Dirt"
+      },
+      {
+        "dir": "A",
+        "answer": "SHERIDAN",
+        "text": "\"Yellowstone\" creator Taylor"
+      },
+      {
+        "dir": "A",
+        "answer": "EDNA",
+        "text": "Poet ___ St. Vincent Millay"
+      },
+      {
+        "dir": "A",
+        "answer": "TOAD",
+        "text": "Warty hopper"
+      },
+      {
+        "dir": "A",
+        "answer": "RUG",
+        "text": "Floor covering"
+      },
+      {
+        "dir": "A",
+        "answer": "LADDER",
+        "text": "Rungs' place"
+      },
+      {
+        "dir": "A",
+        "answer": "ANN",
+        "text": "___ Arbor, Michigan"
+      },
+      {
+        "dir": "A",
+        "answer": "HERETIC",
+        "text": "Dissenter from church doctrine"
+      },
+      {
+        "dir": "A",
+        "answer": "LAM",
+        "text": "On the ___ (fleeing)"
+      },
+      {
+        "dir": "A",
+        "answer": "BONFIRE",
+        "text": "Big blaze on the beach"
+      },
+      {
+        "dir": "A",
+        "answer": "YORKERS",
+        "text": "New ___ (Gothamites)"
+      },
+      {
+        "dir": "A",
+        "answer": "BREED",
+        "text": "Beagle or boxer"
+      },
+      {
+        "dir": "A",
+        "answer": "APNEA",
+        "text": "Pause in breathing"
+      },
+      {
+        "dir": "A",
+        "answer": "YALE",
+        "text": "New Haven Ivy"
+      },
+      {
+        "dir": "A",
+        "answer": "MINOS",
+        "text": "Mythical king of Crete"
+      },
+      {
+        "dir": "A",
+        "answer": "PERK",
+        "text": "Corner office or company car"
+      },
+      {
+        "dir": "A",
+        "answer": "LEANT",
+        "text": "Tilted, in Britain"
+      },
+      {
+        "dir": "A",
+        "answer": "APRON",
+        "text": "Kitchen cover-up"
+      },
+      {
+        "dir": "A",
+        "answer": "DESSERT",
+        "text": "Sweet course"
+      },
+      {
+        "dir": "A",
+        "answer": "BECAUSE",
+        "text": "\"Just ___!\""
+      },
+      {
+        "dir": "A",
+        "answer": "ELM",
+        "text": "Common street tree"
+      },
+      {
+        "dir": "A",
+        "answer": "LIONESS",
+        "text": "Nala, for one"
+      },
+      {
+        "dir": "A",
+        "answer": "DIE",
+        "text": "Vegas cube"
+      },
+      {
+        "dir": "A",
+        "answer": "PLEASE",
+        "text": "Magic word"
+      },
+      {
+        "dir": "A",
+        "answer": "ART",
+        "text": "Museum display"
+      },
+      {
+        "dir": "A",
+        "answer": "PILL",
+        "text": "Tablet"
+      },
+      {
+        "dir": "A",
+        "answer": "TILL",
+        "text": "Cash drawer"
+      },
+      {
+        "dir": "A",
+        "answer": "POLARITY",
+        "text": "North-or-south property of a magnet"
+      },
+      {
+        "dir": "A",
+        "answer": "HOLE",
+        "text": "Doughnut feature"
+      },
+      {
+        "dir": "A",
+        "answer": "IMITATE",
+        "text": "Do an impression of"
+      },
+      {
+        "dir": "A",
+        "answer": "STYX",
+        "text": "River crossed by Charon"
+      },
+      {
+        "dir": "A",
+        "answer": "NINETY",
+        "text": "Right angle's degree count"
+      },
+      {
+        "dir": "D",
+        "answer": "TABBY",
+        "text": "Striped house cat"
+      },
+      {
+        "dir": "D",
+        "answer": "DEPTHS",
+        "text": "Sonar readings"
+      },
+      {
+        "dir": "D",
+        "answer": "SONORA",
+        "text": "Mexican state bordering Arizona"
+      },
+      {
+        "dir": "D",
+        "answer": "ELLIOT",
+        "text": "Detective Stabler on \"Law & Order: SVU\""
+      },
+      {
+        "dir": "D",
+        "answer": "CHANNEL",
+        "text": "TV station"
+      },
+      {
+        "dir": "D",
+        "answer": "SMELLY",
+        "text": "Like old gym socks"
+      },
+      {
+        "dir": "D",
+        "answer": "SHED",
+        "text": "Backyard storage spot"
+      },
+      {
+        "dir": "D",
+        "answer": "FEELS",
+        "text": "Senses"
+      },
+      {
+        "dir": "D",
+        "answer": "ALEX",
+        "text": "Trebek of \"Jeopardy!\" fame"
+      },
+      {
+        "dir": "D",
+        "answer": "AIR",
+        "text": "What we breathe"
+      },
+      {
+        "dir": "D",
+        "answer": "HID",
+        "text": "Stayed out of sight"
+      },
+      {
+        "dir": "D",
+        "answer": "EELS",
+        "text": "Slippery sushi fish"
+      },
+      {
+        "dir": "D",
+        "answer": "FAIRER",
+        "text": "More just"
+      },
+      {
+        "dir": "D",
+        "answer": "MARIE",
+        "text": "Scientist Curie"
+      },
+      {
+        "dir": "D",
+        "answer": "ENDURE",
+        "text": "Last"
+      },
+      {
+        "dir": "D",
+        "answer": "INTO",
+        "text": "Really enjoying, as a hobby"
+      },
+      {
+        "dir": "D",
+        "answer": "PIN",
+        "text": "Sewing need"
+      },
+      {
+        "dir": "D",
+        "answer": "STAGE",
+        "text": "Theater platform"
+      },
+      {
+        "dir": "D",
+        "answer": "ANT",
+        "text": "Picnic pest"
+      },
+      {
+        "dir": "D",
+        "answer": "NAOMI",
+        "text": "Tennis star Osaka"
+      },
+      {
+        "dir": "D",
+        "answer": "TIN",
+        "text": "Cookie container"
+      },
+      {
+        "dir": "D",
+        "answer": "TYPO",
+        "text": "\"Teh\" for \"the,\" e.g."
+      },
+      {
+        "dir": "D",
+        "answer": "BERLIN",
+        "text": "City once split by a wall"
+      },
+      {
+        "dir": "D",
+        "answer": "LIONS",
+        "text": "Detroit's NFL team"
+      },
+      {
+        "dir": "D",
+        "answer": "ESTATE",
+        "text": "Grand property"
+      },
+      {
+        "dir": "D",
+        "answer": "ACRE",
+        "text": "Plot of land"
+      },
+      {
+        "dir": "D",
+        "answer": "ACS",
+        "text": "Summer coolers, briefly"
+      },
+      {
+        "dir": "D",
+        "answer": "RAT",
+        "text": "Rodent"
+      },
+      {
+        "dir": "D",
+        "answer": "USED",
+        "text": "Like a thrift-store find"
+      },
+      {
+        "dir": "D",
+        "answer": "KAPPA",
+        "text": "Letter after iota"
+      },
+      {
+        "dir": "D",
+        "answer": "PITY",
+        "text": "Sympathy"
+      },
+      {
+        "dir": "D",
+        "answer": "CODDLE",
+        "text": "Pamper"
+      },
+      {
+        "dir": "D",
+        "answer": "ERUDITE",
+        "text": "Book-smart"
+      },
+      {
+        "dir": "D",
+        "answer": "LINEAR",
+        "text": "Like a timeline"
+      },
+      {
+        "dir": "D",
+        "answer": "ROSILY",
+        "text": "In an optimistic way"
+      },
+      {
+        "dir": "D",
+        "answer": "ALARMS",
+        "text": "Morning phone settings"
+      },
+      {
+        "dir": "D",
+        "answer": "KNEEL",
+        "text": "Prepare to propose, perhaps"
+      }
+    ]
+  },
+  {
+    "id": "L06",
+    "title": "Something Ripe",
+    "kind": "Large",
+    "size": 15,
+    "tone": 3,
+    "difficulty": 2,
+    "par_minutes": 12,
+    "note": "Fill a basket. Stay for the afternoon.",
+    "rows": [
+      "SORE.VAN..ADAMS",
+      "TROD.EGOS.BASAL",
+      "ACME.GIVE.EMPTY",
+      "THAN.ALIVE.PHIL",
+      "IAN..NICEST.ANY",
+      "CRIBS.TENTACLE.",
+      ".DARKLY.SENATE.",
+      "...YEA...END...",
+      ".CACTUS.EMERGE.",
+      ".ICECREAM.REALM",
+      "ATE.HELMET..LEA",
+      "DATE.LEERY.WIGS",
+      "ADOPT.CLAP.ALAS",
+      "GENII.TILE.RENE",
+      "ELECT..ADD.POTS"
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "SORE",
+        "text": "Achy"
+      },
+      {
+        "dir": "A",
+        "answer": "VAN",
+        "text": "Moving vehicle"
+      },
+      {
+        "dir": "A",
+        "answer": "ADAMS",
+        "text": "Second or sixth U.S. president"
+      },
+      {
+        "dir": "A",
+        "answer": "TROD",
+        "text": "Walked, in literary style"
+      },
+      {
+        "dir": "A",
+        "answer": "EGOS",
+        "text": "Things bruised by criticism"
+      },
+      {
+        "dir": "A",
+        "answer": "BASAL",
+        "text": "___ metabolic rate"
+      },
+      {
+        "dir": "A",
+        "answer": "ACME",
+        "text": "Wile E. Coyote's supplier"
+      },
+      {
+        "dir": "A",
+        "answer": "GIVE",
+        "text": "Hand over"
+      },
+      {
+        "dir": "A",
+        "answer": "EMPTY",
+        "text": "Like a cookie jar after the holidays"
+      },
+      {
+        "dir": "A",
+        "answer": "THAN",
+        "text": "Compared with"
+      },
+      {
+        "dir": "A",
+        "answer": "ALIVE",
+        "text": "\"___ and well\""
+      },
+      {
+        "dir": "A",
+        "answer": "PHIL",
+        "text": "Punxsutawney ___ (famous groundhog)"
+      },
+      {
+        "dir": "A",
+        "answer": "IAN",
+        "text": "Actor McKellen"
+      },
+      {
+        "dir": "A",
+        "answer": "NICEST",
+        "text": "Most pleasant"
+      },
+      {
+        "dir": "A",
+        "answer": "ANY",
+        "text": "\"Pick a card, ___ card\""
+      },
+      {
+        "dir": "A",
+        "answer": "CRIBS",
+        "text": "Nursery beds"
+      },
+      {
+        "dir": "A",
+        "answer": "TENTACLE",
+        "text": "Squid's grabber"
+      },
+      {
+        "dir": "A",
+        "answer": "DARKLY",
+        "text": "In an ominous way"
+      },
+      {
+        "dir": "A",
+        "answer": "SENATE",
+        "text": "Body of 100 in Washington"
+      },
+      {
+        "dir": "A",
+        "answer": "YEA",
+        "text": "Vote in favor"
+      },
+      {
+        "dir": "A",
+        "answer": "END",
+        "text": "Finish"
+      },
+      {
+        "dir": "A",
+        "answer": "CACTUS",
+        "text": "Prickly desert plant"
+      },
+      {
+        "dir": "A",
+        "answer": "EMERGE",
+        "text": "Come out, as from a cocoon"
+      },
+      {
+        "dir": "A",
+        "answer": "ICECREAM",
+        "text": "Sundae base"
+      },
+      {
+        "dir": "A",
+        "answer": "REALM",
+        "text": "Kingdom"
+      },
+      {
+        "dir": "A",
+        "answer": "ATE",
+        "text": "Had dinner"
+      },
+      {
+        "dir": "A",
+        "answer": "HELMET",
+        "text": "Bike rider's protection"
+      },
+      {
+        "dir": "A",
+        "answer": "LEA",
+        "text": "Grassy meadow"
+      },
+      {
+        "dir": "A",
+        "answer": "DATE",
+        "text": "Dinner and a movie, say"
+      },
+      {
+        "dir": "A",
+        "answer": "LEERY",
+        "text": "Wary (of)"
+      },
+      {
+        "dir": "A",
+        "answer": "WIGS",
+        "text": "Toupees' fuller cousins"
+      },
+      {
+        "dir": "A",
+        "answer": "ADOPT",
+        "text": "Take in, as a shelter pet"
+      },
+      {
+        "dir": "A",
+        "answer": "CLAP",
+        "text": "Show approval"
+      },
+      {
+        "dir": "A",
+        "answer": "ALAS",
+        "text": "\"Too bad ...\""
+      },
+      {
+        "dir": "A",
+        "answer": "GENII",
+        "text": "Guardian spirits, in Roman belief"
+      },
+      {
+        "dir": "A",
+        "answer": "TILE",
+        "text": "Bathroom square"
+      },
+      {
+        "dir": "A",
+        "answer": "RENE",
+        "text": "Painter Magritte"
+      },
+      {
+        "dir": "A",
+        "answer": "ELECT",
+        "text": "Vote into office"
+      },
+      {
+        "dir": "A",
+        "answer": "ADD",
+        "text": "Throw in"
+      },
+      {
+        "dir": "A",
+        "answer": "POTS",
+        "text": "Pans' partners"
+      },
+      {
+        "dir": "D",
+        "answer": "STATIC",
+        "text": "Radio hiss"
+      },
+      {
+        "dir": "D",
+        "answer": "ADAGE",
+        "text": "Old saying"
+      },
+      {
+        "dir": "D",
+        "answer": "ORCHARD",
+        "text": "Apple-picking spot"
+      },
+      {
+        "dir": "D",
+        "answer": "CITADEL",
+        "text": "Hilltop fortress"
+      },
+      {
+        "dir": "D",
+        "answer": "ROMANIA",
+        "text": "Home of Transylvania"
+      },
+      {
+        "dir": "D",
+        "answer": "ACETONE",
+        "text": "Nail polish remover ingredient"
+      },
+      {
+        "dir": "D",
+        "answer": "EDEN",
+        "text": "Paradise lost"
+      },
+      {
+        "dir": "D",
+        "answer": "BRYCE",
+        "text": "Utah's ___ Canyon"
+      },
+      {
+        "dir": "D",
+        "answer": "EPIC",
+        "text": "Grand tale"
+      },
+      {
+        "dir": "D",
+        "answer": "SKETCH",
+        "text": "Quick drawing"
+      },
+      {
+        "dir": "D",
+        "answer": "TIT",
+        "text": "___ for tat"
+      },
+      {
+        "dir": "D",
+        "answer": "VEGAN",
+        "text": "Eschewing meat, dairy and eggs"
+      },
+      {
+        "dir": "D",
+        "answer": "LAUREL",
+        "text": "Hardy's comedy partner"
+      },
+      {
+        "dir": "D",
+        "answer": "AGILITY",
+        "text": "Dog show obstacle-course event"
+      },
+      {
+        "dir": "D",
+        "answer": "SELECT",
+        "text": "Choice"
+      },
+      {
+        "dir": "D",
+        "answer": "NOVICE",
+        "text": "Beginner"
+      },
+      {
+        "dir": "D",
+        "answer": "AMELIA",
+        "text": "Aviator Earhart"
+      },
+      {
+        "dir": "D",
+        "answer": "SEVENS",
+        "text": "Lucky slot machine symbols"
+      },
+      {
+        "dir": "D",
+        "answer": "EMERALD",
+        "text": "May's green gem"
+      },
+      {
+        "dir": "D",
+        "answer": "ESTEEM",
+        "text": "Think highly of"
+      },
+      {
+        "dir": "D",
+        "answer": "TYPED",
+        "text": "Used a keyboard"
+      },
+      {
+        "dir": "D",
+        "answer": "ABE",
+        "text": "Face on a five, familiarly"
+      },
+      {
+        "dir": "D",
+        "answer": "TANNER",
+        "text": "Leather worker"
+      },
+      {
+        "dir": "D",
+        "answer": "DAMP",
+        "text": "Slightly wet"
+      },
+      {
+        "dir": "D",
+        "answer": "CADRE",
+        "text": "Tight-knit core group"
+      },
+      {
+        "dir": "D",
+        "answer": "WARP",
+        "text": "Twist out of shape"
+      },
+      {
+        "dir": "D",
+        "answer": "ASPHALT",
+        "text": "Blacktop"
+      },
+      {
+        "dir": "D",
+        "answer": "GALILEO",
+        "text": "Astronomer who spotted Jupiter's moons"
+      },
+      {
+        "dir": "D",
+        "answer": "MATINEE",
+        "text": "Afternoon show"
+      },
+      {
+        "dir": "D",
+        "answer": "ELEGANT",
+        "text": "Graceful and stylish"
+      },
+      {
+        "dir": "D",
+        "answer": "SLYLY",
+        "text": "With a wink, perhaps"
+      },
+      {
+        "dir": "D",
+        "answer": "MASSES",
+        "text": "Hoi polloi, with \"the\""
+      }
+    ]
+  },
+  {
+    "id": "L07",
+    "title": "House Lights Down",
+    "kind": "Large",
+    "size": 15,
+    "tone": 4,
+    "difficulty": 3,
+    "par_minutes": 14,
+    "note": "Good seats, big voices, phones away.",
+    "rows": [
+      ".STALE..TASTE..",
+      "HOORAY..ENHANCE",
+      "OPPOSE.INTERCOM",
+      "ARISES.VOID.HOP",
+      "RACER.MARC.MALI",
+      "DNA..SAN.SOONER",
+      "SOLOMON...NOTRE",
+      "...PONY.OILS...",
+      "SATED...LAYERED",
+      "TURRET.VAN..EAR",
+      "AREA.AVIV.ADAGE",
+      "MOM.CRAB.ABUSES",
+      "PROLOGUE.HONORS",
+      "SARACEN..EVENLY",
+      "..SCOTT..MESSY."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "STALE",
+        "text": "Past its prime, as bread"
+      },
+      {
+        "dir": "A",
+        "answer": "TASTE",
+        "text": "Try a bite of"
+      },
+      {
+        "dir": "A",
+        "answer": "HOORAY",
+        "text": "Cry after \"Hip, hip ...\""
+      },
+      {
+        "dir": "A",
+        "answer": "ENHANCE",
+        "text": "Improve"
+      },
+      {
+        "dir": "A",
+        "answer": "OPPOSE",
+        "text": "Vote against"
+      },
+      {
+        "dir": "A",
+        "answer": "INTERCOM",
+        "text": "Front-door buzzer system"
+      },
+      {
+        "dir": "A",
+        "answer": "ARISES",
+        "text": "Crops up"
+      },
+      {
+        "dir": "A",
+        "answer": "VOID",
+        "text": "Invalid"
+      },
+      {
+        "dir": "A",
+        "answer": "HOP",
+        "text": "Bunny's move"
+      },
+      {
+        "dir": "A",
+        "answer": "RACER",
+        "text": "Indy 500 entrant"
+      },
+      {
+        "dir": "A",
+        "answer": "MARC",
+        "text": "Painter Chagall"
+      },
+      {
+        "dir": "A",
+        "answer": "MALI",
+        "text": "Timbuktu's country"
+      },
+      {
+        "dir": "A",
+        "answer": "DNA",
+        "text": "Double helix molecule"
+      },
+      {
+        "dir": "A",
+        "answer": "SAN",
+        "text": "___ Francisco"
+      },
+      {
+        "dir": "A",
+        "answer": "SOONER",
+        "text": "\"___ or later ...\""
+      },
+      {
+        "dir": "A",
+        "answer": "SOLOMON",
+        "text": "Biblical king famed for his wisdom"
+      },
+      {
+        "dir": "A",
+        "answer": "NOTRE",
+        "text": "___ Dame (Paris cathedral)"
+      },
+      {
+        "dir": "A",
+        "answer": "PONY",
+        "text": "Small horse"
+      },
+      {
+        "dir": "A",
+        "answer": "OILS",
+        "text": "Olive and canola"
+      },
+      {
+        "dir": "A",
+        "answer": "SATED",
+        "text": "Full to contentment"
+      },
+      {
+        "dir": "A",
+        "answer": "LAYERED",
+        "text": "Like lasagna or an onion"
+      },
+      {
+        "dir": "A",
+        "answer": "TURRET",
+        "text": "Small castle tower"
+      },
+      {
+        "dir": "A",
+        "answer": "VAN",
+        "text": "Vehicle for a band on tour"
+      },
+      {
+        "dir": "A",
+        "answer": "EAR",
+        "text": "Place for a stud or a hoop"
+      },
+      {
+        "dir": "A",
+        "answer": "AREA",
+        "text": "Length times width"
+      },
+      {
+        "dir": "A",
+        "answer": "AVIV",
+        "text": "Tel ___, Israel"
+      },
+      {
+        "dir": "A",
+        "answer": "ADAGE",
+        "text": "\"Haste makes waste,\" for one"
+      },
+      {
+        "dir": "A",
+        "answer": "MOM",
+        "text": "Mother"
+      },
+      {
+        "dir": "A",
+        "answer": "CRAB",
+        "text": "Sideways walker"
+      },
+      {
+        "dir": "A",
+        "answer": "ABUSES",
+        "text": "Takes unfair advantage of"
+      },
+      {
+        "dir": "A",
+        "answer": "PROLOGUE",
+        "text": "Opening before Chapter 1"
+      },
+      {
+        "dir": "A",
+        "answer": "HONORS",
+        "text": "Dean's list recognitions"
+      },
+      {
+        "dir": "A",
+        "answer": "SARACEN",
+        "text": "Crusader's foe, in medieval chronicles"
+      },
+      {
+        "dir": "A",
+        "answer": "EVENLY",
+        "text": "In equal shares"
+      },
+      {
+        "dir": "A",
+        "answer": "SCOTT",
+        "text": "\"Ivanhoe\" author Sir Walter"
+      },
+      {
+        "dir": "A",
+        "answer": "MESSY",
+        "text": "Like a teenager's room, stereotypically"
+      },
+      {
+        "dir": "D",
+        "answer": "HOARDS",
+        "text": "Squirrels away"
+      },
+      {
+        "dir": "D",
+        "answer": "STAMPS",
+        "text": "Philatelist's collection"
+      },
+      {
+        "dir": "D",
+        "answer": "SOPRANO",
+        "text": "Highest voice in the choir"
+      },
+      {
+        "dir": "D",
+        "answer": "AURORA",
+        "text": "Disney's Sleeping Beauty"
+      },
+      {
+        "dir": "D",
+        "answer": "TOPICAL",
+        "text": "Applied to the skin, as a cream"
+      },
+      {
+        "dir": "D",
+        "answer": "TREMORS",
+        "text": "Minor quakes"
+      },
+      {
+        "dir": "D",
+        "answer": "AROSE",
+        "text": "Got out of bed"
+      },
+      {
+        "dir": "D",
+        "answer": "OPERA",
+        "text": "Art form with arias"
+      },
+      {
+        "dir": "D",
+        "answer": "LAC",
+        "text": "Lake, in Lyon"
+      },
+      {
+        "dir": "D",
+        "answer": "LASER",
+        "text": "Light beam that cats chase"
+      },
+      {
+        "dir": "D",
+        "answer": "MODE",
+        "text": "Style"
+      },
+      {
+        "dir": "D",
+        "answer": "COCO",
+        "text": "Designer Chanel"
+      },
+      {
+        "dir": "D",
+        "answer": "EYES",
+        "text": "Windows to the soul, so they say"
+      },
+      {
+        "dir": "D",
+        "answer": "SON",
+        "text": "Junior, to Senior"
+      },
+      {
+        "dir": "D",
+        "answer": "TARGET",
+        "text": "Archer's aim"
+      },
+      {
+        "dir": "D",
+        "answer": "MANY",
+        "text": "A whole bunch of"
+      },
+      {
+        "dir": "D",
+        "answer": "VAUNT",
+        "text": "Boast about"
+      },
+      {
+        "dir": "D",
+        "answer": "IVAN",
+        "text": "Czar known as \"the Terrible\""
+      },
+      {
+        "dir": "D",
+        "answer": "VIBE",
+        "text": "Feel"
+      },
+      {
+        "dir": "D",
+        "answer": "TENOR",
+        "text": "Pavarotti, for one"
+      },
+      {
+        "dir": "D",
+        "answer": "OLAV",
+        "text": "Name of five Norwegian kings"
+      },
+      {
+        "dir": "D",
+        "answer": "ANTICS",
+        "text": "Class clown's capers"
+      },
+      {
+        "dir": "D",
+        "answer": "IAN",
+        "text": "Fleming who created James Bond"
+      },
+      {
+        "dir": "D",
+        "answer": "AHEM",
+        "text": "Throat-clearing sound"
+      },
+      {
+        "dir": "D",
+        "answer": "SHED",
+        "text": "Lose fur, as a husky"
+      },
+      {
+        "dir": "D",
+        "answer": "ONLY",
+        "text": "Just"
+      },
+      {
+        "dir": "D",
+        "answer": "ABOVE",
+        "text": "Overhead"
+      },
+      {
+        "dir": "D",
+        "answer": "TAR",
+        "text": "Road surface"
+      },
+      {
+        "dir": "D",
+        "answer": "MOOSE",
+        "text": "Antlered animal of the north woods"
+      },
+      {
+        "dir": "D",
+        "answer": "DUNES",
+        "text": "Sahara ridges"
+      },
+      {
+        "dir": "D",
+        "answer": "ENCHANT",
+        "text": "Charm completely"
+      },
+      {
+        "dir": "D",
+        "answer": "REASONS",
+        "text": "Whys and wherefores"
+      },
+      {
+        "dir": "D",
+        "answer": "COOLER",
+        "text": "Picnic chest"
+      },
+      {
+        "dir": "D",
+        "answer": "EAGERLY",
+        "text": "With bated breath"
+      },
+      {
+        "dir": "D",
+        "answer": "EMPIRE",
+        "text": "Waistline style just below the bust"
+      },
+      {
+        "dir": "D",
+        "answer": "DRESSY",
+        "text": "Fit for a formal occasion"
+      }
+    ]
+  },
+  {
+    "id": "p01",
+    "title": "Slow Morning",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 0,
+    "difficulty": 1,
+    "par_minutes": 3,
+    "note": "For the slow first cup of the day.",
+    "rows": [
+      ".POST",
+      "LATTE",
+      "USHER",
+      "STEAM",
+      "HARD."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "POST",
+        "text": "Mail"
+      },
+      {
+        "dir": "A",
+        "answer": "LATTE",
+        "text": "Caf\u00e9 order that may come with foam art"
+      },
+      {
+        "dir": "A",
+        "answer": "USHER",
+        "text": "Show someone to a seat"
+      },
+      {
+        "dir": "A",
+        "answer": "STEAM",
+        "text": "Kettle's rising plume"
+      },
+      {
+        "dir": "A",
+        "answer": "HARD",
+        "text": "Tough"
+      },
+      {
+        "dir": "D",
+        "answer": "LUSH",
+        "text": "Green and full"
+      },
+      {
+        "dir": "D",
+        "answer": "PASTA",
+        "text": "Spaghetti or penne"
+      },
+      {
+        "dir": "D",
+        "answer": "OTHER",
+        "text": "Not this one"
+      },
+      {
+        "dir": "D",
+        "answer": "STEAD",
+        "text": "In someone's ___"
+      },
+      {
+        "dir": "D",
+        "answer": "TERM",
+        "text": "Semester, e.g."
+      }
+    ]
+  },
+  {
+    "id": "p02",
+    "title": "Rain on the Window",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 1,
+    "difficulty": 1,
+    "par_minutes": 3,
+    "note": "A soft soundtrack for staying in.",
+    "rows": [
+      "..WOW",
+      "BRAVO",
+      "EAGER",
+      "STORM",
+      "TEN.."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "WOW",
+        "text": "\u201cI'm impressed!\u201d"
+      },
+      {
+        "dir": "A",
+        "answer": "BRAVO",
+        "text": "\u201cWell done!\u201d"
+      },
+      {
+        "dir": "A",
+        "answer": "EAGER",
+        "text": "Raring to go"
+      },
+      {
+        "dir": "A",
+        "answer": "STORM",
+        "text": "Thunder and lightning"
+      },
+      {
+        "dir": "A",
+        "answer": "TEN",
+        "text": "Bowler's goal, perhaps"
+      },
+      {
+        "dir": "D",
+        "answer": "BEST",
+        "text": "Top-notch"
+      },
+      {
+        "dir": "D",
+        "answer": "RATE",
+        "text": "Going price"
+      },
+      {
+        "dir": "D",
+        "answer": "WAGON",
+        "text": "Pull-along cart"
+      },
+      {
+        "dir": "D",
+        "answer": "OVER",
+        "text": "Above"
+      },
+      {
+        "dir": "D",
+        "answer": "WORM",
+        "text": "Soil wiggler"
+      }
+    ]
+  },
+  {
+    "id": "p03",
+    "title": "Pass the Butter",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 2,
+    "difficulty": 1,
+    "par_minutes": 3,
+    "note": "Where the day's best talks happen.",
+    "rows": [
+      ".STAB",
+      ".MALE",
+      "FABLE",
+      "ISLE.",
+      "THEY."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "STAB",
+        "text": "Pierce"
+      },
+      {
+        "dir": "A",
+        "answer": "MALE",
+        "text": "Like a rooster or a ram"
+      },
+      {
+        "dir": "A",
+        "answer": "FABLE",
+        "text": "Story with a moral"
+      },
+      {
+        "dir": "A",
+        "answer": "ISLE",
+        "text": "Small island"
+      },
+      {
+        "dir": "A",
+        "answer": "THEY",
+        "text": "Those people"
+      },
+      {
+        "dir": "D",
+        "answer": "FIT",
+        "text": "In good shape"
+      },
+      {
+        "dir": "D",
+        "answer": "SMASH",
+        "text": "Hit hard"
+      },
+      {
+        "dir": "D",
+        "answer": "TABLE",
+        "text": "Where meals are shared"
+      },
+      {
+        "dir": "D",
+        "answer": "ALLEY",
+        "text": "Narrow back street"
+      },
+      {
+        "dir": "D",
+        "answer": "BEE",
+        "text": "Hive worker"
+      }
+    ]
+  },
+  {
+    "id": "p04",
+    "title": "Book Nook",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 3,
+    "difficulty": 2,
+    "par_minutes": 4,
+    "note": "One more chapter, then bed. Maybe.",
+    "rows": [
+      ".CHOP",
+      ".LAVA",
+      "NOVEL",
+      "EVER.",
+      "WENT."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "CHOP",
+        "text": "Dice, as veggies"
+      },
+      {
+        "dir": "A",
+        "answer": "LAVA",
+        "text": "___ lamp (groovy light)"
+      },
+      {
+        "dir": "A",
+        "answer": "NOVEL",
+        "text": "Long read"
+      },
+      {
+        "dir": "A",
+        "answer": "EVER",
+        "text": "At any time"
+      },
+      {
+        "dir": "A",
+        "answer": "WENT",
+        "text": "Headed out"
+      },
+      {
+        "dir": "D",
+        "answer": "NEW",
+        "text": "Just out"
+      },
+      {
+        "dir": "D",
+        "answer": "CLOVE",
+        "text": "Garlic segment"
+      },
+      {
+        "dir": "D",
+        "answer": "HAVEN",
+        "text": "Cozy retreat"
+      },
+      {
+        "dir": "D",
+        "answer": "OVERT",
+        "text": "Not hidden"
+      },
+      {
+        "dir": "D",
+        "answer": "PAL",
+        "text": "Chum"
+      }
+    ]
+  },
+  {
+    "id": "p05",
+    "title": "Road Trip",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 4,
+    "difficulty": 1,
+    "par_minutes": 3,
+    "note": "Snacks packed, playlist ready.",
+    "rows": [
+      "..DEW",
+      "DRIVE",
+      "RIVER",
+      "ADORE",
+      "WET.."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "DEW",
+        "text": "Morning grass droplets"
+      },
+      {
+        "dir": "A",
+        "answer": "DRIVE",
+        "text": "Take the wheel"
+      },
+      {
+        "dir": "A",
+        "answer": "RIVER",
+        "text": "It runs through the valley"
+      },
+      {
+        "dir": "A",
+        "answer": "ADORE",
+        "text": "Love deeply"
+      },
+      {
+        "dir": "A",
+        "answer": "WET",
+        "text": "Like a dog after a swim"
+      },
+      {
+        "dir": "D",
+        "answer": "DRAW",
+        "text": "Sketch"
+      },
+      {
+        "dir": "D",
+        "answer": "RIDE",
+        "text": "Car trip"
+      },
+      {
+        "dir": "D",
+        "answer": "DIVOT",
+        "text": "Little chunk of turf"
+      },
+      {
+        "dir": "D",
+        "answer": "EVER",
+        "text": "___ so slightly"
+      },
+      {
+        "dir": "D",
+        "answer": "WERE",
+        "text": "\"We ___ just talking about you!\""
+      }
+    ]
+  },
+  {
+    "id": "p06",
+    "title": "Movie Night",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 0,
+    "difficulty": 1,
+    "par_minutes": 4,
+    "note": "Blanket fort, popcorn, lights low.",
+    "rows": [
+      "ODDS.",
+      "PREP.",
+      "TACIT",
+      ".MORE",
+      ".AREA"
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "ODDS",
+        "text": "Chances"
+      },
+      {
+        "dir": "A",
+        "answer": "PREP",
+        "text": "Get set, for short"
+      },
+      {
+        "dir": "A",
+        "answer": "TACIT",
+        "text": "Understood without words"
+      },
+      {
+        "dir": "A",
+        "answer": "MORE",
+        "text": "Extra"
+      },
+      {
+        "dir": "A",
+        "answer": "AREA",
+        "text": "Neck of the woods"
+      },
+      {
+        "dir": "D",
+        "answer": "OPT",
+        "text": "Choose"
+      },
+      {
+        "dir": "D",
+        "answer": "DRAMA",
+        "text": "Serious stage play"
+      },
+      {
+        "dir": "D",
+        "answer": "DECOR",
+        "text": "Room styling"
+      },
+      {
+        "dir": "D",
+        "answer": "SPIRE",
+        "text": "Steeple top"
+      },
+      {
+        "dir": "D",
+        "answer": "TEA",
+        "text": "Hot leaf drink"
+      }
+    ]
+  },
+  {
+    "id": "p07",
+    "title": "Garden Notes",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 1,
+    "difficulty": 2,
+    "par_minutes": 4,
+    "note": "Dirt under our nails, sun on our backs.",
+    "rows": [
+      "..HOW",
+      "GLOVE",
+      "RAMEN",
+      "AVERT",
+      "BAY.."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "HOW",
+        "text": "In what way"
+      },
+      {
+        "dir": "A",
+        "answer": "GLOVE",
+        "text": "Hand warmer"
+      },
+      {
+        "dir": "A",
+        "answer": "RAMEN",
+        "text": "Noodle soup"
+      },
+      {
+        "dir": "A",
+        "answer": "AVERT",
+        "text": "Turn away, as one's eyes"
+      },
+      {
+        "dir": "A",
+        "answer": "BAY",
+        "text": "Harbor"
+      },
+      {
+        "dir": "D",
+        "answer": "GRAB",
+        "text": "Snatch"
+      },
+      {
+        "dir": "D",
+        "answer": "LAVA",
+        "text": "Volcano output"
+      },
+      {
+        "dir": "D",
+        "answer": "HOMEY",
+        "text": "Warm and welcoming"
+      },
+      {
+        "dir": "D",
+        "answer": "OVER",
+        "text": "Finished"
+      },
+      {
+        "dir": "D",
+        "answer": "WENT",
+        "text": "Departed"
+      }
+    ]
+  },
+  {
+    "id": "p08",
+    "title": "Sunday Pancakes",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 2,
+    "difficulty": 1,
+    "par_minutes": 3,
+    "note": "The good kind of slow start.",
+    "rows": [
+      ".SAVE",
+      ".PLAY",
+      "MAPLE",
+      "ECHO.",
+      "TEAR."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "SAVE",
+        "text": "Rescue"
+      },
+      {
+        "dir": "A",
+        "answer": "PLAY",
+        "text": "Put on a show"
+      },
+      {
+        "dir": "A",
+        "answer": "MAPLE",
+        "text": "Syrup source"
+      },
+      {
+        "dir": "A",
+        "answer": "ECHO",
+        "text": "Bounce-back sound"
+      },
+      {
+        "dir": "A",
+        "answer": "TEAR",
+        "text": "Drop on a cheek"
+      },
+      {
+        "dir": "D",
+        "answer": "MET",
+        "text": "Ran into"
+      },
+      {
+        "dir": "D",
+        "answer": "SPACE",
+        "text": "Room to breathe"
+      },
+      {
+        "dir": "D",
+        "answer": "ALPHA",
+        "text": "First Greek letter"
+      },
+      {
+        "dir": "D",
+        "answer": "VALOR",
+        "text": "Bravery"
+      },
+      {
+        "dir": "D",
+        "answer": "EYE",
+        "text": "Blinker"
+      }
+    ]
+  },
+  {
+    "id": "p09",
+    "title": "Little Adventures",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 3,
+    "difficulty": 2,
+    "par_minutes": 4,
+    "note": "Wandering together, no map required.",
+    "rows": [
+      ".CAMP",
+      ".AREA",
+      "KNOLL",
+      "EASE.",
+      "GLEE."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "CAMP",
+        "text": "Sleep under stars"
+      },
+      {
+        "dir": "A",
+        "answer": "AREA",
+        "text": "Patch of ground"
+      },
+      {
+        "dir": "A",
+        "answer": "KNOLL",
+        "text": "Small round hill"
+      },
+      {
+        "dir": "A",
+        "answer": "EASE",
+        "text": "Freedom from worry"
+      },
+      {
+        "dir": "A",
+        "answer": "GLEE",
+        "text": "Joy"
+      },
+      {
+        "dir": "D",
+        "answer": "KEG",
+        "text": "Beer barrel"
+      },
+      {
+        "dir": "D",
+        "answer": "CANAL",
+        "text": "Boat passage"
+      },
+      {
+        "dir": "D",
+        "answer": "AROSE",
+        "text": "Came up"
+      },
+      {
+        "dir": "D",
+        "answer": "MELEE",
+        "text": "Chaotic scuffle"
+      },
+      {
+        "dir": "D",
+        "answer": "PAL",
+        "text": "Buddy"
+      }
+    ]
+  },
+  {
+    "id": "p10",
+    "title": "Home Sweet Home",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 4,
+    "difficulty": 1,
+    "par_minutes": 4,
+    "note": "No place we'd rather be, and no one we'd rather be with.",
+    "rows": [
+      ".ARCH",
+      ".WIRE",
+      "HAVEN",
+      "AREA.",
+      "TERM."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "ARCH",
+        "text": "Curved doorway"
+      },
+      {
+        "dir": "A",
+        "answer": "WIRE",
+        "text": "Electrical conductor"
+      },
+      {
+        "dir": "A",
+        "answer": "HAVEN",
+        "text": "Safe harbor"
+      },
+      {
+        "dir": "A",
+        "answer": "AREA",
+        "text": "Neighborhood"
+      },
+      {
+        "dir": "A",
+        "answer": "TERM",
+        "text": "Word or phrase"
+      },
+      {
+        "dir": "D",
+        "answer": "HAT",
+        "text": "Head topper"
+      },
+      {
+        "dir": "D",
+        "answer": "AWARE",
+        "text": "In the know"
+      },
+      {
+        "dir": "D",
+        "answer": "RIVER",
+        "text": "Colorado or Nile"
+      },
+      {
+        "dir": "D",
+        "answer": "CREAM",
+        "text": "Coffee additive"
+      },
+      {
+        "dir": "D",
+        "answer": "HEN",
+        "text": "Egg layer"
+      }
+    ]
+  },
+  {
+    "id": "p11",
+    "title": "Beach Bag",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 0,
+    "difficulty": 1,
+    "par_minutes": 4,
+    "note": "Sunscreen, paperback, nowhere to be.",
+    "rows": [
+      "..SOB",
+      "METRO",
+      "OCEAN",
+      "SHALE",
+      "SOD.."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "SOB",
+        "text": "Cry loudly"
+      },
+      {
+        "dir": "A",
+        "answer": "METRO",
+        "text": "Subway system"
+      },
+      {
+        "dir": "A",
+        "answer": "OCEAN",
+        "text": "Vast blue expanse"
+      },
+      {
+        "dir": "A",
+        "answer": "SHALE",
+        "text": "Layered sedimentary rock"
+      },
+      {
+        "dir": "A",
+        "answer": "SOD",
+        "text": "Grass layer"
+      },
+      {
+        "dir": "D",
+        "answer": "MOSS",
+        "text": "Forest green"
+      },
+      {
+        "dir": "D",
+        "answer": "ECHO",
+        "text": "Sound that returns"
+      },
+      {
+        "dir": "D",
+        "answer": "STEAD",
+        "text": "In one's ___"
+      },
+      {
+        "dir": "D",
+        "answer": "ORAL",
+        "text": "Like some exams"
+      },
+      {
+        "dir": "D",
+        "answer": "BONE",
+        "text": "Treat for a dog"
+      }
+    ]
+  },
+  {
+    "id": "p12",
+    "title": "Letters to You",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 1,
+    "difficulty": 2,
+    "par_minutes": 4,
+    "note": "Small notes, tucked where you'll find them.",
+    "rows": [
+      "..WHO",
+      "SCRAP",
+      "NAIVE",
+      "OFTEN",
+      "BEE.."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "WHO",
+        "text": "___'s there?"
+      },
+      {
+        "dir": "A",
+        "answer": "SCRAP",
+        "text": "Little bit"
+      },
+      {
+        "dir": "A",
+        "answer": "NAIVE",
+        "text": "Wide-eyed and trusting"
+      },
+      {
+        "dir": "A",
+        "answer": "OFTEN",
+        "text": "Many times"
+      },
+      {
+        "dir": "A",
+        "answer": "BEE",
+        "text": "Buzzing pollinator"
+      },
+      {
+        "dir": "D",
+        "answer": "SNOB",
+        "text": "Stuck-up sort"
+      },
+      {
+        "dir": "D",
+        "answer": "CAFE",
+        "text": "Coffee shop"
+      },
+      {
+        "dir": "D",
+        "answer": "WRITE",
+        "text": "Put pen to paper"
+      },
+      {
+        "dir": "D",
+        "answer": "HAVE",
+        "text": "Own"
+      },
+      {
+        "dir": "D",
+        "answer": "OPEN",
+        "text": "Not shut"
+      }
+    ]
+  },
+  {
+    "id": "p13",
+    "title": "Slow Boat",
+    "kind": "Midi",
+    "size": 7,
+    "tone": 2,
+    "difficulty": 2,
+    "par_minutes": 8,
+    "note": "A small escape, no passport needed.",
+    "rows": [
+      "...THIS",
+      ".PLIANT",
+      ".RIPPLE",
+      "OAT.PAW",
+      "MITTEN.",
+      "ISLAND.",
+      "TEEN..."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "THIS",
+        "text": "The one right here"
+      },
+      {
+        "dir": "A",
+        "answer": "PLIANT",
+        "text": "Flexible"
+      },
+      {
+        "dir": "A",
+        "answer": "RIPPLE",
+        "text": "Pond ring"
+      },
+      {
+        "dir": "A",
+        "answer": "OAT",
+        "text": "Granola grain"
+      },
+      {
+        "dir": "A",
+        "answer": "PAW",
+        "text": "Puppy's high-five hand"
+      },
+      {
+        "dir": "A",
+        "answer": "MITTEN",
+        "text": "Thumbed hand warmer"
+      },
+      {
+        "dir": "A",
+        "answer": "ISLAND",
+        "text": "Manhattan, e.g."
+      },
+      {
+        "dir": "A",
+        "answer": "TEEN",
+        "text": "High schooler"
+      },
+      {
+        "dir": "D",
+        "answer": "OMIT",
+        "text": "Skip"
+      },
+      {
+        "dir": "D",
+        "answer": "PRAISE",
+        "text": "Kudos"
+      },
+      {
+        "dir": "D",
+        "answer": "LITTLE",
+        "text": "Not big"
+      },
+      {
+        "dir": "D",
+        "answer": "TIP",
+        "text": "Gratuity"
+      },
+      {
+        "dir": "D",
+        "answer": "TAN",
+        "text": "Sun-kissed shade"
+      },
+      {
+        "dir": "D",
+        "answer": "HAPPEN",
+        "text": "Occur"
+      },
+      {
+        "dir": "D",
+        "answer": "INLAND",
+        "text": "Interior"
+      },
+      {
+        "dir": "D",
+        "answer": "STEW",
+        "text": "Slow-cooked dish"
+      }
+    ]
+  },
+  {
+    "id": "p14",
+    "title": "Evening Unwind",
+    "kind": "Midi",
+    "size": 7,
+    "tone": 3,
+    "difficulty": 3,
+    "par_minutes": 8,
+    "note": "Kick off your shoes and stay awhile.",
+    "rows": [
+      "...KNOT",
+      ".SPEECH",
+      ".NEGATE",
+      "HOT.RAN",
+      "ARISEN.",
+      "RETIRE.",
+      "PREP..."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "KNOT",
+        "text": "Shoelace tangle"
+      },
+      {
+        "dir": "A",
+        "answer": "SPEECH",
+        "text": "Formal talk"
+      },
+      {
+        "dir": "A",
+        "answer": "NEGATE",
+        "text": "Make null"
+      },
+      {
+        "dir": "A",
+        "answer": "HOT",
+        "text": "Very warm"
+      },
+      {
+        "dir": "A",
+        "answer": "RAN",
+        "text": "Took off"
+      },
+      {
+        "dir": "A",
+        "answer": "ARISEN",
+        "text": "Come up, as a problem"
+      },
+      {
+        "dir": "A",
+        "answer": "RETIRE",
+        "text": "Clock out for good"
+      },
+      {
+        "dir": "A",
+        "answer": "PREP",
+        "text": "Warm up"
+      },
+      {
+        "dir": "D",
+        "answer": "HARP",
+        "text": "Plucked instrument"
+      },
+      {
+        "dir": "D",
+        "answer": "SNORER",
+        "text": "Noisy sleeper"
+      },
+      {
+        "dir": "D",
+        "answer": "PETITE",
+        "text": "Small and dainty"
+      },
+      {
+        "dir": "D",
+        "answer": "KEG",
+        "text": "Stout vessel"
+      },
+      {
+        "dir": "D",
+        "answer": "SIP",
+        "text": "Tiny taste"
+      },
+      {
+        "dir": "D",
+        "answer": "NEARER",
+        "text": "Closer"
+      },
+      {
+        "dir": "D",
+        "answer": "OCTANE",
+        "text": "Gas pump rating"
+      },
+      {
+        "dir": "D",
+        "answer": "THEN",
+        "text": "At that time"
+      }
+    ]
+  }
+]

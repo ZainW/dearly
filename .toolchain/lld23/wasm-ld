@@ -1,0 +1,2 @@
+#!/bin/sh
+LD_LIBRARY_PATH=/home/zain/Work/dearly/.toolchain/lld23/usr/lib exec /home/zain/Work/dearly/.toolchain/lld23/usr/bin/wasm-ld "$@"

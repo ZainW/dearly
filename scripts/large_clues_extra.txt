@@ -1,0 +1,628 @@
+ACCENT|Regional way of speaking
+ADVICE|Columnist's offering
+AFFORD|Have enough money for
+ALWAYS|Without fail
+ANIMAL|Zoo resident
+ANSWER|What goes in the grid
+ARCADE|Place to play pinball
+ARTIST|Easel user
+ATTEND|Show up for
+BAMBOO|Panda's meal
+BARLEY|Grain in some soups
+BARREL|Wine-aging container
+BEAGLE|Snoopy's breed
+BEAVER|Dam-building rodent
+BELONG|Fit in
+BLAZER|Sport coat
+BOBBIN|Sewing machine spool
+BONNET|Old-fashioned baby hat
+BORROW|Take out, as a library book
+BOTTLE|Message holder at sea
+BOUNCE|What a good trampoline provides
+BRANCH|Bird's perch
+BREEZY|Lightly windy
+BRONZE|Third-place medal
+BUCKET|Sandcastle mold
+BUDGET|Spending plan
+BUNDLE|Wrap snugly, with "up"
+BURROW|Rabbit's home
+CAMPUS|College grounds
+CANARY|Yellow songbird
+CANDID|Unposed, as a photo
+CANVAS|Painter's surface
+CARPET|Wall-to-wall floor covering
+CARROT|Snowman's nose, often
+CASHEW|Kidney-shaped nut
+CASUAL|Like Fridays at some offices
+CEREAL|Breakfast in a bowl
+CHANGE|Coins from a cashier
+CHAPEL|Small wedding venue
+CHEERY|Bright and upbeat
+CHORUS|Part of a song that repeats
+CINEMA|Movie house
+CITRUS|Lemons and limes
+COLLAR|Place for a dog tag
+COLUMN|Spreadsheet line that runs up and down
+COPPER|Penny metal
+CORNER|Where two streets meet
+COUPLE|Pair
+COWBOY|Rodeo rider
+CREAMY|Like a good risotto
+CRUISE|Vacation at sea
+CUSTOM|Made-to-order
+DAINTY|Delicate
+DANCER|Ballet performer
+DECADE|Ten years
+DEGREE|Graduate's reward
+DESIGN|Blueprint
+DINGHY|Small rowboat
+DOODLE|Margin drawing
+DOUBLE|Two-base hit
+DRAWER|Sock holder
+DREAMY|Wonderfully pleasant
+DRIVER|Longest-hitting golf club
+EDITOR|Manuscript fixer
+EFFORT|Elbow grease
+EIGHTY|Four score
+ELEVEN|Number after ten
+ENERGY|Get-up-and-go
+ENGINE|What's under the hood
+ESCAPE|Kind of room for puzzle lovers
+FAMOUS|Well-known
+FARMER|Tractor driver
+FATHER|June honoree
+FELINE|Catlike
+FLAVOR|Vanilla or chocolate
+FLIGHT|Trip with a boarding pass
+FLORAL|Like a rose-print dress
+FLUFFY|Like a cloud or a kitten
+FOLLOW|Come after
+FONDUE|Melted cheese dip
+FORGET|Let slip one's mind
+FREEZE|Turn to ice
+FROSTY|Like a cold mug
+GALLON|Four quarts
+GARAGE|Car's home
+GATHER|Come together
+GAZEBO|Garden pavilion
+GENIUS|Einstein, notably
+GLANCE|Brief peek
+GLIDER|Engineless plane
+GOLDEN|Like a retriever or a 50th anniversary
+GRAVEL|Driveway stones
+GROWTH|What a height chart tracks
+HANDLE|Mug part
+HARBOR|Safe place for ships
+HEALTH|"To your ___!"
+HEARTH|Fireplace floor
+HEIGHT|Basketball player's asset
+HOLLOW|Like a drum
+HUNGRY|Ready for dinner
+IGUANA|Large tropical lizard
+INVITE|Ask to the party
+JAGUAR|Spotted jungle cat
+JERSEY|Team shirt
+JOGGER|Morning runner
+JUNIOR|Third-year student
+KERNEL|Popcorn piece
+KIMONO|Japanese robe
+LEADER|One at the front
+LENGTH|Pool lap
+LINEUP|Batting order
+LISTEN|Lend an ear
+LOUNGE|Airport waiting area with perks
+LUXURY|Kind of car or hotel
+MAKEUP|Lipstick and such
+MALLET|Croquet club
+MANNER|Way of doing things
+MARINA|Yacht parking spot
+MAROON|Dark red
+MASCOT|Costumed sideline character
+MATTER|"What's the ___?"
+MELLOW|Laid-back
+MENTOR|Wise adviser
+MIDDLE|Center
+MODERN|Up-to-date
+MODEST|Not showy
+MOTHER|May honoree
+MOTION|Movement
+MUSCLE|Biceps, for one
+MUTUAL|Shared by both
+NARROW|Like a one-lane road
+NEPHEW|Sister's son
+NICKEL|Five-cent coin
+NIMBLE|Quick on one's feet
+NOTICE|Catch sight of
+NUMBER|Seven or eleven
+OBJECT|Item
+OFFICE|Place with cubicles
+ORIGIN|Source
+OUTFIT|Clothes for the day
+PACKET|Seed holder at a garden store
+PADDLE|Canoe need
+PANTRY|Kitchen storage room
+PAPAYA|Tropical fruit with black seeds
+PARLOR|Ice cream ___
+PEOPLE|Folks
+PERSON|Human being
+PIGEON|City park bird
+PLAYER|Team member
+PLEASE|Magic word
+PLENTY|Lots
+POLISH|Shine, as silver
+POLITE|Minding one's manners
+PONCHO|Rainy-day cover-up
+POODLE|Curly-coated dog
+PORTAL|Doorway
+POSTER|Dorm room wall hanging
+POWDER|Fresh snow, to skiers
+PRINCE|Fairy-tale royal
+PROFIT|Bottom-line gain
+PUBLIC|Open to all
+PUDDLE|Rain boot target
+RACKET|Tennis need
+RAFTER|Roof beam
+RANGER|National park worker
+REASON|Why
+RECORD|Vinyl disc
+REGION|Part of the country
+RELISH|Hot dog topping
+REPAIR|Get working again
+REPEAT|Say again
+RESCUE|Kind of dog from a shelter
+RESULT|Outcome
+RETURN|Come back
+REVIEW|Critic's piece
+REWARD|Lost pet poster offer
+ROTATE|Turn like a wheel
+RUNWAY|Fashion show path
+SAFETY|"___ first!"
+SALARY|Annual pay
+SAMPLE|Free taste at the store
+SANDAL|Summer shoe
+SAVORY|Not sweet
+SCENIC|Like a route with great views
+SCREEN|Movie theater surface
+SCRIPT|Actor's lines
+SEARCH|Hunt
+SECOND|Sixtieth of a minute
+SENIOR|Fourth-year student
+SHIELD|Knight's protection
+SIGNAL|Turn indicator
+SILENT|Like the "k" in "knee"
+SINGER|Choir member
+SLOGAN|Ad catchphrase
+SMILEY|Cheerful emoji
+SOCIAL|Kind of butterfly at a party
+SPIRAL|Notebook binding style
+SPLASH|Cannonball result
+SPRINT|Hundred-meter dash
+STATUE|Park figure on a pedestal
+STEADY|Constant
+STICKY|Like honey
+STRING|Kite line
+STRIPE|Zebra marking
+STROLL|Leisurely walk
+STRONG|Like an ox, in a simile
+SUDDEN|Abrupt
+SUPPLY|Demand's partner
+SYSTEM|Method
+TACKLE|Fishing gear
+TAILOR|Hemmer of pants
+TALENT|Natural gift
+TARGET|Archer's aim
+THANKS|"Much appreciated!"
+THEORY|Unproven idea
+THIRTY|Half of sixty
+TIMBER|Lumberjack's cry
+TOFFEE|Buttery brittle candy
+TONGUE|Taste bud site
+TOUCAN|Big-billed tropical bird
+TRIPLE|Three-base hit
+TUMBLE|Dryer setting
+TWENTY|Score
+UNFOLD|Open, as a map
+UNWIND|Relax after work
+UPBEAT|Cheery
+USEFUL|Handy
+VENDOR|Farmers' market seller
+VESSEL|Ship
+VIEWER|TV watcher
+VISION|Eyesight
+VOLUME|Remote control setting
+WALRUS|Tusked Arctic animal
+WEALTH|Riches
+WEEKLY|Like many magazines
+WEIGHT|Gym lifter's load
+WICKER|Porch furniture material
+WINERY|Napa tour stop
+WINNER|Champ
+WOODEN|Like a rocking horse, often
+WORKER|Bee type
+WRITER|Novelist, for one
+YOGURT|Parfait base
+ACROBAT|Circus tumbler
+ADDRESS|Envelope info
+AIRPORT|Place with gates and terminals
+AMAZING|Jaw-dropping
+ANCIENT|Very, very old
+ANOTHER|One more
+ARCHWAY|Curved entrance
+ARTWORK|Gallery display
+BALANCE|Tightrope walker's need
+BALCONY|Juliet's perch
+BARGAIN|Great deal
+BATTERY|Flashlight power source
+BEDROOM|Where the nightstand is
+BELIEVE|Have faith
+BENEATH|Lower than
+BETWEEN|In the middle of
+BLENDER|Smoothie maker
+BOOKLET|Small pamphlet
+BREATHE|Inhale and exhale
+BROTHER|Sibling, perhaps
+BUILDER|Construction worker
+CABBAGE|Coleslaw base
+CANDIED|Like some yams
+CAPITAL|Uppercase letter
+CAREFUL|Watching one's step
+CARRIER|Mail ___
+CEILING|Fan's place, often
+CENTRAL|Kind of heating or air
+CENTURY|Hundred years
+CHAMBER|Kind of music for a quartet
+CHARITY|Giving cause
+CHEETAH|Fastest land animal
+CHICKEN|Coop resident
+CHOWDER|Clam soup
+CIRCUIT|Race track loop
+CLIMATE|Long-term weather pattern
+CLOTHES|Laundry load
+COASTER|Drink protector for a table
+COLLEGE|Place to earn a bachelor's
+COMMUTE|Daily trip to work
+CONTEST|Competition
+COSTUME|Halloween outfit
+CRICKET|Chirping insect
+CUISINE|Style of cooking
+CULTURE|Yogurt starter
+CURIOUS|Eager to know
+DAYTIME|When the sun is up
+DENTIST|Checkup giver with a tiny mirror
+DESKTOP|Computer screen background
+DISPLAY|Store window arrangement
+DRAWING|Pencil sketch
+DRESSER|Bedroom furniture with drawers
+DRUMMER|Beat keeper in a band
+EARRING|Lobe adornment
+ECLIPSE|Sun-blocking event
+ECONOMY|Coach class
+EDITION|Version of a book
+ELEMENT|Periodic table entry
+EPISODE|One part of a TV season
+EXAMPLE|"For ___ ..."
+EXPLORE|Go where the map ends
+EXPRESS|Fast train
+FACTORY|Assembly line site
+FESTIVE|Decked out for the holidays
+FIDDLER|One on a roof, in a musical
+FISHING|Angler's pastime
+FLORIST|Bouquet seller
+FORWARD|Toward the front
+FRAGILE|Shipping box warning
+FURNACE|Basement heater
+GARLAND|Holiday mantel decoration
+GATEWAY|Entry point
+GELATIN|Wiggly dessert base
+GENUINE|The real deal
+GETAWAY|Weekend escape
+GLACIER|Slow-moving river of ice
+GLASSES|Reader's aid
+GORILLA|Great ape
+GRAVITY|What keeps your feet on the ground
+GUMDROP|Chewy candy on a gingerbread house
+HABITAT|Animal's natural home
+HAIRCUT|Trim at the barber's
+HALLWAY|Corridor
+HAMSTER|Wheel-running pet
+HANDFUL|As much as a palm can hold
+HEADING|Words at the top of a page
+HEROINE|Jo March or Elizabeth Bennet
+HICKORY|Wood for smoking barbecue
+HIGHWAY|Road trip road
+HILLTOP|Good spot for a view
+HISTORY|Class with dates
+HOSTESS|Dinner party giver
+HUSBAND|Wife's partner
+IMPROVE|Get better
+INSIGHT|Aha moment
+INSTANT|Kind of coffee
+JANITOR|School custodian
+JASMINE|Fragrant tea flower
+JOURNAL|Daily diary
+JUGGLER|Performer keeping balls in the air
+JUNIPER|Evergreen that flavors gin
+JUSTICE|Fair play
+KETCHUP|French fry dip
+LANDING|End of a flight
+LAUNDRY|Wash day pile
+LECTURE|Professor's talk
+LETTUCE|Salad base
+LIBERTY|"Life, ___ and the pursuit of happiness"
+LOOKOUT|Scenic overlook
+MANAGER|Team boss
+MARINER|Sailor
+MEANING|Dictionary entry part
+MEASURE|Use a ruler
+MESSAGE|Text
+MIGRATE|Fly to warmer climes
+MILEAGE|Odometer reading
+MINERAL|Quartz, for one
+MIXTURE|Blend
+MUSICAL|Show with songs
+NATURAL|Not artificial
+NEITHER|Not one or the other
+NETWORK|TV channel group
+NOWHERE|The middle of ___
+NURSERY|Baby's room
+OCTAGON|Stop sign shape
+OPINION|Two cents
+OUTSIDE|In the fresh air
+PAGEANT|Holiday show with shepherds, maybe
+PAPRIKA|Red spice from peppers
+PARTNER|Dance floor counterpart
+PASSAGE|Excerpt
+PASTURE|Grazing land
+PATTERN|Sewing guide
+PAYMENT|Rent check, for one
+PENDANT|Necklace dangler
+PIGMENT|Paint's coloring
+PITCHER|Lemonade server
+PLASTIC|Credit card material
+PLAYOFF|Postseason game
+POPULAR|Well-liked
+PORTION|Serving size
+POTTERY|Ceramics
+PREPARE|Make ready
+PRIMARY|Like red, yellow and blue
+PRINTER|Paper-jam machine
+PROBLEM|Math homework question
+PRODUCE|Supermarket fruits and veggies
+PROGRAM|Theater handout
+PROJECT|Science fair entry
+PROTEIN|Egg white nutrient
+PUDDING|Tapioca treat
+QUALITY|Grade of excellence
+QUICKLY|In a flash
+RAILWAY|Train line
+READING|Book club activity
+RECEIPT|Proof of purchase
+REFRESH|Reload, as a web page
+REGULAR|Not decaf
+RESPECT|High regard
+REUNION|Class get-together
+ROUTINE|Daily habits
+SAUSAGE|Breakfast link
+SCENERY|Road trip views
+SCIENCE|Lab subject
+SEAFOOD|Lobster and shrimp, say
+SEAWEED|Sushi wrapper
+SERVICE|Tip-worthy thing
+SESSION|Meeting period
+SHALLOW|Like the kiddie end of the pool
+SHERBET|Fruity frozen dessert
+SILENCE|Library rule
+SINCERE|From the heart
+SIXTEEN|Sweet birthday number
+SKYWARD|Up, up and away
+SLIPPER|Cinderella's lost item
+SLUMBER|Kind of party with sleeping bags
+SOMEONE|Anybody
+SPEAKER|Stereo part
+SPECIAL|Chalkboard menu item
+STARTER|Appetizer
+STORAGE|Closet's purpose
+STRUDEL|Flaky apple pastry
+STUDENT|Desk occupant in class
+SUCCESS|Hit
+SUPPORT|Hold up
+SURFACE|Tabletop
+TEXTURE|Feel of a fabric
+THEATER|Broadway venue
+THOUGHT|Idea
+TOASTER|Bagel browner
+TOPSOIL|Garden's upper layer
+TRAFFIC|Rush hour rush
+TRAINER|Gym coach
+TRIBUTE|Honoring gesture
+TYPICAL|Run-of-the-mill
+UNIFORM|Team outfit
+UPGRADE|Move to first class
+UTENSIL|Fork or spoon
+VARIETY|Spice of life, they say
+VEHICLE|Car or truck
+VERANDA|Wraparound porch
+VISITOR|Guest
+WALKWAY|Garden path
+WARBLER|Small songbird
+WEBSITE|Home page's home
+WESTERN|Cowboy movie
+WINDING|Like a mountain road
+WRAPPER|Candy bar cover
+WRITTEN|On paper
+ABSOLUTE|Complete
+ACADEMIC|Scholarly
+ACTIVITY|Camp counselor's plan
+ADVOCATE|Champion of a cause
+AIRPLANE|Jet
+ALTHOUGH|Even if
+ARTISTIC|Good with a paintbrush
+ATHLETIC|Sporty
+AUDIENCE|People in the seats
+BALANCED|Like a healthy diet
+BARBECUE|Backyard cookout
+BASEMENT|Floor below the first
+BEGINNER|Novice
+BLUSHING|Like a bride, in a phrase
+BOUNDARY|Property line
+BUILDING|Skyscraper, for one
+BUSINESS|Company
+BUTTERED|Like movie popcorn
+CAFFEINE|Coffee's kick
+CASHMERE|Soft sweater wool
+CATERING|Wedding food service
+CEREMONY|Wedding or graduation
+CHILDREN|Kids
+COLORFUL|Like a box of crayons
+COMPUTER|Laptop, for one
+CONFETTI|Celebration paper bits
+CREAMERY|Butter maker
+CROSSING|Railroad ___
+CUCUMBER|Pickle, before brining
+CUSTOMER|One who's always right, they say
+DAYLIGHT|What a window lets in
+DECORATE|Trim the tree
+DELIVERY|Pizza order option
+DESIGNER|Fashion house creative
+DIAGONAL|How a bishop moves
+DIRECTOR|One calling "Cut!"
+DISTANCE|Miles between
+DOCUMENT|File
+DOORSTEP|Package drop-off spot
+DOUGHNUT|Glazed treat with a hole
+DRIVEWAY|Garage approach
+EDUCATOR|Teacher
+EIGHTEEN|U.S. voting age
+ELECTRIC|Kind of guitar
+ENORMOUS|Whale-sized
+ENTRANCE|Front door, for one
+EVERYDAY|Ordinary
+EVERYONE|All of us
+EXCHANGE|Gift return option
+EXPLORER|Trailblazer on a map
+FAVORITE|Preferred pick
+FESTIVAL|Film or music event
+FIREWORK|Fourth of July burst
+FLAGPOLE|Banner's support
+FLOATING|Buoyant
+FOOTPATH|Hiker's trail
+FOOTSTEP|Sound on the stairs
+FORECAST|Weather report
+FOURTEEN|Lines in a sonnet
+FREQUENT|Kind of flier
+GARDENER|Rose tender
+GENEROUS|Giving
+GLORIOUS|Magnificent
+GOODWILL|Friendly feeling
+GRAPHICS|Video game visuals
+GREETING|Hello or hi
+GUARDIAN|Protector
+HANDBOOK|Employee guide
+HANDSOME|Good-looking
+HARDWARE|Kind of store for nuts and bolts
+HEADBAND|Hair holder at the gym
+HEAVENLY|Divine
+HILLSIDE|Good sledding spot
+HISTORIC|Like a landmark building
+HUMOROUS|Funny
+IDENTITY|Who you are
+INNOCENT|Not guilty
+INTEREST|Savings account earning
+JUBILANT|Overjoyed
+KEYSTONE|Topmost block of an arch
+KILOGRAM|About 2.2 pounds
+LANGUAGE|French or Spanish
+LIFELONG|Like the best friendships
+LIGHTING|Stage crew concern
+LISTENER|Radio audience member
+LOCATION|Real estate mantra word
+MAJESTIC|Grand and stately
+MATERIAL|Fabric
+MERCHANT|Shopkeeper
+MOVEMENT|Symphony section
+MUSICIAN|Band member
+NEIGHBOR|One next door
+NINETEEN|Last teen year
+NORTHERN|Like the lights of the aurora borealis
+NUTRIENT|Vitamin or mineral
+OBSERVER|Watcher
+OFFSHORE|Out at sea
+ORIGINAL|Not a copy
+OUTDOORS|Where campers sleep
+OVERCOAT|Winter outerwear
+OVERHEAD|Up above
+PARALLEL|Like train tracks
+PLATFORM|Where to wait for a train
+PLAYMATE|Sandbox buddy
+PLAYROOM|Toy-filled space
+PLEASANT|Agreeable
+PLEASURE|"My ___!" (gracious reply)
+PORRIDGE|Goldilocks's meal
+PORTRAIT|Painting of a person
+POSITIVE|Sure
+POSSIBLE|Doable
+PRACTICE|It makes perfect, they say
+PRECIOUS|Like gems
+PRESERVE|Fruit spread
+PROPERTY|Monopoly purchase
+QUILTING|Bee activity
+RAINFALL|Gauge measurement
+REGISTER|Checkout machine
+RELATIVE|Aunt or uncle
+RELAXING|Like a spa day
+REMEMBER|Not forget
+RESEARCH|Lab work
+RESOURCE|Library, for a student
+RINGTONE|Phone's tune
+SCHEDULE|Timetable
+SEAFARER|Old salt
+SEASONAL|Like pumpkin spice lattes
+SEEDLING|Baby plant
+SENTENCE|It ends with a period
+SEQUENCE|Order
+SHOPPING|Mall activity
+SHOULDER|Tote bag strap's resting place
+SHOWCASE|Display
+SKILLFUL|Adept
+SLEEPING|In dreamland
+SNOWFALL|Ski resort's hope
+SOFTBALL|Game with an underhand pitch
+SOLITUDE|Peace and quiet for one
+SOLUTION|Answer to a puzzle
+SOMEBODY|An unnamed person
+SOUTHERN|Like sweet tea and biscuits, regionally
+SPACIOUS|Roomy
+SPEAKING|Public ___
+SPECTRUM|Rainbow's range
+STAIRWAY|Flight of steps
+STANDARD|Normal
+STARDUST|Cosmic glitter
+STRAIGHT|Poker hand of five in a row
+STRENGTH|Weightlifter's asset
+SUBURBAN|Just outside the city
+SUNLIGHT|Solar panel's need
+SUPERIOR|Higher in rank
+SWIMMING|Pool activity
+SWIMSUIT|Beach attire
+TABLETOP|Kind of game played with dice
+TEAMMATE|Fellow player
+TEENAGER|Driver's ed student, often
+TERRIFIC|Fantastic
+THANKFUL|Grateful
+THIRTEEN|Baker's dozen
+TROPICAL|Like mangoes and palm trees
+TURNOVER|Fruit-filled pastry
+ULTIMATE|Best possible
+UPSTAIRS|On the second floor
+UPSTREAM|Where salmon swim to spawn
+VALUABLE|Worth a lot
+VARIABLE|x or y, in algebra
+VERTICAL|Up and down
+WATERWAY|Canal or river
+WHATEVER|"I don't mind either way"
+WILDLIFE|Safari sights
+WOODLAND|Forest
+WOODWORK|Shop class subject
+WRAPPING|Gift paper
+YEARLONG|Lasting twelve months
+YOUNGEST|Baby of the family

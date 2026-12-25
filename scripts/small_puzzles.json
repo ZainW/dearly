@@ -1,0 +1,1032 @@
+[
+  {
+    "id": "p01",
+    "title": "Slow Morning",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 0,
+    "difficulty": 1,
+    "par_minutes": 3,
+    "note": "For the slow first cup of the day.",
+    "rows": [
+      ".POST",
+      "LATTE",
+      "USHER",
+      "STEAM",
+      "HARD."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "POST",
+        "text": "Mail"
+      },
+      {
+        "dir": "A",
+        "answer": "LATTE",
+        "text": "Café order that may come with foam art"
+      },
+      {
+        "dir": "A",
+        "answer": "USHER",
+        "text": "Show someone to a seat"
+      },
+      {
+        "dir": "A",
+        "answer": "STEAM",
+        "text": "Kettle's rising plume"
+      },
+      {
+        "dir": "A",
+        "answer": "HARD",
+        "text": "Tough"
+      },
+      {
+        "dir": "D",
+        "answer": "LUSH",
+        "text": "Green and full"
+      },
+      {
+        "dir": "D",
+        "answer": "PASTA",
+        "text": "Spaghetti or penne"
+      },
+      {
+        "dir": "D",
+        "answer": "OTHER",
+        "text": "Not this one"
+      },
+      {
+        "dir": "D",
+        "answer": "STEAD",
+        "text": "In someone's ___"
+      },
+      {
+        "dir": "D",
+        "answer": "TERM",
+        "text": "Semester, e.g."
+      }
+    ]
+  },
+  {
+    "id": "p02",
+    "title": "Rain on the Window",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 1,
+    "difficulty": 1,
+    "par_minutes": 3,
+    "note": "A soft soundtrack for staying in.",
+    "rows": [
+      "..WOW",
+      "BRAVO",
+      "EAGER",
+      "STORM",
+      "TEN.."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "WOW",
+        "text": "“I'm impressed!”"
+      },
+      {
+        "dir": "A",
+        "answer": "BRAVO",
+        "text": "“Well done!”"
+      },
+      {
+        "dir": "A",
+        "answer": "EAGER",
+        "text": "Raring to go"
+      },
+      {
+        "dir": "A",
+        "answer": "STORM",
+        "text": "Thunder and lightning"
+      },
+      {
+        "dir": "A",
+        "answer": "TEN",
+        "text": "Bowler's goal, perhaps"
+      },
+      {
+        "dir": "D",
+        "answer": "BEST",
+        "text": "Top-notch"
+      },
+      {
+        "dir": "D",
+        "answer": "RATE",
+        "text": "Going price"
+      },
+      {
+        "dir": "D",
+        "answer": "WAGON",
+        "text": "Pull-along cart"
+      },
+      {
+        "dir": "D",
+        "answer": "OVER",
+        "text": "Above"
+      },
+      {
+        "dir": "D",
+        "answer": "WORM",
+        "text": "Soil wiggler"
+      }
+    ]
+  },
+  {
+    "id": "p03",
+    "title": "Pass the Butter",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 2,
+    "difficulty": 1,
+    "par_minutes": 3,
+    "note": "Where the day's best talks happen.",
+    "rows": [
+      ".STAB",
+      ".MALE",
+      "FABLE",
+      "ISLE.",
+      "THEY."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "STAB",
+        "text": "Pierce"
+      },
+      {
+        "dir": "A",
+        "answer": "MALE",
+        "text": "Like a rooster or a ram"
+      },
+      {
+        "dir": "A",
+        "answer": "FABLE",
+        "text": "Story with a moral"
+      },
+      {
+        "dir": "A",
+        "answer": "ISLE",
+        "text": "Small island"
+      },
+      {
+        "dir": "A",
+        "answer": "THEY",
+        "text": "Those people"
+      },
+      {
+        "dir": "D",
+        "answer": "FIT",
+        "text": "In good shape"
+      },
+      {
+        "dir": "D",
+        "answer": "SMASH",
+        "text": "Hit hard"
+      },
+      {
+        "dir": "D",
+        "answer": "TABLE",
+        "text": "Where meals are shared"
+      },
+      {
+        "dir": "D",
+        "answer": "ALLEY",
+        "text": "Narrow back street"
+      },
+      {
+        "dir": "D",
+        "answer": "BEE",
+        "text": "Hive worker"
+      }
+    ]
+  },
+  {
+    "id": "p04",
+    "title": "Book Nook",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 3,
+    "difficulty": 2,
+    "par_minutes": 4,
+    "note": "One more chapter, then bed. Maybe.",
+    "rows": [
+      ".CHOP",
+      ".LAVA",
+      "NOVEL",
+      "EVER.",
+      "WENT."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "CHOP",
+        "text": "Dice, as veggies"
+      },
+      {
+        "dir": "A",
+        "answer": "LAVA",
+        "text": "___ lamp (groovy light)"
+      },
+      {
+        "dir": "A",
+        "answer": "NOVEL",
+        "text": "Long read"
+      },
+      {
+        "dir": "A",
+        "answer": "EVER",
+        "text": "At any time"
+      },
+      {
+        "dir": "A",
+        "answer": "WENT",
+        "text": "Headed out"
+      },
+      {
+        "dir": "D",
+        "answer": "NEW",
+        "text": "Just out"
+      },
+      {
+        "dir": "D",
+        "answer": "CLOVE",
+        "text": "Garlic segment"
+      },
+      {
+        "dir": "D",
+        "answer": "HAVEN",
+        "text": "Cozy retreat"
+      },
+      {
+        "dir": "D",
+        "answer": "OVERT",
+        "text": "Not hidden"
+      },
+      {
+        "dir": "D",
+        "answer": "PAL",
+        "text": "Chum"
+      }
+    ]
+  },
+  {
+    "id": "p05",
+    "title": "Road Trip",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 4,
+    "difficulty": 1,
+    "par_minutes": 3,
+    "note": "Snacks packed, playlist ready.",
+    "rows": [
+      "..DEW",
+      "DRIVE",
+      "RIVER",
+      "ADORE",
+      "WET.."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "DEW",
+        "text": "Morning grass droplets"
+      },
+      {
+        "dir": "A",
+        "answer": "DRIVE",
+        "text": "Take the wheel"
+      },
+      {
+        "dir": "A",
+        "answer": "RIVER",
+        "text": "It runs through the valley"
+      },
+      {
+        "dir": "A",
+        "answer": "ADORE",
+        "text": "Love deeply"
+      },
+      {
+        "dir": "A",
+        "answer": "WET",
+        "text": "Like a dog after a swim"
+      },
+      {
+        "dir": "D",
+        "answer": "DRAW",
+        "text": "Sketch"
+      },
+      {
+        "dir": "D",
+        "answer": "RIDE",
+        "text": "Car trip"
+      },
+      {
+        "dir": "D",
+        "answer": "DIVOT",
+        "text": "Little chunk of turf"
+      },
+      {
+        "dir": "D",
+        "answer": "EVER",
+        "text": "___ so slightly"
+      },
+      {
+        "dir": "D",
+        "answer": "WERE",
+        "text": "\"We ___ just talking about you!\""
+      }
+    ]
+  },
+  {
+    "id": "p06",
+    "title": "Movie Night",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 0,
+    "difficulty": 1,
+    "par_minutes": 4,
+    "note": "Blanket fort, popcorn, lights low.",
+    "rows": [
+      "ODDS.",
+      "PREP.",
+      "TACIT",
+      ".MORE",
+      ".AREA"
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "ODDS",
+        "text": "Chances"
+      },
+      {
+        "dir": "A",
+        "answer": "PREP",
+        "text": "Get set, for short"
+      },
+      {
+        "dir": "A",
+        "answer": "TACIT",
+        "text": "Understood without words"
+      },
+      {
+        "dir": "A",
+        "answer": "MORE",
+        "text": "Extra"
+      },
+      {
+        "dir": "A",
+        "answer": "AREA",
+        "text": "Neck of the woods"
+      },
+      {
+        "dir": "D",
+        "answer": "OPT",
+        "text": "Choose"
+      },
+      {
+        "dir": "D",
+        "answer": "DRAMA",
+        "text": "Serious stage play"
+      },
+      {
+        "dir": "D",
+        "answer": "DECOR",
+        "text": "Room styling"
+      },
+      {
+        "dir": "D",
+        "answer": "SPIRE",
+        "text": "Steeple top"
+      },
+      {
+        "dir": "D",
+        "answer": "TEA",
+        "text": "Hot leaf drink"
+      }
+    ]
+  },
+  {
+    "id": "p07",
+    "title": "Garden Notes",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 1,
+    "difficulty": 2,
+    "par_minutes": 4,
+    "note": "Dirt under our nails, sun on our backs.",
+    "rows": [
+      "..HOW",
+      "GLOVE",
+      "RAMEN",
+      "AVERT",
+      "BAY.."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "HOW",
+        "text": "In what way"
+      },
+      {
+        "dir": "A",
+        "answer": "GLOVE",
+        "text": "Hand warmer"
+      },
+      {
+        "dir": "A",
+        "answer": "RAMEN",
+        "text": "Noodle soup"
+      },
+      {
+        "dir": "A",
+        "answer": "AVERT",
+        "text": "Turn away, as one's eyes"
+      },
+      {
+        "dir": "A",
+        "answer": "BAY",
+        "text": "Harbor"
+      },
+      {
+        "dir": "D",
+        "answer": "GRAB",
+        "text": "Snatch"
+      },
+      {
+        "dir": "D",
+        "answer": "LAVA",
+        "text": "Volcano output"
+      },
+      {
+        "dir": "D",
+        "answer": "HOMEY",
+        "text": "Warm and welcoming"
+      },
+      {
+        "dir": "D",
+        "answer": "OVER",
+        "text": "Finished"
+      },
+      {
+        "dir": "D",
+        "answer": "WENT",
+        "text": "Departed"
+      }
+    ]
+  },
+  {
+    "id": "p08",
+    "title": "Sunday Pancakes",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 2,
+    "difficulty": 1,
+    "par_minutes": 3,
+    "note": "The good kind of slow start.",
+    "rows": [
+      ".SAVE",
+      ".PLAY",
+      "MAPLE",
+      "ECHO.",
+      "TEAR."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "SAVE",
+        "text": "Rescue"
+      },
+      {
+        "dir": "A",
+        "answer": "PLAY",
+        "text": "Put on a show"
+      },
+      {
+        "dir": "A",
+        "answer": "MAPLE",
+        "text": "Syrup source"
+      },
+      {
+        "dir": "A",
+        "answer": "ECHO",
+        "text": "Bounce-back sound"
+      },
+      {
+        "dir": "A",
+        "answer": "TEAR",
+        "text": "Drop on a cheek"
+      },
+      {
+        "dir": "D",
+        "answer": "MET",
+        "text": "Ran into"
+      },
+      {
+        "dir": "D",
+        "answer": "SPACE",
+        "text": "Room to breathe"
+      },
+      {
+        "dir": "D",
+        "answer": "ALPHA",
+        "text": "First Greek letter"
+      },
+      {
+        "dir": "D",
+        "answer": "VALOR",
+        "text": "Bravery"
+      },
+      {
+        "dir": "D",
+        "answer": "EYE",
+        "text": "Blinker"
+      }
+    ]
+  },
+  {
+    "id": "p09",
+    "title": "Little Adventures",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 3,
+    "difficulty": 2,
+    "par_minutes": 4,
+    "note": "Wandering together, no map required.",
+    "rows": [
+      ".CAMP",
+      ".AREA",
+      "KNOLL",
+      "EASE.",
+      "GLEE."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "CAMP",
+        "text": "Sleep under stars"
+      },
+      {
+        "dir": "A",
+        "answer": "AREA",
+        "text": "Patch of ground"
+      },
+      {
+        "dir": "A",
+        "answer": "KNOLL",
+        "text": "Small round hill"
+      },
+      {
+        "dir": "A",
+        "answer": "EASE",
+        "text": "Freedom from worry"
+      },
+      {
+        "dir": "A",
+        "answer": "GLEE",
+        "text": "Joy"
+      },
+      {
+        "dir": "D",
+        "answer": "KEG",
+        "text": "Beer barrel"
+      },
+      {
+        "dir": "D",
+        "answer": "CANAL",
+        "text": "Boat passage"
+      },
+      {
+        "dir": "D",
+        "answer": "AROSE",
+        "text": "Came up"
+      },
+      {
+        "dir": "D",
+        "answer": "MELEE",
+        "text": "Chaotic scuffle"
+      },
+      {
+        "dir": "D",
+        "answer": "PAL",
+        "text": "Buddy"
+      }
+    ]
+  },
+  {
+    "id": "p10",
+    "title": "Home Sweet Home",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 4,
+    "difficulty": 1,
+    "par_minutes": 4,
+    "note": "No place we'd rather be, and no one we'd rather be with.",
+    "rows": [
+      ".ARCH",
+      ".WIRE",
+      "HAVEN",
+      "AREA.",
+      "TERM."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "ARCH",
+        "text": "Curved doorway"
+      },
+      {
+        "dir": "A",
+        "answer": "WIRE",
+        "text": "Electrical conductor"
+      },
+      {
+        "dir": "A",
+        "answer": "HAVEN",
+        "text": "Safe harbor"
+      },
+      {
+        "dir": "A",
+        "answer": "AREA",
+        "text": "Neighborhood"
+      },
+      {
+        "dir": "A",
+        "answer": "TERM",
+        "text": "Word or phrase"
+      },
+      {
+        "dir": "D",
+        "answer": "HAT",
+        "text": "Head topper"
+      },
+      {
+        "dir": "D",
+        "answer": "AWARE",
+        "text": "In the know"
+      },
+      {
+        "dir": "D",
+        "answer": "RIVER",
+        "text": "Colorado or Nile"
+      },
+      {
+        "dir": "D",
+        "answer": "CREAM",
+        "text": "Coffee additive"
+      },
+      {
+        "dir": "D",
+        "answer": "HEN",
+        "text": "Egg layer"
+      }
+    ]
+  },
+  {
+    "id": "p11",
+    "title": "Beach Bag",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 0,
+    "difficulty": 1,
+    "par_minutes": 4,
+    "note": "Sunscreen, paperback, nowhere to be.",
+    "rows": [
+      "..SOB",
+      "METRO",
+      "OCEAN",
+      "SHALE",
+      "SOD.."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "SOB",
+        "text": "Cry loudly"
+      },
+      {
+        "dir": "A",
+        "answer": "METRO",
+        "text": "Subway system"
+      },
+      {
+        "dir": "A",
+        "answer": "OCEAN",
+        "text": "Vast blue expanse"
+      },
+      {
+        "dir": "A",
+        "answer": "SHALE",
+        "text": "Layered sedimentary rock"
+      },
+      {
+        "dir": "A",
+        "answer": "SOD",
+        "text": "Grass layer"
+      },
+      {
+        "dir": "D",
+        "answer": "MOSS",
+        "text": "Forest green"
+      },
+      {
+        "dir": "D",
+        "answer": "ECHO",
+        "text": "Sound that returns"
+      },
+      {
+        "dir": "D",
+        "answer": "STEAD",
+        "text": "In one's ___"
+      },
+      {
+        "dir": "D",
+        "answer": "ORAL",
+        "text": "Like some exams"
+      },
+      {
+        "dir": "D",
+        "answer": "BONE",
+        "text": "Treat for a dog"
+      }
+    ]
+  },
+  {
+    "id": "p12",
+    "title": "Letters to You",
+    "kind": "Mini",
+    "size": 5,
+    "tone": 1,
+    "difficulty": 2,
+    "par_minutes": 4,
+    "note": "Small notes, tucked where you'll find them.",
+    "rows": [
+      "..WHO",
+      "SCRAP",
+      "NAIVE",
+      "OFTEN",
+      "BEE.."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "WHO",
+        "text": "___'s there?"
+      },
+      {
+        "dir": "A",
+        "answer": "SCRAP",
+        "text": "Little bit"
+      },
+      {
+        "dir": "A",
+        "answer": "NAIVE",
+        "text": "Wide-eyed and trusting"
+      },
+      {
+        "dir": "A",
+        "answer": "OFTEN",
+        "text": "Many times"
+      },
+      {
+        "dir": "A",
+        "answer": "BEE",
+        "text": "Buzzing pollinator"
+      },
+      {
+        "dir": "D",
+        "answer": "SNOB",
+        "text": "Stuck-up sort"
+      },
+      {
+        "dir": "D",
+        "answer": "CAFE",
+        "text": "Coffee shop"
+      },
+      {
+        "dir": "D",
+        "answer": "WRITE",
+        "text": "Put pen to paper"
+      },
+      {
+        "dir": "D",
+        "answer": "HAVE",
+        "text": "Own"
+      },
+      {
+        "dir": "D",
+        "answer": "OPEN",
+        "text": "Not shut"
+      }
+    ]
+  },
+  {
+    "id": "p13",
+    "title": "Slow Boat",
+    "kind": "Midi",
+    "size": 7,
+    "tone": 2,
+    "difficulty": 2,
+    "par_minutes": 8,
+    "note": "A small escape, no passport needed.",
+    "rows": [
+      "...THIS",
+      ".PLIANT",
+      ".RIPPLE",
+      "OAT.PAW",
+      "MITTEN.",
+      "ISLAND.",
+      "TEEN..."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "THIS",
+        "text": "The one right here"
+      },
+      {
+        "dir": "A",
+        "answer": "PLIANT",
+        "text": "Flexible"
+      },
+      {
+        "dir": "A",
+        "answer": "RIPPLE",
+        "text": "Pond ring"
+      },
+      {
+        "dir": "A",
+        "answer": "OAT",
+        "text": "Granola grain"
+      },
+      {
+        "dir": "A",
+        "answer": "PAW",
+        "text": "Puppy's high-five hand"
+      },
+      {
+        "dir": "A",
+        "answer": "MITTEN",
+        "text": "Thumbed hand warmer"
+      },
+      {
+        "dir": "A",
+        "answer": "ISLAND",
+        "text": "Manhattan, e.g."
+      },
+      {
+        "dir": "A",
+        "answer": "TEEN",
+        "text": "High schooler"
+      },
+      {
+        "dir": "D",
+        "answer": "OMIT",
+        "text": "Skip"
+      },
+      {
+        "dir": "D",
+        "answer": "PRAISE",
+        "text": "Kudos"
+      },
+      {
+        "dir": "D",
+        "answer": "LITTLE",
+        "text": "Not big"
+      },
+      {
+        "dir": "D",
+        "answer": "TIP",
+        "text": "Gratuity"
+      },
+      {
+        "dir": "D",
+        "answer": "TAN",
+        "text": "Sun-kissed shade"
+      },
+      {
+        "dir": "D",
+        "answer": "HAPPEN",
+        "text": "Occur"
+      },
+      {
+        "dir": "D",
+        "answer": "INLAND",
+        "text": "Interior"
+      },
+      {
+        "dir": "D",
+        "answer": "STEW",
+        "text": "Slow-cooked dish"
+      }
+    ]
+  },
+  {
+    "id": "p14",
+    "title": "Evening Unwind",
+    "kind": "Midi",
+    "size": 7,
+    "tone": 3,
+    "difficulty": 3,
+    "par_minutes": 8,
+    "note": "Kick off your shoes and stay awhile.",
+    "rows": [
+      "...KNOT",
+      ".SPEECH",
+      ".NEGATE",
+      "HOT.RAN",
+      "ARISEN.",
+      "RETIRE.",
+      "PREP..."
+    ],
+    "clues": [
+      {
+        "dir": "A",
+        "answer": "KNOT",
+        "text": "Shoelace tangle"
+      },
+      {
+        "dir": "A",
+        "answer": "SPEECH",
+        "text": "Formal talk"
+      },
+      {
+        "dir": "A",
+        "answer": "NEGATE",
+        "text": "Make null"
+      },
+      {
+        "dir": "A",
+        "answer": "HOT",
+        "text": "Very warm"
+      },
+      {
+        "dir": "A",
+        "answer": "RAN",
+        "text": "Took off"
+      },
+      {
+        "dir": "A",
+        "answer": "ARISEN",
+        "text": "Come up, as a problem"
+      },
+      {
+        "dir": "A",
+        "answer": "RETIRE",
+        "text": "Clock out for good"
+      },
+      {
+        "dir": "A",
+        "answer": "PREP",
+        "text": "Warm up"
+      },
+      {
+        "dir": "D",
+        "answer": "HARP",
+        "text": "Plucked instrument"
+      },
+      {
+        "dir": "D",
+        "answer": "SNORER",
+        "text": "Noisy sleeper"
+      },
+      {
+        "dir": "D",
+        "answer": "PETITE",
+        "text": "Small and dainty"
+      },
+      {
+        "dir": "D",
+        "answer": "KEG",
+        "text": "Stout vessel"
+      },
+      {
+        "dir": "D",
+        "answer": "SIP",
+        "text": "Tiny taste"
+      },
+      {
+        "dir": "D",
+        "answer": "NEARER",
+        "text": "Closer"
+      },
+      {
+        "dir": "D",
+        "answer": "OCTANE",
+        "text": "Gas pump rating"
+      },
+      {
+        "dir": "D",
+        "answer": "THEN",
+        "text": "At that time"
+      }
+    ]
+  }
+]

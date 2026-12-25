@@ -1,0 +1,890 @@
+ALMOND|Marzipan nut
+ANCHOR|It keeps a ship in place
+AUTHOR|Book jacket name
+AUTUMN|Leaf-peeping season
+AVENUE|Fifth or Madison, in Manhattan
+BAKERY|Where the loaves are
+BALLET|"Swan Lake," for one
+BANANA|Split fruit?
+BASKET|Two points on the court
+BEACON|Guiding light
+BEAUTY|It's in the eye of the beholder, they say
+BISHOP|Diagonal mover in chess
+BISTRO|Cozy French eatery
+BREATH|It may be held or caught
+BREEZE|Easy task, or a light wind
+BRIDGE|Game with bids and tricks
+BRIGHT|Sunny or smart
+BRUNCH|Meal with mimosas
+BUBBLE|Bath floater
+BUTTER|It's churned, then spread
+BUTTON|It goes through a hole in your shirt
+CACTUS|Prickly desert plant
+CAMERA|Shutterbug's device
+CANDLE|It gets shorter as the evening wears on
+CANOPY|Rain forest's leafy ceiling
+CANYON|Deep gorge
+CASTLE|Move a king and rook at once
+CELERY|Crunchy stalk
+CHEESE|Word said before a snapshot
+CHERRY|Sundae topper
+CIRCLE|Shape with no corners
+CLEVER|Quick-witted
+CLOSET|Place for hangers
+CLOVER|Lucky find with four leaves
+COBWEB|Sign of a neglected corner
+COFFEE|Grounds for getting out of bed?
+COMEDY|Funny business
+COOKIE|Fortune holder, at times
+COTTON|T-shirt material
+COUSIN|Aunt's child
+CRADLE|Baby's rocker
+CRAYON|Coloring book tool
+CUDDLE|Get close on the couch
+DARING|Bold
+DAZZLE|Leave starry-eyed
+DESERT|Camel's home
+DIMPLE|Cheek feature of some smiles
+DINNER|It might be served at eight
+DOCTOR|One making rounds
+DONKEY|Animal in a pin-the-tail game
+DRAGON|Fire-breathing beast
+FABRIC|Bolt material
+FAMILY|Reunion group
+FAUCET|It may drip
+FIDDLE|Bluegrass instrument
+FLOWER|Daisy or dahlia
+FOREST|Woods
+FOSSIL|Dinosaur bone, e.g.
+FRIDGE|Where the milk is kept
+FRIEND|One who's got your back
+FROLIC|Romp
+FROZEN|Like a pond in January
+GALAXY|The Milky Way, for one
+GALLOP|Fast horse gait
+GARDEN|Its beds are never slept in
+GARLIC|Bulb that scares off Dracula
+GENTLE|Like a lamb
+GIGGLE|Little laugh
+GINGER|Pink slices beside sushi
+GLITCH|Minor software snag
+GOBLET|Fancy stemmed glass
+GOSPEL|Choir genre
+GUITAR|It has six strings and a neck
+HAMMER|It hits nails on the head
+HEAVEN|Cloud nine
+HELMET|Bike rider's protection
+HERMIT|Kind of crab
+HICCUP|Small setback, or a diaphragm spasm
+HOCKEY|Sport with a puck
+HONEST|Like Abe, proverbially
+HUDDLE|Gathering before a football play
+HUMBLE|Kind of pie eaten after a defeat
+ICICLE|Winter dripper on the eaves
+INDIGO|Rainbow color between blue and violet
+JACKET|Hardcover's cover
+JIGSAW|Picture in a thousand pieces, maybe
+JINGLE|Catchy ad tune
+JOYFUL|Full of cheer
+JUNGLE|Tarzan's home
+KENNEL|Dog boarding spot
+KETTLE|Stovetop whistler
+KITTEN|Litter critter
+KNIGHT|Chess piece that moves in an L
+LADDER|Rungs' place
+LAGOON|Calm water behind a reef
+LAPTOP|Portable computer
+LAUNCH|Send into orbit
+LAVISH|Extravagant
+LEGEND|Key on a map
+LESSON|Piano teacher's unit
+LETTER|It may be capital
+LIZARD|Gecko or iguana
+LOCKET|Necklace that holds a photo
+LOVELY|Like a perfect spring day
+MAGNET|Fridge door sticker
+MANTEL|Shelf above the hearth
+MARBLE|Sculptor's stone
+MARKET|Farmers' ___
+MEADOW|Grassy field
+MELODY|Part of a song you hum
+MEMORY|Something to jog
+MINGLE|Work the room
+MINUTE|Sixty seconds
+MIRROR|Place for some reflection
+MOMENT|"Just a ___!"
+MONKEY|Banana lover, stereotypically
+MOSAIC|Art made of tiny tiles
+MUFFIN|Blueberry bakery buy
+MUSEUM|Place to see exhibits
+MUSSEL|Shellfish often steamed
+NAPKIN|Lap cover at a meal
+NATURE|The great outdoors
+NECTAR|Hummingbird's drink
+NIBBLE|Small bite
+NOODLE|Ramen strand
+NUTMEG|Eggnog spice
+NUZZLE|Rub noses with
+ORANGE|Fruit that's famously hard to rhyme
+ORCHID|Corsage flower
+OYSTER|Pearl maker
+PALACE|Royal residence
+PARADE|Event with floats and marching bands
+PARCEL|Postal delivery
+PARROT|Bird that may repeat what you say
+PASTRY|Danish or turnover
+PEANUT|Ballpark snack in a shell
+PEBBLE|Small stone
+PENCIL|It may be No. 2
+PEPPER|Salt's shaker mate
+PICNIC|Meal that may attract ants
+PILLAR|Column
+PILLOW|Head rest?
+PIRATE|One who says "Arrr!"
+PLANET|Mars or Venus
+PLAQUE|Award on a wall
+POCKET|Place for loose change
+POETIC|Lyrical
+POETRY|Frost's forte
+POTATO|Couch ___
+PRETTY|Easy on the eyes
+PULLEY|Wheel-and-rope lifter
+PUPPET|Marionette, e.g.
+PURPLE|Color of royalty
+PUZZLE|What you're solving right now
+QUAINT|Charmingly old-fashioned
+QUARTZ|Crystal that keeps many watches ticking
+QUIVER|Arrow holder
+RABBIT|Animal pulled from a magician's hat
+RADISH|Peppery red salad veggie
+RAISIN|Dried grape
+RASCAL|Mischievous one
+READER|Bookworm
+RECIPE|Directions that may call for a pinch
+REMEDY|Chicken soup, for a cold
+RHYTHM|Drummer's forte
+RIBBON|Blue prize at a county fair
+RIDDLE|"What has keys but can't open locks?," e.g.
+ROCKET|Launchpad sight
+SADDLE|Seat on a horse
+SAFARI|Trip to see lions and zebras
+SAILOR|Deckhand
+SALMON|Fish that swims upstream to spawn
+SALOON|Old West watering hole
+SCHOOL|Group of fish
+SEASON|Add salt and spices to
+SECRET|It's best kept
+SERENE|Like a lake at dawn
+SHADOW|Follower on a sunny day
+SHOWER|Brief rain, or a party for a bride
+SHRIMP|Scampi shellfish
+SIESTA|Midday nap
+SILVER|Second-place medal
+SIMPLE|As easy as ABC
+SISTER|Sorority member
+SKETCH|Quick drawing
+SLEIGH|Santa's ride
+SMOOTH|Like a freshly shaved chin
+SNEEZE|Reason for a "Bless you!"
+SNOOZE|Alarm clock button
+SOCCER|World Cup sport
+SONNET|14-line poem
+SPIDER|Web designer?
+SPIRIT|School ___ (pep rally display)
+SPONGE|Sink-side scrubber
+SPRING|Season, or a coil
+SPROUT|Start to grow
+SQUARE|Shape with four equal sides
+SQUASH|Butternut or acorn
+STABLE|Horse's home
+STAPLE|Paper fastener, or a pantry basic
+STITCH|One in time saves nine, it's said
+STREAM|Watch without downloading
+STUDIO|Artist's workspace
+SUBWAY|Underground train
+SUMMER|Season of long days and cookouts
+SUNDAE|Hot fudge creation
+SUNSET|Evening show in the western sky
+SUPPER|Evening meal
+SWITCH|Light controller
+TAVERN|Pub
+TEACUP|Saucer's partner
+TEAPOT|"Short and stout" vessel of song
+TEMPLE|Place of worship
+TENDER|Easily cut, as steak
+THIRST|Need for a drink
+THREAD|Needle's partner
+THRONE|Royal seat
+TICKET|Admission slip
+TICKLE|Touch that makes one squirm and laugh
+TIPTOE|Walk very quietly
+TOGGLE|Switch back and forth
+TOMATO|Ketchup base
+TRAVEL|See the world
+TRIVIA|Pub quiz fodder
+TROPHY|Champion's prize
+TUNNEL|There may be a light at the end of it
+TURNIP|Root veggie
+TURTLE|It carries its home on its back
+TUXEDO|Black-tie wear
+TWELVE|Number of months in a year
+UMPIRE|One calling balls and strikes
+UNIQUE|One of a kind
+VACUUM|Clean the carpet
+VALLEY|Low point between peaks
+VELVET|Red ___ cake
+VIOLET|Flower that's "blue" in a love poem
+VIOLIN|Smallest member of a string quartet
+VOYAGE|Long trip by sea
+WAFFLE|Breakfast item with a grid
+WALLET|Holder of bills and cards
+WALNUT|Brownie nut, often
+WANDER|Roam with no destination in mind
+WARMTH|Coziness
+WILLOW|"Weeping" tree
+WINDOW|It's a pane to look through
+WINTER|Season for mittens and cocoa
+WISDOM|Owl's attribute, in folklore
+WIZARD|Spell caster
+WONDER|Feeling at the rim of the Grand Canyon
+YELLOW|Like a school bus
+ZENITH|Highest point
+ZIGZAG|Path with sharp turns
+ZIPPER|Jacket closer
+ZODIAC|Its signs include Leo and Libra
+ALMANAC|Farmer's annual reference
+ANTIQUE|Find at an estate sale, maybe
+APRICOT|Fuzzy orange fruit
+AVOCADO|Toast topper of the brunch crowd
+AWESOME|"So cool!"
+BALLOON|It's blown up for a party
+BANQUET|Feast
+BATHTUB|Rubber duck's pond
+BEANBAG|Squishy chair
+BEDTIME|When stories are read
+BELOVED|Dearly cherished
+BICYCLE|Two-wheeler
+BISCUIT|Gravy's partner at breakfast
+BLANKET|Picnic spread, literally
+BLOOPER|Outtake
+BLOSSOM|Cherry tree's spring display
+BONFIRE|Big blaze on the beach
+BOOKEND|Shelf prop
+BOUQUET|Bride's toss
+BRAVERY|Trait the Cowardly Lion wanted
+BRIOCHE|Buttery French bread
+BROWNIE|Fudgy square
+CABINET|Kitchen storage, or a president's advisers
+CABOOSE|End of a train
+CALZONE|Folded pizza
+CANTEEN|Hiker's water bottle
+CAPTAIN|Ship's boss
+CARAMEL|Sticky apple coating
+CARTOON|Saturday morning fare, once
+CATFISH|Whiskered swimmer
+CHAPTER|Book division
+CHEDDAR|Cheese that may be sharp
+CHIMNEY|Santa's entrance
+CLASSIC|Like a little black dress
+COCONUT|Tropical fruit with a hairy shell
+COMFORT|___ food (mac and cheese, e.g.)
+COMPANY|Guests
+COMPASS|It always points north
+COMPOST|Gardener's heap
+CONCERT|Show that may end with an encore
+COTTAGE|Cozy little house
+COUNTRY|Music genre with twang
+CRACKER|Cheese partner on a party tray
+CROQUET|Lawn game with wickets and mallets
+CROUTON|Crunchy salad cube
+CRYSTAL|Fortuneteller's ball material
+CUPCAKE|Frosted treat for one
+CURTAIN|It rises at the start of a play
+CUSHION|Soft seat on a sofa
+DECIBEL|Unit of loudness
+DELIGHT|Great pleasure
+DESSERT|Sweet course
+DIAMOND|Infield shape
+DOLPHIN|Playful marine mammal
+DOORMAT|Shoe-wiping spot
+DRIZZLE|Light rain
+ELEGANT|Graceful and stylish
+ELEVATE|Raise up
+EMBRACE|Bear hug, e.g.
+EVENING|When the stars come out
+FAIRWAY|Path from tee to green
+FANTASY|Genre with wizards and dragons
+FASHION|Runway concern
+FEATHER|Quill, originally
+FICTION|Made-up stories
+FIREFLY|Summer night twinkler
+FLANNEL|Soft fabric for cozy pajamas
+FRECKLE|Summer speck on the nose
+FREEDOM|Liberty
+GALLERY|Art display space
+GAZELLE|Graceful savanna leaper
+GIRAFFE|Tallest land animal
+GLIMPSE|Quick look
+GONDOLA|Venetian canal boat
+GRANDMA|Nana
+GRANDPA|Pop-pop
+GRANOLA|Crunchy parfait layer
+GROCERY|___ list (errand aid)
+HAMMOCK|Backyard swinger between two trees
+HANDBAG|Clutch, e.g.
+HARMONY|Barbershop quartet's goal
+HARPIST|Plucker in an orchestra
+HARVEST|Fall gathering
+HAYRIDE|Fall outing on a farm wagon
+HEADSET|Call center wear
+HEALTHY|In good shape
+HOLIDAY|Day off for a celebration
+HORIZON|Where the sky meets the sea
+ICEBERG|Its tip is only the start
+IMAGINE|Picture in your mind
+INKWELL|Old desk item for a quill
+JOURNEY|Long trip
+JUKEBOX|Diner music machine
+KEYNOTE|Main speech at a conference
+KINGDOM|Realm of a fairy-tale ruler
+KITCHEN|Room with a range
+KNUCKLE|It may be cracked
+LADYBUG|Spotted red beetle
+LANTERN|Camping light
+LASAGNA|Layered pasta dish
+LEISURE|Free time
+LEOPARD|Spotted big cat
+LEOTARD|Dancer's one-piece
+LIBRARY|Quiet place to check things out
+LOBSTER|Shellfish served with a bib
+LULLABY|Song to sleep on?
+MACHINE|Washer or dryer
+MAILBOX|Letter drop
+MERMAID|Half-woman, half-fish of myth
+MIRACLE|Wonder with no earthly explanation
+MONARCH|Orange-and-black butterfly
+MONSTER|Under-the-bed dweller, to a kid
+MORNING|When roosters crow
+MUSTARD|Yellow hot dog topping
+MYSTERY|Whodunit
+NOTEPAD|Place to jot
+NOTHING|Zilch
+OATMEAL|Hot breakfast bowlful
+OCTOPUS|Eight-armed sea creature
+ORCHARD|Apple-picking spot
+OREGANO|Pizza herb
+ORGANIC|Produce aisle label
+PACKAGE|Porch delivery
+PAINTER|One working at an easel
+PANCAKE|Short stack unit
+PARSLEY|Green garnish
+PASSION|Strong enthusiasm
+PATIENT|Willing to wait
+PEACOCK|Bird with a showy fan of tail feathers
+PELICAN|Bird with a pouched bill
+PENGUIN|Flightless bird in a "tuxedo"
+PERFECT|Flawless
+PIANIST|One tickling the ivories
+PICTURE|It's worth a thousand words, they say
+PILGRIM|Figure at the first Thanksgiving
+PLATEAU|Level off
+PLAYFUL|Like a puppy with a new toy
+PLUMBER|Leak fixer
+POPCORN|Movie theater snack
+POSTAGE|Stamp cost
+POTLUCK|Dinner where everyone brings a dish
+PRAIRIE|Wide grassland
+PRESENT|Gift, or the here and now
+PRETZEL|Twisted snack
+PROMISE|Pinkie swear
+PUMPKIN|Future jack-o'-lantern
+PYRAMID|Giza sight
+QUARTER|25 cents
+RACCOON|Masked trash can raider
+RAINBOW|Colorful arc after a storm
+RAVIOLI|Stuffed pasta squares
+RECITAL|Piano student's big night
+RECYCLE|Give a can a second life
+RHUBARB|Tart pie stalk
+ROMANCE|Love story
+ROOSTER|Barnyard alarm clock
+SANDBOX|Playground digging spot
+SARDINE|Fish packed tightly in a tin
+SCARLET|Bright red
+SCOOTER|Kid's ride with a handlebar
+SEAGULL|Beach bird that steals fries
+SEASIDE|Where to find a boardwalk
+SHAMPOO|"Lather, rinse, repeat" product
+SHELTER|Place to adopt a pet
+SKILLET|Frying pan
+SKYLINE|City silhouette
+SNORKEL|Breathing tube for a reef swimmer
+SNOWMAN|Winter figure with a carrot nose
+SNUGGLE|Get cozy together
+SOPRANO|Highest voice in the choir
+SPARKLE|Glitter
+SPATULA|Burger flipper
+SPINACH|Popeye's power food
+STADIUM|Home of the home team
+STATION|Train stop
+STRETCH|Warm up before a run
+SUNBEAM|Ray of light
+SUNRISE|Start of the day
+SWEATER|Knitted winter wear
+SWEETIE|Honey
+TADPOLE|Future frog
+TEACHER|Apple recipient, traditionally
+TEATIME|Occasion for scones
+THIMBLE|Sewing finger guard
+THUNDER|Lightning follower
+TONIGHT|After dark today
+TOURIST|Sightseer
+TRACTOR|Farm vehicle
+TREETOP|Where a baby rocks, in a nursery rhyme
+TRELLIS|Garden support for climbing vines
+TRIUMPH|Big win
+TROLLEY|Streetcar
+TRUMPET|Brass instrument with three valves
+TUGBOAT|Little vessel that pushes big ships
+TWINKLE|What little stars do, in song
+UKULELE|Four-stringed Hawaiian strummer
+UNICORN|Mythical one-horned horse
+VANILLA|Plain ice cream choice
+VICTORY|V, in a two-finger sign
+VILLAGE|It takes one to raise a child, it's said
+VINTAGE|Wine's year
+VITAMIN|C or D, e.g.
+VOLCANO|Lava source
+WALLABY|Small kangaroo cousin
+WEATHER|Forecast subject
+WEDDING|"I do" occasion
+WEEKEND|Saturday and Sunday
+WELCOME|Greeting on a mat
+WHISPER|Speak softly
+WHISTLE|Referee's blower
+WORKOUT|Gym session
+ABUNDANT|Plentiful
+ADORABLE|Cute as a button
+ALPHABET|A to Z
+ANTELOPE|Impala or gnu
+APPETITE|What a snack might spoil
+APPLAUSE|Big hand
+AQUARIUM|Fish tank
+BACKPACK|Student's carryall
+BACKYARD|Barbecue spot
+BAGUETTE|Long French loaf
+BALLROOM|Waltz setting
+BAREFOOT|Without shoes
+BASEBALL|Sport with a diamond
+BATHROBE|Post-shower wear
+BEVERAGE|Drink
+BIRTHDAY|Annual occasion for cake and candles
+BLIZZARD|Cause of a whiteout
+BLUEBIRD|Symbol of happiness
+BOOKCASE|Furniture for a home library
+BOOKMARK|Reader's place holder
+BRACELET|Charm holder
+BROCCOLI|Green veggie with florets
+BUNGALOW|One-story house
+CALENDAR|It has a lot of dates
+CAMPFIRE|S'mores site
+CARDIGAN|Button-up sweater
+CAROUSEL|Ride with painted horses
+CHAMPION|Title holder
+CHARADES|Party game with no talking
+CHARMING|Like a fairy-tale prince
+CHEERFUL|Sunny in disposition
+CHESTNUT|It roasts on an open fire, in a carol
+CHIPMUNK|Striped nut gatherer
+CINNAMON|Spice on a snickerdoodle
+CLARINET|Reed instrument in a marching band
+COOKBOOK|Collection of recipes
+CREATIVE|Imaginative
+CUPBOARD|Old Mother Hubbard's was bare
+DAFFODIL|Yellow spring bloom
+DARKROOM|Where film develops
+DAUGHTER|Princess, to a king
+DAYBREAK|First light
+DAYDREAM|Zone out pleasantly
+DELICATE|Like lace or fine china
+DINOSAUR|T. rex, for one
+DISCOVER|Stumble upon
+DOGHOUSE|Where one in trouble is said to be
+DOMINOES|Game with dotted tiles
+DOORBELL|Ringer at the entrance
+DOWNTOWN|City center
+DUCKLING|Pond baby
+DUMPLING|Dim sum item
+EGGPLANT|Purple veggie in a parmigiana
+EGGSHELL|Off-white paint shade
+ELEPHANT|It never forgets, supposedly
+ELEVATOR|It has its ups and downs
+ENVELOPE|It's licked and sealed
+ESPRESSO|Small, strong shot at a cafe
+EXERCISE|Work out
+FAITHFUL|Old ___ (Yellowstone geyser)
+FAREWELL|Parting word
+FIREWOOD|Logs for the hearth
+FLAMINGO|Pink wader
+FLAPJACK|Griddle cake
+FLOURISH|Thrive
+FOOTBALL|Sport with touchdowns
+FOUNTAIN|Wishing coin's destination
+FRAGRANT|Like a rose garden
+FRIENDLY|Like a good neighbor
+GARDENIA|Fragrant white flower
+GLOSSARY|List of terms at the back of a book
+GOLDFISH|Bowl dweller
+GORGEOUS|Stunning
+GRADUATE|Cap-and-gown wearer
+GRATEFUL|Appreciative
+HANDMADE|Crafted, not manufactured
+HAYSTACK|Needle's hiding place
+HEADLINE|Front-page words
+HEDGEHOG|Spiny little mammal
+HEIRLOOM|Treasure passed down through generations
+HOMEMADE|From scratch, not store-bought
+HOMETOWN|Where you grew up
+HOMEWORK|After-school assignment
+HONEYBEE|Hive worker
+HONEYDEW|Green melon
+INFINITE|Endless
+JALAPENO|Green chile with a kick
+KANGAROO|Hopper with a pouch
+KEEPSAKE|Ticket stub from a first date, maybe
+KEYBOARD|Place for a space bar
+KINDNESS|It may come in a random act
+LAUGHTER|The best medicine, it's said
+LAVENDER|Purple shade with a calming scent
+LEAPFROG|Game of hopping over backs
+LEMONADE|Sidewalk stand drink
+LOLLIPOP|Candy on a stick
+LOVEBIRD|One of a cooing couple
+MACARONI|Elbow pasta
+MAGAZINE|Waiting room reading
+MAGNOLIA|Southern flowering tree
+MANDOLIN|Eight-stringed cousin of the lute
+MARATHON|26.2-mile race
+MARIGOLD|Orange garden bloom
+MEATBALL|Spaghetti topper
+MIDNIGHT|When the ball drops on New Year's Eve
+MOLASSES|Gingerbread sweetener
+MONOGRAM|Initials on a towel
+MOONBEAM|Ray in the night sky
+MOUNTAIN|It may have a snowy peak
+MUSHROOM|Pizza topping that's a fungus
+NECKLACE|Pendant holder
+NEWLYWED|Recent honeymooner
+NIGHTCAP|Drink before bed
+NOTEBOOK|Spiral-bound school supply
+OPTIMIST|Glass-half-full type
+ORNAMENT|Tree decoration
+OVERALLS|Farmer's denim wear
+PAINTING|Museum hanging
+PANORAMA|Wide view
+PARADISE|Heaven on earth
+PARAKEET|Budgie, for one
+PASSPORT|Border-crossing document
+PASSWORD|Login need
+PATIENCE|It's a virtue, they say
+PAVILION|Open-air park shelter
+PEACEFUL|Calm and quiet
+PEDICURE|Toe treatment
+PEEKABOO|Game played with a baby
+PINWHEEL|Toy that spins in the breeze
+PLATYPUS|Duck-billed mammal
+PLAYLIST|Curated set of songs
+POSTCARD|"Wish you were here" mailer
+PRINCESS|Fairy-tale heroine, often
+QUESTION|It ends with a curvy mark
+RAINCOAT|Slicker
+RAINDROP|Bit of a shower
+REINDEER|Sleigh puller
+ROMANTIC|Like a candlelit dinner
+ROSEMARY|Herb for roasted potatoes
+SAILBOAT|Vessel moved by wind
+SANDWICH|Lunchbox staple
+SAPPHIRE|Blue gem
+SCISSORS|They beat paper
+SEAHORSE|Fish whose males carry the eggs
+SEASHELL|Beachcomber's find
+SERENADE|Song sung beneath a balcony
+SHEPHERD|Flock tender
+SHOELACE|It's tied in a bow
+SHORTCUT|Time-saving route
+SIDEKICK|Robin, to Batman
+SIDEWALK|Place for chalk art
+SKYLIGHT|Window in a roof
+SLIPPERS|Cozy house shoes
+SNAPSHOT|Casual photo
+SNOWBALL|Winter projectile
+SOUVENIR|Gift shop buy
+SPARKLER|Handheld light on the Fourth of July
+SPRINKLE|Rain lightly
+SQUIRREL|Acorn hoarder
+STARFISH|Tide pool creature with five arms, typically
+STOCKING|Mantel hanger in December
+SUITCASE|It's packed for a trip
+SUNSHINE|"You Are My ___" (classic song)
+SURPRISE|Kind of party you don't see coming
+SYMPHONY|Orchestra's big work
+TAILGATE|Party in a stadium parking lot
+TEAMWORK|Group effort
+TEASPOON|Measure of baking soda, often
+THOUSAND|Grand
+TOGETHER|Side by side
+TOMORROW|When "the sun'll come out," in "Annie"
+TORTILLA|Taco wrap
+TREASURE|X marks its spot
+TRIANGLE|Three-sided figure
+TROMBONE|Brass instrument with a slide
+TWILIGHT|Dusk
+UMBRELLA|It goes up when the rain comes down
+UNDERDOG|One you might root for
+VACATION|Out-of-office reason
+VINEYARD|Where grapes grow
+WARDROBE|All of one's clothes
+WHISKERS|Cat's face feature
+WINDFALL|Unexpected gain
+WINDMILL|Dutch landscape feature
+WISHBONE|Thanksgiving snap
+WOODWIND|Flute or oboe
+WORKSHOP|Santa's toy factory
+YEARBOOK|School memento full of signatures
+ZUCCHINI|Green summer squash
+ACCORDION|Squeezebox
+ADVENTURE|Exciting journey
+AFFECTION|Hugs and kisses show it
+AFTERNOON|Matinee time
+BALLERINA|Dancer in a tutu
+BEAUTIFUL|Lovely to look at
+BIRDHOUSE|Backyard home for wrens
+BLUEBERRY|Muffin fruit
+BOOKSHELF|Place for a novel
+BOOKSTORE|Novel place to shop?
+BREAKFAST|Meal that might be served in bed
+BRIEFCASE|Commuter's carry
+BUTTERCUP|Yellow wildflower
+BUTTERFLY|Former caterpillar
+CARTWHEEL|Sideways handspring
+CASSEROLE|Baked one-dish meal
+CELEBRATE|Pop the bubbly, say
+CHAMPAGNE|Bubbly for a toast
+CHILDHOOD|Early years
+CHOCOLATE|Kind of Lab or cake
+CLASSROOM|Teacher's domain
+CLIPBOARD|Coach's accessory
+COASTLINE|Where land meets sea
+CRANBERRY|Thanksgiving sauce fruit
+CROCODILE|Reptile with a toothy grin
+CROISSANT|Flaky crescent
+CROSSWORD|Daily grid for a solver
+DACHSHUND|"Wiener dog"
+DANDELION|Lawn weed you can wish on
+DARTBOARD|Pub target
+DELICIOUS|Worth a second helping
+DIFFERENT|Not the same
+DRAGONFLY|Pond darter with four wings
+EAVESDROP|Listen in
+EVERGREEN|Pine or fir
+EXPENSIVE|Pricey
+FANTASTIC|Superb
+FARMHOUSE|Kind of sink in a rustic kitchen
+FIREPLACE|Where stockings are hung with care
+FIREWORKS|July 4th display
+FOOTPRINT|Trace in the sand
+FRAGRANCE|Perfume
+FURNITURE|Sofas and such
+GRAPEVINE|Rumor's route
+GRATITUDE|Feeling behind a thank-you note
+GREYHOUND|Racing dog
+GUACAMOLE|Chip dip that often costs extra
+HAMBURGER|Patty in a bun
+HANDSHAKE|Deal sealer
+HANDSTAND|Upside-down gymnastics pose
+HAPPINESS|What money can't buy, they say
+HARMONICA|Pocket-size blues instrument
+HEARTBEAT|Lub-dub
+HEARTFELT|Sincere
+HIGHLIGHT|Mark with a yellow pen, say
+HOMEGROWN|Like backyard tomatoes
+HONEYCOMB|Hive structure
+HONEYMOON|Post-vows vacation
+HOURGLASS|Sand-filled timer
+HOUSEBOAT|Floating home
+INVISIBLE|Like ghosts, usually
+JELLYFISH|Stinger at the beach
+KNOWLEDGE|It's power, it's said
+LANDSCAPE|Page orientation that's wider than tall
+LEFTOVERS|Tomorrow's lunch, maybe
+LIFEGUARD|Pool watcher
+LIGHTNING|Flash in a storm
+LOCKSMITH|Key maker
+MARMALADE|Citrus spread for toast
+MEMORABLE|Hard to forget
+MILKSHAKE|Diner drink with a straw
+MISTLETOE|It's hung for holiday kisses
+MOONLIGHT|Work a second job after hours
+NEWSPAPER|It's black and white and read all over
+NIGHTFALL|When darkness arrives
+NOSTALGIA|Longing for the good old days
+ORCHESTRA|Pit group
+PANTOMIME|Act without words
+PAPERBACK|Beach read format, often
+PARTRIDGE|Bird in a pear tree
+PASSENGER|One along for the ride
+PENINSULA|Florida, geographically
+PEPPERONI|Popular pizza topping
+PINEAPPLE|Divisive pizza topping
+PISTACHIO|Green nut
+PLAYTHING|Toy
+PORCUPINE|Rodent with quills
+POTPOURRI|Scented mix in a bowl
+RASPBERRY|Red fruit, or a razzing sound
+SANDPAPER|It's rough, but it smooths
+SAXOPHONE|Jazz reed
+SCARECROW|Oz traveler in need of a brain
+SCRAPBOOK|Album of mementos
+SHORTCAKE|Strawberry dessert base
+SIGNATURE|John Hancock
+SLEEPOVER|Party with pajamas
+SNOWFLAKE|No two are alike, they say
+SOLITAIRE|Card game for one
+SOPHOMORE|Second-year student
+SPAGHETTI|Pasta often twirled
+SPOTLIGHT|Center of attention
+STAIRCASE|Flights
+STARGAZER|One looking up at night
+STARLIGHT|Twinkling glow from above
+STORYBOOK|Like a fairy-tale ending
+SUBMARINE|Underwater vessel, or a long sandwich
+SUGARPLUM|Vision dancing in kids' heads, in a Christmas poem
+SUNFLOWER|Tall bloom with edible seeds
+SUNSCREEN|Beach bag essential
+TANGERINE|Easy-to-peel citrus
+TELEPHONE|Game of whispered messages
+TELESCOPE|Astronomer's tool
+THESAURUS|Collection of synonyms
+TOOTHPICK|Club sandwich skewer
+TREADMILL|Machine for running in place
+TURQUOISE|Blue-green gem
+VALENTINE|February 14 card
+VEGETABLE|Carrot or pea
+VOLUNTEER|Offer to help
+WALLPAPER|Room covering sold in rolls
+WATERFALL|Cascade
+WHIRLWIND|Kind of romance that moves fast
+WHOLESOME|Good for you
+WONDERFUL|Marvelous
+XYLOPHONE|Mallet instrument
+YARDSTICK|Three-foot ruler
+YESTERDAY|24 hours ago
+ZOOKEEPER|One who feeds the lions
+ACCOMPLISH|Achieve
+ANTICIPATE|Look forward to
+APPLESAUCE|Traditional latke topping
+BABYSITTER|Date-night hire
+BACKGAMMON|Board game with dice and checkers
+BASKETBALL|Sport with slam dunks
+BIRTHSTONE|Garnet, for January
+BLACKBERRY|Bramble fruit
+BOOKKEEPER|Ledger minder
+BOOKMOBILE|Library on wheels
+BRIDESMAID|Wedding party member
+BUTTERMILK|Tangy liquid in some pancakes
+CAMPGROUND|Place to pitch a tent
+CANTALOUPE|Orange-fleshed melon
+CHALKBOARD|Classroom surface
+CHANDELIER|Ballroom ceiling fixture
+CHATTERBOX|Talkative one
+CHEESECAKE|Rich dessert with a graham cracker crust
+CLOTHESPIN|Laundry line clip
+COMPLIMENT|"You look great!," e.g.
+DAYDREAMER|One with a head in the clouds
+DECORATION|Streamer or tinsel
+DELIGHTFUL|Thoroughly charming
+DISHWASHER|Kitchen appliance that's loaded and unloaded
+DRAWBRIDGE|Castle's moat crosser
+EVERYTHING|Bagel variety with lots of toppings
+FAIRGROUND|Carnival site
+FLASHLIGHT|Camper's beam
+FRIENDSHIP|Bond between pals
+GINGERSNAP|Spicy, crisp cookie
+GRANDCHILD|Kid's kid
+GRAPEFRUIT|Tart breakfast citrus
+GYMNASTICS|Sport with a balance beam
+HOMECOMING|Fall football weekend with a dance
+HORSEPOWER|Engine measure
+HORSESHOES|Tossing game at a cookout
+HOUSEPLANT|Fern or ficus, often
+ICEBREAKER|Get-to-know-you party game
+JACKRABBIT|Long-eared hare of the West
+JOURNALIST|One chasing a scoop
+LADYFINGER|Tiramisu cookie
+LEPRECHAUN|Pot-of-gold guardian
+LIGHTHOUSE|Tower that warns ships away from rocks
+LUMBERJACK|Flannel-clad tree feller
+MATCHMAKER|One who sets up dates
+MAYONNAISE|BLT spread
+MOTORCYCLE|Two-wheeler with an engine
+NEWSLETTER|Subscriber's regular email
+NOTEWORTHY|Deserving attention
+NUTCRACKER|Tchaikovsky ballet, with "The"
+PAINTBRUSH|Artist's tool
+PEPPERCORN|Grinder filler
+PEPPERMINT|Candy cane flavor
+PERCUSSION|Drums and cymbals
+PERIWINKLE|Shade of blue-violet
+PHOTOGRAPH|It's taken with a click
+PILLOWCASE|Bed linen item
+PINCUSHION|Sewing kit item full of holes
+PLAYGROUND|Place with swings and slides
+PLAYWRIGHT|Shakespeare, for one
+POINSETTIA|Red-leaved Christmas plant
+REMARKABLE|Extraordinary
+RESTAURANT|Place to make a reservation
+RINGMASTER|Circus emcee
+SALTSHAKER|Pepper mill's tablemate
+SANDCASTLE|Beach construction doomed by the tide
+SCOREBOARD|Stadium display
+SEAMSTRESS|One who takes things in
+SHOESTRING|Kind of budget
+SILHOUETTE|Dark outline
+SKATEBOARD|Deck with four wheels
+SLEEPYHEAD|Drowsy one
+SNAPDRAGON|Garden flower with a "mouth" that opens
+SONGWRITER|Tunesmith
+SPELLBOUND|Utterly captivated
+STARSTRUCK|Awed by a celebrity
+STEPLADDER|Aid for reaching the top shelf
+STRAWBERRY|Red fruit with seeds on the outside
+SUNGLASSES|Shades
+SUSPENDERS|Alternative to a belt
+SWEATSHIRT|Hoodie, e.g.
+SWEETHEART|Darling
+TABLECLOTH|Checkered picnic cover
+TAMBOURINE|Jingly percussion instrument
+THOUGHTFUL|Like a just-because gift
+THUMBPRINT|Jam-filled cookie variety
+TOMFOOLERY|Shenanigans
+TOOTHBRUSH|Bristly item by the bathroom sink
+TOOTHPASTE|It's squeezed from a tube
+TOURNAMENT|March Madness, e.g.
+TRAMPOLINE|Backyard bouncer
+TUMBLEWEED|It rolls through an old western
+TURTLENECK|Sweater with a high collar
+TYPEWRITER|Vintage machine with a carriage return
+UNDERSTUDY|Broadway backup
+VOLLEYBALL|Sport with spikes and digs
+WANDERLUST|Itch that a plane ticket might scratch
+WATERCRESS|Peppery tea sandwich green
+WATERFRONT|Harborside area
+WATERMELON|Seedy picnic fruit
+WATERPROOF|Like a good raincoat
+WILDERNESS|Untamed land
+WILDFLOWER|Roadside bloom
+WINDOWSILL|Ledge where a pie might cool
+WINDSHIELD|Wipers' place
+WOODPECKER|Bird that drums on tree trunks
+WORTHWHILE|Rewarding
+WRISTWATCH|Timepiece with a band

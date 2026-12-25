@@ -1,0 +1,420 @@
+/// Dearly's home screen: a greeting, today's crossword, the days before it, and today's sudoku.
+namespace dearly
+
+/// One byte A-Z as a one-character string (for grid letters).
+pub fn str_from_byte(b: u8) -> str {
+    let tmp: [u8; 1] = [b]
+    std.text.from_utf8_slice(tmp) ?? "?"
+}
+
+fn home_header(mut v: ui.View<Msg>, pad: f32, h: f32, narrow: bool, tap_h: f32) {
+    v.row("home-header", ui.Box { w: .Fill, h: .Fixed { pt: h }, align: .Center, justify: .SpaceBetween, style: v.style(ui.Style { pad: ui.Insets.xy(pad, 0.0) }) }, |mut v| {
+        wordmark(mut v, 29.0)
+        v.row("nav", ui.Box { w: .Hug, h: .Hug, gap: 6.0, align: .Center }, |mut v| {
+            button_ghost(mut v, "help", if narrow { "Help" } else { "How to play" }, Msg.OpenHelp, false, tap_h)
+            button_secondary(mut v, "library", if narrow { "Puzzles" } else { "All puzzles" }, Msg.OpenLibrary, false, tap_h)
+        })
+    })
+    hairline(mut v, "header-rule", LINE_SOFT)
+}
+
+/// "Ready", "12 of 189", or "Solved" with the time it took.
+pub fn status_text(p: Puzzle, g: Game) -> str {
+    if g.solved { if g.assisted { "Solved" } else { "Solved in ${format_time(g.elapsed_ms)}" } }
+    else if any_letters(g) { "${filled_count(p, g)} of ${white_count(p)}" }
+    else { "Ready" }
+}
+
+fn status_line(mut v: ui.View<Msg>, p: Puzzle, g: Game) {
+    v.row("status", ui.Box { w: .Hug, h: .Fixed { pt: 18.0 }, gap: 7.0, align: .Center }, |mut v| {
+        dot(mut v, "dot", 7.0, if g.solved { MINT_INK } else { tone_bright(p.tone) })
+        line(mut v, "label", status_text(p, g), 12.5, ui.FACE_MEDIUM, if g.solved { MINT_INK } else { MUTED }, 18.0)
+    })
+}
+
+fn card_style(radius: f32, pad: ui.Insets, clickable: bool) -> ui.Style {
+    ui.Style {
+        bg: .Some(solid(CARD)),
+        hover_bg: if clickable { .Some(solid(HOVER)) } else { .None },
+        pressed_bg: if clickable { .Some(solid(0xEFE6D8u32)) } else { .None },
+        border_w: 1.0,
+        border: .Some(solid(LINE)),
+        hover_border: if clickable { .Some(solid(LINE_HOVER)) } else { .None },
+        radius,
+        pad,
+    }
+}
+
+fn archive_card(s: Model, mut v: ui.View<Msg>, offset: i64, w: f32, h: f32, compact: bool) {
+    let ix = archive_ix(s, offset)
+    let p = s.puzzles[ix]
+    let g = s.games[ix]
+    let date = format_date_short(archive_key(s, offset))
+    let st = v.style(card_style(16.0, ui.Insets.xy(16.0, if compact { 0.0 } else { 14.0 }), true))
+    if compact {
+        v.row("archive-${offset}", ui.Box { w: .Fixed { pt: w }, h: .Fixed { pt: h }, align: .Center, justify: .SpaceBetween, style: st }, |mut v| {
+            v.on_click(Msg.OpenPuzzle { ix })
+            v.col("txt", ui.Box { w: .Hug, h: .Hug, gap: 1.0 }, |mut v| {
+                line(mut v, "date", date, 11.0, FACE_CAPS, MUTED, 16.0)
+                line(mut v, "title", p.title, 19.0, FACE_SERIF, INK, 25.0)
+            })
+            status_line(mut v, p, g)
+        })
+        return
+    }
+    v.col("archive-${offset}", ui.Box { w: .Fixed { pt: w }, h: .Fixed { pt: h }, gap: 0.0, style: st }, |mut v| {
+        v.on_click(Msg.OpenPuzzle { ix })
+        line(mut v, "date", date, 11.0, FACE_CAPS, MUTED, 16.0)
+        v.spacer("g", .Fill, .Fixed { pt: 2.0 })
+        text_block(mut v, "title", p.title, w - 34.0, 18.0, FACE_SERIF, INK, 22.0, 2u64, false)
+        v.spacer("grow", .Fill, .Fill)
+        status_line(mut v, p, g)
+    })
+}
+
+/// The real grid in miniature. It shows her own letters as they go in, never the answers.
+fn mini_grid(p: Puzzle, g: Game, mut v: ui.View<Msg>, target: f32) {
+    let n = p.size.to_u64()
+    let line_w: f32 = 1.0
+    let edge: f32 = 2.0
+    let edges = edge * 2.0 + line_w * (n - 1u64).to_f32()
+    let cell = ((target - edges) / n.to_f32()).floor()
+    let px = cell * n.to_f32() + edges
+    let st = v.style(ui.Style { bg: .Some(solid(INK)), radius: 4.0, pad: ui.Insets.all(edge), clip_children: true })
+    let blank = v.style(ui.Style { bg: .Some(solid(WHITE_CELL)) })
+    let done = v.style(ui.Style { bg: .Some(solid(MINT)) })
+    let inked = v.style(ui.Style { bg: .Some(solid(tone_fill(p.tone))) })
+    let box_pt: ui.Sizing = .Fixed { pt: cell }
+    v.col("preview", ui.Box { w: .Fixed { pt: px }, h: .Fixed { pt: px }, gap: line_w, style: st }, |mut v| {
+        for r in 0..n {
+            v.row_ix(r, ui.Box { w: .Fill, h: box_pt, gap: line_w }, |mut v| {
+                for c in 0..n {
+                    let i = r * n + c
+                    if p.solution[i] == 0u8 {
+                        v.stack_ix(c, ui.Box { w: box_pt, h: box_pt }, |mut v| { v.decorative() })
+                    } else {
+                        let has = g.cells[i] != 0u8
+                        v.stack_ix(c, ui.Box { w: box_pt, h: box_pt, style: if g.solved { done } else if has { inked } else { blank } }, |mut v| {
+                            v.decorative()
+                            if has && cell >= 16.0 {
+                                let size = (cell * 0.5).round()
+                                line_center(mut v, "l", str_from_byte(g.cells[i]), size, ui.FACE_SEMIBOLD, if g.solved { MINT_INK } else { INK }, cell)
+                            }
+                        })
+                    }
+                }
+            })
+        }
+    })
+}
+
+fn today_copy(mut v: ui.View<Msg>, p: Puzzle, w: f32, title_size: f32) {
+    let size = p.size.to_u64()
+    line(mut v, "kicker", "TODAY’S CROSSWORD", 11.0, FACE_CAPS, tone_ink(p.tone), 16.0)
+    v.spacer("g1", .Fill, .Fixed { pt: 6.0 })
+    text_block(mut v, "title", p.title, w, title_size, FACE_SERIF, INK, (title_size * 1.12).round(), 2u64, false)
+    v.spacer("g2", .Fill, .Fixed { pt: 8.0 })
+    text_block(mut v, "note", p.note, w, 17.0, FACE_SERIF_ITALIC, INK_SOFT, 23.0, 2u64, false)
+    v.spacer("g3", .Fill, .Fixed { pt: 8.0 })
+    line(mut v, "meta", "${size}×${size}  ·  ${difficulty_label(p.difficulty)}  ·  about ${p.par_minutes.to_u64()} min", 13.5, ui.FACE_MEDIUM, MUTED, 20.0)
+}
+
+/// Height `today_copy` takes for the same arguments.
+fn today_copy_h(p: Puzzle, w: f32, title_size: f32) -> f32 {
+    16.0 + 6.0 + block_h(p.title, w, title_size, FACE_SERIF, (title_size * 1.12).round(), 2u64) + 8.0
+        + block_h(p.note, w, 17.0, FACE_SERIF_ITALIC, 23.0, 2u64) + 8.0 + 20.0
+}
+
+const CTA_GAP: f32 = 14.0
+
+fn cta_label(g: Game) -> str {
+    if g.solved { "View puzzle" } else if any_letters(g) { "Continue solving" } else { "Start solving" }
+}
+
+/// Points left beside the button for its note.
+fn cta_note_w(g: Game, w: f32) -> f32 {
+    w - (text_w(cta_label(g), 15.0, ui.FACE_SEMIBOLD) + 44.0).ceil() - CTA_GAP
+}
+
+/// The note sits beside the button when it can be read there, and under it when it cannot.
+fn cta_beside(g: Game, w: f32) -> bool { cta_note_w(g, w) >= 120.0 }
+
+fn today_action_h(g: Game, w: f32) -> f32 { if cta_beside(g, w) { 46.0 } else { 46.0 + 8.0 + 17.0 } }
+
+fn today_action(mut v: ui.View<Msg>, p: Puzzle, g: Game, ix: u64, w: f32, narrow: bool) {
+    let started = any_letters(g) && !g.solved
+    let sub = if g.solved { status_text(p, g) }
+        else if narrow { if started { status_text(p, g) } else { "Whenever you like." } }
+        else if started { "${status_text(p, g)} squares  ·  ${format_time(g.elapsed_ms)}" }
+        else { "No rush. It waits for you." }
+    let beside = cta_beside(g, w)
+    let sub_ink = if g.solved { MINT_INK } else { MUTED }
+    v.row("cta-row", ui.Box { w: .Fixed { pt: w }, h: .Fixed { pt: 46.0 }, gap: CTA_GAP, align: .Center }, |mut v| {
+        if g.solved { button_primary(mut v, "cta", cta_label(g), Msg.OpenPuzzle { ix }, false, 46.0) }
+        else { button_accent(mut v, "cta", cta_label(g), Msg.OpenPuzzle { ix }, false, 46.0) }
+        v.describe(0u8, "${cta_label(g)} ${p.title}, ${p.size.to_u64()}×${p.size.to_u64()}, ${difficulty_label(p.difficulty)}, ${if g.solved { "solved" } else { "about ${p.par_minutes.to_u64()} minutes" }}")
+        if beside { text_block(mut v, "sub", sub, cta_note_w(g, w), 13.0, ui.FACE_MEDIUM, sub_ink, 17.0, 2u64, false) }
+    })
+    if !beside {
+        v.spacer("sub-gap", .Fill, .Fixed { pt: 8.0 })
+        text_block(mut v, "sub", sub, w, 13.0, ui.FACE_MEDIUM, sub_ink, 17.0, 1u64, false)
+    }
+}
+
+/// Title size on the today card. A phone on its side gets a smaller one, to keep the button in view.
+fn today_title(min_h: f32) -> f32 { if min_h < 240.0 { 34.0 } else { 42.0 } }
+
+/// Copy width beside the preview, and the card height that fits it, never less than `min_h`.
+fn today_wide(s: Model, w: f32, min_h: f32) -> (f32, f32) {
+    let copy_w = w - 54.0 - (min_h - 54.0) - 28.0
+    let need = today_copy_h(today_puzzle(s), copy_w, today_title(min_h)) + 12.0 + today_action_h(s.games[s.today_ix], copy_w) + 54.0
+    (copy_w, std.num.max<f32>(min_h, need))
+}
+
+fn today_card(s: Model, mut v: ui.View<Msg>, w: f32, min_h: f32, narrow: bool) {
+    let p = today_puzzle(s)
+    let ix = s.today_ix
+    let g = s.games[ix]
+    let pad: f32 = if narrow { 20.0 } else { 26.0 }
+    let st = v.style(ui.Style { shadow_blur: 26.0, shadow_dy: 10.0, shadow_alpha: 0.07, ..card_style(22.0, ui.Insets.all(pad), false) })
+    if narrow {
+        let copy_w = w - pad * 2.0 - 2.0
+        v.col("today-card", ui.Box { w: .Fixed { pt: w }, h: .Hug, style: st, gap: 0.0 }, |mut v| {
+            today_copy(mut v, p, copy_w, 33.0)
+            v.spacer("g4", .Fill, .Fixed { pt: 16.0 })
+            today_action(mut v, p, g, ix, copy_w, true)
+            v.spacer("g5", .Fill, .Fixed { pt: 20.0 })
+            v.row("mid", ui.Box { w: .Fill, h: .Hug, justify: .Center }, |mut v| { mini_grid(p, g, mut v, std.num.min<f32>(copy_w, 220.0)) })
+        })
+        return
+    }
+    let (copy_w, h) = today_wide(s, w, min_h)
+    v.row("today-card", ui.Box { w: .Fixed { pt: w }, h: .Fixed { pt: h }, style: st, gap: 0.0, justify: .SpaceBetween }, |mut v| {
+        v.col("copy", ui.Box { w: .Fixed { pt: copy_w }, h: .Fill, gap: 0.0 }, |mut v| {
+            today_copy(mut v, p, copy_w, today_title(min_h))
+            v.spacer("grow", .Fill, .Fill)
+            today_action(mut v, p, g, ix, copy_w, false)
+        })
+        mini_grid(p, g, mut v, min_h - 54.0)
+    })
+}
+
+/// Today's sudoku in miniature, `cell` points a square: the printed digits and her own, never the answers.
+fn sudoku_preview(p: SudokuPuzzle, g: SudokuGame, mut v: ui.View<Msg>, cell: f32) {
+    let line_w: f32 = 1.0
+    let edge: f32 = 2.0
+    let boxed = cell * 3.0 + line_w * 2.0
+    let px = boxed * 3.0 + edge * 4.0
+    let st = v.style(ui.Style { bg: .Some(solid(PLUM)), radius: 4.0, pad: ui.Insets.all(edge), clip_children: true })
+    let lines = v.style(ui.Style { bg: .Some(solid(0xD9BFD0u32)) })
+    let open = v.style(ui.Style { bg: .Some(solid(WHITE_CELL)) })
+    let printed = v.style(ui.Style { bg: .Some(solid(PLUM_TINT)) })
+    let done = v.style(ui.Style { bg: .Some(solid(MINT)) })
+    let size = std.num.max<f32>((cell * 0.6).round(), 8.0)
+    v.col("sudoku-preview", ui.Box { w: .Fixed { pt: px }, h: .Fixed { pt: px }, gap: edge, style: st }, |mut v| {
+        v.decorative()
+        for br in 0..3u64 {
+            v.row_ix(br, ui.Box { w: .Fill, h: .Fixed { pt: boxed }, gap: edge }, |mut v| {
+                for bc in 0..3u64 {
+                    v.col_ix(bc, ui.Box { w: .Fixed { pt: boxed }, h: .Fixed { pt: boxed }, gap: line_w, style: lines }, |mut v| {
+                        for r in 0..3u64 {
+                            v.row_ix(r, ui.Box { w: .Fill, h: .Fixed { pt: cell }, gap: line_w }, |mut v| {
+                                for c in 0..3u64 {
+                                    let i = (br * 3u64 + r) * 9u64 + bc * 3u64 + c
+                                    let given = p.givens[i] != 0u8
+                                    v.stack_ix(c, ui.Box { w: .Fixed { pt: cell }, h: .Fixed { pt: cell }, style: if g.solved { done } else if given { printed } else { open } }, |mut v| {
+                                        if g.cells[i] != 0u8 {
+                                            let ink = if g.solved { MINT_INK } else if given { PLUM } else { COBALT }
+                                            line_center(mut v, "d", u8_text(g.cells[i]), size, if given { ui.FACE_SEMIBOLD } else { ui.FACE_MEDIUM }, ink, cell)
+                                        }
+                                    })
+                                }
+                            })
+                        }
+                    })
+                }
+            })
+        }
+    })
+}
+
+const SUDOKU_NOTE: str = "One to nine, no repeats."
+
+fn sudoku_status(g: SudokuGame) -> str {
+    if g.solved { if g.assisted { "Solved" } else { sudoku_solved_text(g) } }
+    else if g.started { sudoku_progress(g) }
+    else { "Ready" }
+}
+
+fn sudoku_status_line(g: SudokuGame, mut v: ui.View<Msg>) {
+    v.row("status", ui.Box { w: .Hug, h: .Fixed { pt: 18.0 }, gap: 7.0, align: .Center }, |mut v| {
+        dot(mut v, "dot", 7.0, if g.solved { MINT_INK } else { PLUM })
+        line(mut v, "label", sudoku_status(g), 12.5, ui.FACE_MEDIUM, if g.solved { MINT_INK } else { MUTED }, 18.0)
+    })
+}
+
+fn sudoku_tag(p: SudokuPuzzle, mut v: ui.View<Msg>) {
+    tag(mut v, "grade", if p.grade == 0u8 { "EASY" } else { "MEDIUM" }, PLUM_TINT, PLUM)
+}
+
+/// Ink, so the tomato button on the crossword stays the first thing she sees.
+fn sudoku_cta(s: Model, mut v: ui.View<Msg>, fill: bool) {
+    let label = if s.sudoku.solved { "View sudoku" } else if s.sudoku.started { "Continue sudoku" } else { "Play sudoku" }
+    button_primary(mut v, "play-sudoku", label, Msg.OpenSudoku, fill, 46.0)
+    v.describe(0u8, "${label}, 9×9, ${sudoku_grade(s.sudoku_puzzle)}, ${sudoku_status(s.sudoku)}")
+}
+
+/// Today's sudoku. Beside the crosswords it fills the column (`tall_h`); stacked, it is a short card
+/// with the grid on the left.
+fn shelf_card(s: Model, mut v: ui.View<Msg>, w: f32, tall_h: Option<f32>) {
+    let pad_x: f32 = if w < 330.0 { 15.0 } else if w < 620.0 { 18.0 } else { 22.0 }
+    let inner = w - pad_x * 2.0 - 2.0
+    let st = v.style(card_style(22.0, ui.Insets.xy(pad_x, 18.0), false))
+    if tall_h is .Some(h) {
+        v.col("shelf", ui.Box { w: .Fixed { pt: w }, h: .Fixed { pt: h }, style: st, gap: 0.0 }, |mut v| {
+            v.row("head", ui.Box { w: .Fill, h: .Fixed { pt: 32.0 }, align: .Center, justify: .SpaceBetween }, |mut v| {
+                line(mut v, "title", "Today’s Sudoku", 23.0, FACE_SERIF, INK, 32.0)
+                sudoku_tag(s.sudoku_puzzle, mut v)
+            })
+            line(mut v, "note", SUDOKU_NOTE, 15.0, FACE_SERIF_ITALIC, INK_SOFT, 22.0)
+            // Border and padding, the two lines above, status and button, and the least air around the grid.
+            let used: f32 = 38.0 + 54.0 + 18.0 + 10.0 + 46.0 + 24.0
+            let cell = std.num.clamp<f32>(((h - used - 14.0) / 9.0).floor(), 16.0, 30.0)
+            v.spacer("s1", .Fill, .Fill)
+            v.row("preview", ui.Box { w: .Fill, h: .Hug, justify: .Center }, |mut v| { sudoku_preview(s.sudoku_puzzle, s.sudoku, mut v, cell) })
+            v.spacer("s2", .Fill, .Fill)
+            sudoku_status_line(s.sudoku, mut v)
+            v.spacer("s3", .Fill, .Fixed { pt: 10.0 })
+            sudoku_cta(s, mut v, true)
+        })
+        return
+    }
+    let roomy = inner >= 460.0
+    let cell: f32 = if roomy { 18.0 } else { 13.0 }
+    let px = cell * 9.0 + 14.0
+    let gutter: f32 = if roomy { 22.0 } else { 16.0 }
+    let copy_w = inner - px - gutter
+    v.col("shelf", ui.Box { w: .Fixed { pt: w }, h: .Hug, style: st, gap: 16.0 }, |mut v| {
+        v.row("top", ui.Box { w: .Fill, h: .Fixed { pt: px }, gap: gutter, align: .Start }, |mut v| {
+            sudoku_preview(s.sudoku_puzzle, s.sudoku, mut v, cell)
+            v.col("copy", ui.Box { w: .Fixed { pt: copy_w }, h: .Fill, gap: 0.0 }, |mut v| {
+                text_block(mut v, "title", "Today’s Sudoku", copy_w, if roomy { 26.0 } else { 20.0 }, FACE_SERIF, INK, if roomy { 32.0 } else { 24.0 }, 2u64, false)
+                v.spacer("s1", .Fill, .Fixed { pt: 2.0 })
+                text_block(mut v, "note", SUDOKU_NOTE, copy_w, 14.5, FACE_SERIF_ITALIC, INK_SOFT, 19.0, 2u64, false)
+                if roomy {
+                    v.spacer("s2", .Fill, .Fixed { pt: 6.0 })
+                    sudoku_status_line(s.sudoku, mut v)
+                    v.spacer("grow", .Fill, .Fill)
+                    sudoku_cta(s, mut v, false)
+                } else {
+                    v.spacer("grow", .Fill, .Fill)
+                    line(mut v, "grade", sudoku_grade(s.sudoku_puzzle), 12.5, ui.FACE_SEMIBOLD, PLUM, 18.0)
+                    sudoku_status_line(s.sudoku, mut v)
+                }
+            })
+        })
+        if !roomy { sudoku_cta(s, mut v, true) }
+    })
+}
+
+/// `sub_size` 0 leaves the second line out.
+fn greeting_block(s: Model, mut v: ui.View<Msg>, w: f32, size: f32, sub_size: f32) {
+    let lead = greeting_lead(s.hour)
+    let tail = greeting_tail(s.hour)
+    let gap = (size * 0.2).round()
+    // Her name is never cut off: when the greeting is too wide for one line, it takes two.
+    let stacked = text_w(lead, size, FACE_SERIF) + gap + text_w(tail, size, FACE_SERIF_ITALIC) + 4.0 > w
+    let lh = (size * (if stacked { 1.12 } else { 1.18 })).round()
+    v.col("hello", ui.Box { w: .Fixed { pt: w }, h: .Hug, gap: 0.0 }, |mut v| {
+        line(mut v, "date", format_date(s.today_key), 14.0, ui.FACE_MEDIUM, MUTED, 20.0)
+        v.spacer("g1", .Fill, .Fixed { pt: 2.0 })
+        if stacked {
+            line(mut v, "lead", lead, size, FACE_SERIF, INK, lh)
+            line(mut v, "tail", tail, size, FACE_SERIF_ITALIC, TOMATO_DEEP, lh)
+        } else {
+            v.row("greet", ui.Box { w: .Hug, h: .Fixed { pt: lh }, gap }, |mut v| {
+                line(mut v, "lead", lead, size, FACE_SERIF, INK, lh)
+                line(mut v, "tail", tail, size, FACE_SERIF_ITALIC, TOMATO_DEEP, lh)
+            })
+        }
+        if sub_size <= 0.0 { return }
+        v.spacer("g2", .Fill, .Fixed { pt: 6.0 })
+        text_block(mut v, "sub", "A little puzzle page, just for you.", w, sub_size, ui.FACE_REGULAR, INK_SOFT, (sub_size * 1.5).round(), 2u64, false)
+    })
+}
+
+fn archive_head(mut v: ui.View<Msg>, w: f32, h: f32) {
+    v.row("archive-head", ui.Box { w: .Fixed { pt: w }, h: .Fixed { pt: h }, align: .Center, justify: .SpaceBetween }, |mut v| {
+        line(mut v, "title", "The last few days", 23.0, FACE_SERIF, INK, 30.0)
+        button_ghost(mut v, "all", "See all  ›", Msg.OpenLibrary, false, h)
+        v.describe(0u8, "See all puzzles")
+    })
+}
+
+pub fn draw_home(s: Model, mut v: ui.View<Msg>, w: f32, h: f32) {
+    let wide = w >= 980.0
+    let narrow = w < 620.0
+    let tall = h >= 840.0
+    // A phone on its side: everything above the today card tightens until its button is on screen.
+    let short = h < 480.0 && !narrow
+    // Buttons a thumb may use are 44 points tall; a cursor is happy with 40.
+    let tap_h: f32 = if w < 1040.0 || s.touch { 44.0 } else { 40.0 }
+    let side: f32 = if narrow { 16.0 } else { 34.0 }
+    let content_w = std.num.min<f32>(w - side * 2.0, 1140.0).floor()
+    let left = ((w - content_w) * 0.5).floor()
+    let header_h: f32 = if short { 52.0 } else if narrow { 56.0 } else if tall { 66.0 } else { 58.0 }
+    v.col("home", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+        home_header(mut v, left, header_h, narrow, tap_h)
+        v.scroll("home-scroll", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+            v.row("home-pad", ui.Box { w: .Fill, h: .Hug, gap: 0.0, align: .Start }, |mut v| {
+                v.spacer("left", .Fixed { pt: left }, .Fixed { pt: 1.0 })
+                v.col("home-content", ui.Box { w: .Fixed { pt: content_w }, h: .Hug, gap: 0.0 }, |mut v| {
+                    v.spacer("top", .Fill, .Fixed { pt: if short { 10.0 } else if narrow { 20.0 } else if tall { 40.0 } else { 22.0 } })
+                    let size: f32 = if short { 34.0 } else if narrow { if w < 370.0 { 32.0 } else { 37.0 } } else if tall { 58.0 } else { 48.0 }
+                    greeting_block(s, mut v, content_w, size, if short { 0.0 } else if narrow { 15.5 } else { 17.0 })
+                    v.spacer("after-hello", .Fill, .Fixed { pt: if short { 12.0 } else if narrow { 18.0 } else if tall { 28.0 } else { 20.0 } })
+                    if wide {
+                        let shelf_w: f32 = 350.0
+                        let gutter: f32 = 24.0
+                        let main_w = content_w - shelf_w - gutter
+                        let today_h: f32 = if tall { 312.0 } else if short { 216.0 } else { 268.0 }
+                        let card_h: f32 = if tall { 122.0 } else { 112.0 }
+                        let archive_gap: f32 = if tall { 20.0 } else { 12.0 }
+                        let (_, card_top_h) = today_wide(s, main_w, today_h)
+                        let col_h = card_top_h + archive_gap + tap_h + 8.0 + card_h
+                        v.row("main-row", ui.Box { w: .Fill, h: .Fixed { pt: col_h }, gap: gutter, align: .Start }, |mut v| {
+                            v.col("main-left", ui.Box { w: .Fixed { pt: main_w }, h: .Fill, gap: 0.0 }, |mut v| {
+                                today_card(s, mut v, main_w, today_h, false)
+                                v.spacer("g1", .Fill, .Fixed { pt: archive_gap })
+                                archive_head(mut v, main_w, tap_h)
+                                v.spacer("g2", .Fill, .Fixed { pt: 8.0 })
+                                v.row("archive-cards", ui.Box { w: .Fill, h: .Fixed { pt: card_h }, gap: 12.0 }, |mut v| {
+                                    let cw = ((main_w - 36.0) / 4.0).floor()
+                                    for off in 1..=4i64 { archive_card(s, mut v, off, cw, card_h, false) }
+                                })
+                            })
+                            shelf_card(s, mut v, shelf_w, .Some(col_h))
+                        })
+                    } else {
+                        today_card(s, mut v, content_w, if short { 216.0 } else { 268.0 }, narrow)
+                        // Both of today's puzzles come before the days gone by.
+                        v.spacer("g1", .Fill, .Fixed { pt: 16.0 })
+                        shelf_card(s, mut v, content_w, .None)
+                        v.spacer("g2", .Fill, .Fixed { pt: 20.0 })
+                        archive_head(mut v, content_w, tap_h)
+                        v.spacer("g3", .Fill, .Fixed { pt: 8.0 })
+                        v.col("archive-rows", ui.Box { w: .Fill, h: .Hug, gap: 8.0 }, |mut v| {
+                            for off in 1..=4i64 { archive_card(s, mut v, off, content_w, 72.0, true) }
+                        })
+                    }
+                    v.spacer("before-foot", .Fill, .Fixed { pt: if tall { 28.0 } else { 16.0 } })
+                    v.row("footer", ui.Box { w: .Fill, h: .Fixed { pt: 20.0 }, gap: 7.0, align: .Center, justify: .Center }, |mut v| {
+                        line(mut v, "made", "Made with love, for ${BELOVED}", 12.5, ui.FACE_MEDIUM, MUTED, 18.0)
+                        dot(mut v, "heart", 5.0, TOMATO)
+                    })
+                    v.spacer("bottom", .Fill, .Fixed { pt: if narrow { 32.0 } else { 16.0 } })
+                })
+            })
+        })
+    })
+}

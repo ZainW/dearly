@@ -1,0 +1,777 @@
+/// Dearly's crossword model, builder, daily calendar, and pure game rules.
+/// Everything here is deterministic and testable without a window.
+namespace dearly
+
+pub const MAX_CELLS: u64 = 225u64
+pub const ACROSS: u8 = 0u8
+pub const DOWN: u8 = 1u8
+
+/// What Dearly calls her. Change this one word to her name and rebuild.
+pub const BELOVED: str = "Emily"
+
+/// One authored clue, matched to a grid slot by direction and answer when a puzzle is built.
+pub struct ClueSeed {
+    dir: u8
+    answer: str
+    text: str
+}
+
+/// A numbered across or down entry in a built puzzle.
+pub struct Slot {
+    number: u8
+    dir: u8
+    row: u8
+    col: u8
+    len: u8
+    start: u8
+    answer: str
+    text: str
+}
+
+/// A built puzzle: parsed grid, numbering, slot maps, and clue text.
+pub struct Puzzle {
+    id: str
+    title: str
+    kind: str
+    note: str
+    size: u8
+    tone: u8
+    difficulty: u8
+    par_minutes: u8
+    solution: [u8; 225]
+    numbers: [u8; 225]
+    across_slot: [i16; 225]
+    down_slot: [i16; 225]
+    slots: Vec<Slot>
+    across: Vec<u64>
+    down: Vec<u64>
+    ordered: Vec<u64>
+}
+
+/// One player's progress on one puzzle.
+@derive(Copy)
+pub struct Game {
+    started: bool = false
+    solved: bool = false
+    assisted: bool = false
+    cells: [u8; 225] = [0u8; 225]
+    revealed: [u8; 225] = [0u8; 225]
+    wrong: [u8; 225] = [0u8; 225]
+    cursor: u8 = 0u8
+    dir: u8 = 0u8
+    elapsed_ms: u64 = 0u64
+    checks: u16 = 0u16
+    reveals: u16 = 0u16
+}
+
+/// Parses "ROW/ROW/..." into the solution array, '.' and '#' as blocks.
+pub fn parse_rows(rows: str, size: u8) -> [u8; 225] {
+    let out: [u8; 225] = [0u8; 225]
+    let n = size.to_u64()
+    let parts = rows.split("/")
+    if parts.len() != n { return out }
+    for r in 0..n {
+        let row = parts[r]
+        if row.len() != n { continue }
+        for c in 0..n {
+            let ch = row.byte(c)
+            let i = r * n + c
+            if ch == '.' || ch == '#' || ch == ' ' { out[i] = 0u8 } else { out[i] = ch }
+        }
+    }
+    out
+}
+
+/// Number and index every across/down run, then attach authored clue text.
+pub fn build_puzzle(
+    id: str, title: str, kind: str, note: str,
+    size: u8, tone: u8, difficulty: u8, par_minutes: u8,
+    rows: str, seeds: [ClueSeed],
+) -> Puzzle {
+    let n = size.to_u64()
+    let solution = parse_rows(rows, size)
+    let numbers: [u8; 225] = [0u8; 225]
+    let across_slot: [i16; 225] = [-1i16; 225]
+    let down_slot: [i16; 225] = [-1i16; 225]
+    let next_number: u8 = 1u8
+    for r in 0..n {
+        for c in 0..n {
+            let i = r * n + c
+            if solution[i] == 0u8 { continue }
+            let across_start = c == 0u64 || solution[i - 1u64] == 0u8
+            let down_start = r == 0u64 || solution[i - n] == 0u8
+            if across_start || down_start {
+                numbers[i] = next_number
+                next_number += 1u8
+            }
+        }
+    }
+    let slots: Vec<Slot> = []
+    let across: Vec<u64> = []
+    let down: Vec<u64> = []
+    let parts = rows.split("/")
+    // Across entries first, in row-major order.
+    for r in 0..n {
+        for c in 0..n {
+            let i = r * n + c
+            if solution[i] == 0u8 { continue }
+            let starts = c == 0u64 || solution[i - 1u64] == 0u8
+            if !starts { continue }
+            let len = loop (k: u64 = c) {
+                if k >= n || solution[r * n + k] == 0u8 { break k - c }
+                continue(k + 1u64)
+            }
+            let answer = parts[r][c..c + len].clone()
+            let idx = slots.len()
+            slots.push(Slot {
+                number: numbers[i], dir: ACROSS, row: r.to_u8(), col: c.to_u8(),
+                len: len.to_u8(), start: i.to_u8(), answer, text: "",
+            })
+            across.push(idx)
+        }
+    }
+    // Down entries, in row-major order.
+    for r in 0..n {
+        for c in 0..n {
+            let i = r * n + c
+            if solution[i] == 0u8 { continue }
+            let starts = r == 0u64 || solution[i - n] == 0u8
+            if !starts { continue }
+            let len = loop (k: u64 = r) {
+                if k >= n || solution[k * n + c] == 0u8 { break k - r }
+                continue(k + 1u64)
+            }
+            let answer = ""
+            for k in r..r + len { answer.push(parts[k][c..c + 1u64]) }
+            let idx = slots.len()
+            slots.push(Slot {
+                number: numbers[i], dir: DOWN, row: r.to_u8(), col: c.to_u8(),
+                len: len.to_u8(), start: i.to_u8(), answer, text: "",
+            })
+            down.push(idx)
+        }
+    }
+    // Attach clues.
+    for seed in seeds {
+        for k in 0..slots.len() {
+            if slots[k].dir == seed.dir && slots[k].answer == seed.answer && slots[k].text.len() == 0u64 {
+                slots[k].text = seed.text.clone()
+                break
+            }
+        }
+    }
+    // Fill slot membership maps.
+    for k in 0..slots.len() {
+        let s = slots[k]
+        let step: u64 = if s.dir == ACROSS { 1u64 } else { n }
+        for t in 0..s.len.to_u64() {
+            let cell = s.start.to_u64() + t * step
+            if s.dir == ACROSS { across_slot[cell] = k.to_i16() } else { down_slot[cell] = k.to_i16() }
+        }
+    }
+    // Clue order for Tab/Shift-Tab: by number, across before down.
+    let ordered: Vec<u64> = []
+    for k in 0..slots.len() { ordered.push(k) }
+    // Insertion sort (few dozen entries, no allocation).
+    for i in 1..ordered.len() {
+        let key = ordered[i]
+        let key_n = slots[key].number
+        let key_d = slots[key].dir
+        let pos = loop (j: u64 = i) {
+            if j == 0u64 { break j }
+            let prev = ordered[j - 1u64]
+            let after = slots[prev].number > key_n || (slots[prev].number == key_n && slots[prev].dir > key_d)
+            if !after { break j }
+            ordered[j] = prev
+            continue(j - 1u64)
+        }
+        ordered[pos] = key
+    }
+    Puzzle {
+        id: id.clone(), title: title.clone(), kind: kind.clone(), note: note.clone(),
+        size, tone, difficulty, par_minutes,
+        solution, numbers, across_slot, down_slot, slots, across, down, ordered,
+    }
+}
+
+/// Number of authored slots whose clue text is still missing (should be 0 for every puzzle).
+pub fn missing_clues(p: Puzzle) -> u64 {
+    let missing: u64 = 0u64
+    for s in p.slots { if s.text.len() == 0u64 { missing += 1u64 } }
+    missing
+}
+
+/// Number of white squares.
+pub fn white_count(p: Puzzle) -> u64 {
+    let n = p.size.to_u64()
+    let count: u64 = 0u64
+    for i in 0..n * n { if p.solution[i] != 0u8 { count += 1u64 } }
+    count
+}
+
+// ---------------------------------------------------------------------------
+// Calendar: local civil dates and the daily rotation.
+// ---------------------------------------------------------------------------
+
+pub fn is_leap(y: i64) -> bool {
+    (y % 4i64 == 0i64 && y % 100i64 != 0i64) || y % 400i64 == 0i64
+}
+
+pub fn days_in_month(y: i64, m: i64) -> i64 {
+    match m {
+        1i64 | 3i64 | 5i64 | 7i64 | 8i64 | 10i64 | 12i64 => 31i64
+        4i64 | 6i64 | 9i64 | 11i64 => 30i64
+        2i64 => if is_leap(y) { 29i64 } else { 28i64 }
+        _ => 30i64
+    }
+}
+
+/// Days since 1970-01-01 (Howard Hinnant's civil calendar algorithm).
+pub fn days_from_civil(y0: i64, m: i64, d: i64) -> i64 {
+    let y = y0 - (if m <= 2i64 { 1i64 } else { 0i64 })
+    let era = (if y >= 0i64 { y } else { y - 399i64 }) / 400i64
+    let yoe = y - era * 400i64
+    let mp = m + (if m > 2i64 { -3i64 } else { 9i64 })
+    let doy = (153i64 * mp + 2i64) / 5i64 + d - 1i64
+    let doe = yoe * 365i64 + yoe / 4i64 - yoe / 100i64 + doy
+    era * 146097i64 + doe - 719468i64
+}
+
+/// Inverse of `days_from_civil`: returns (year, month, day).
+pub fn civil_from_days(z0: i64) -> (i64, i64, i64) {
+    let z = z0 + 719468i64
+    let era = (if z >= 0i64 { z } else { z - 146096i64 }) / 146097i64
+    let doe = z - era * 146097i64
+    let yoe = (doe - doe / 1460i64 + doe / 36524i64 - doe / 146096i64) / 365i64
+    let y = yoe + era * 400i64
+    let doy = doe - (365i64 * yoe + yoe / 4i64 - yoe / 100i64)
+    let mp = (5i64 * doy + 2i64) / 153i64
+    let d = doy - (153i64 * mp + 2i64) / 5i64 + 1i64
+    let m = mp + (if mp < 10i64 { 3i64 } else { -9i64 })
+    (y + (if m <= 2i64 { 1i64 } else { 0i64 }), m, d)
+}
+
+pub fn date_year(key: u32) -> i64 { (key / 10000u32).to_i64() }
+pub fn date_month(key: u32) -> i64 { ((key / 100u32) % 100u32).to_i64() }
+pub fn date_day(key: u32) -> i64 { (key % 100u32).to_i64() }
+
+pub fn day_serial(key: u32) -> i64 {
+    days_from_civil(date_year(key), date_month(key), date_day(key))
+}
+
+pub fn key_from_serial(serial: i64) -> u32 {
+    let (y, m, d) = civil_from_days(serial)
+    (y * 10000i64 + m * 100i64 + d).to_u32()
+}
+
+pub fn mod_floor(a: i64, n: i64) -> i64 {
+    let r = a % n
+    if r < 0i64 { r + n } else { r }
+}
+
+/// The puzzle that belongs to a civil day. With N bundled puzzles this cycles forever.
+pub fn puzzle_for_serial(serial: i64, count: u64) -> u64 {
+    if count == 0u64 { return 0u64 }
+    mod_floor(serial, count.to_i64()).to_u64()
+}
+
+pub fn weekday_name(serial: i64) -> str {
+    // 1970-01-01 was a Thursday, index 4 with Sunday = 0.
+    match mod_floor(serial + 4i64, 7i64) {
+        0i64 => "Sunday"
+        1i64 => "Monday"
+        2i64 => "Tuesday"
+        3i64 => "Wednesday"
+        4i64 => "Thursday"
+        5i64 => "Friday"
+        _ => "Saturday"
+    }
+}
+
+pub fn weekday_short(serial: i64) -> str {
+    match mod_floor(serial + 4i64, 7i64) {
+        0i64 => "SUN"
+        1i64 => "MON"
+        2i64 => "TUE"
+        3i64 => "WED"
+        4i64 => "THU"
+        5i64 => "FRI"
+        _ => "SAT"
+    }
+}
+
+pub fn month_name(m: i64) -> str {
+    match m {
+        1i64 => "January"
+        2i64 => "February"
+        3i64 => "March"
+        4i64 => "April"
+        5i64 => "May"
+        6i64 => "June"
+        7i64 => "July"
+        8i64 => "August"
+        9i64 => "September"
+        10i64 => "October"
+        11i64 => "November"
+        _ => "December"
+    }
+}
+
+pub fn month_short(m: i64) -> str {
+    match m {
+        1i64 => "JAN"
+        2i64 => "FEB"
+        3i64 => "MAR"
+        4i64 => "APR"
+        5i64 => "MAY"
+        6i64 => "JUN"
+        7i64 => "JUL"
+        8i64 => "AUG"
+        9i64 => "SEP"
+        10i64 => "OCT"
+        11i64 => "NOV"
+        _ => "DEC"
+    }
+}
+
+/// "Thursday, December 24"
+pub fn format_date(key: u32) -> str {
+    let serial = day_serial(key)
+    let (_, m, d) = civil_from_days(serial)
+    "${weekday_name(serial)}, ${month_name(m)} ${d}"
+}
+
+/// "THU · DEC 24"
+pub fn format_date_short(key: u32) -> str {
+    let serial = day_serial(key)
+    let (_, m, d) = civil_from_days(serial)
+    "${weekday_short(serial)} · ${month_short(m)} ${d}"
+}
+
+/// "Good evening, Emily." — the hour is the player's local hour (0..23).
+pub fn greeting(hour: u32) -> str {
+    "${greeting_lead(hour)} ${greeting_tail(hour)}"
+}
+
+pub fn greeting_lead(hour: u32) -> str {
+    if hour < 5u32 { "Still up," }
+    else if hour < 12u32 { "Good morning," }
+    else if hour < 17u32 { "Good afternoon," }
+    else { "Good evening," }
+}
+
+pub fn greeting_tail(hour: u32) -> str {
+    if hour < 5u32 { "${BELOVED}?" } else { "${BELOVED}." }
+}
+
+/// "0:42", "12:05", "1:02:09"
+pub fn format_time(ms: u64) -> str {
+    let total_s = ms / 1000u64
+    let h = total_s / 3600u64
+    let m = (total_s / 60u64) % 60u64
+    let s = total_s % 60u64
+    let out = ""
+    if h > 0u64 {
+        std.text.push_u64(mut out, h)
+        out.push(":")
+        if m < 10u64 { out.push("0") }
+        std.text.push_u64(mut out, m)
+    } else {
+        std.text.push_u64(mut out, m)
+    }
+    out.push(":")
+    if s < 10u64 { out.push("0") }
+    std.text.push_u64(mut out, s)
+    out
+}
+
+// ---------------------------------------------------------------------------
+// Game rules.
+// ---------------------------------------------------------------------------
+
+pub fn first_white(p: Puzzle) -> u8 {
+    let n = p.size.to_u64()
+    for i in 0..n * n { if p.solution[i] != 0u8 { return i.to_u8() } }
+    0u8
+}
+
+/// If the first cell has no across entry, start on its down entry instead.
+pub fn initial_dir(p: Puzzle) -> u8 {
+    let c = first_white(p).to_u64()
+    if p.across_slot[c] >= 0i16 { ACROSS } else { DOWN }
+}
+
+pub fn new_game(p: Puzzle) -> Game {
+    let g = Game {}
+    g.cursor = first_white(p)
+    g.dir = initial_dir(p)
+    g
+}
+
+pub fn slot_of(p: Puzzle, cell: u64, dir: u8) -> i64 {
+    if dir == ACROSS { p.across_slot[cell].to_i64() } else { p.down_slot[cell].to_i64() }
+}
+
+/// The active slot at the cursor, falling back to the crossing direction.
+pub fn current_slot(p: Puzzle, g: Game) -> i64 {
+    let c = g.cursor.to_u64()
+    let a = slot_of(p, c, g.dir)
+    if a >= 0i64 { return a }
+    slot_of(p, c, 1u8 - g.dir)
+}
+
+/// The slot crossing the active one at the cursor (or -1).
+pub fn crossing_slot(p: Puzzle, g: Game) -> i64 {
+    let c = g.cursor.to_u64()
+    let a = slot_of(p, c, 1u8 - g.dir)
+    a
+}
+
+pub fn slot_cell(p: Puzzle, slot_ix: u64, k: u64) -> u64 {
+    let s = p.slots[slot_ix]
+    let step: u64 = if s.dir == ACROSS { 1u64 } else { p.size.to_u64() }
+    s.start.to_u64() + k * step
+}
+
+pub fn first_empty_in_slot(p: Puzzle, g: Game, slot_ix: u64) -> u8 {
+    let s = p.slots[slot_ix]
+    for k in 0..s.len.to_u64() {
+        let c = slot_cell(p, slot_ix, k)
+        if g.cells[c] == 0u8 { return c.to_u8() }
+    }
+    s.start
+}
+
+pub fn slot_is_filled(p: Puzzle, g: Game, slot_ix: u64) -> bool {
+    let s = p.slots[slot_ix]
+    for k in 0..s.len.to_u64() {
+        if g.cells[slot_cell(p, slot_ix, k)] == 0u8 { return false }
+    }
+    true
+}
+
+pub fn filled_count(p: Puzzle, g: Game) -> u64 {
+    let n = p.size.to_u64()
+    let count: u64 = 0u64
+    for i in 0..n * n { if p.solution[i] != 0u8 && g.cells[i] != 0u8 { count += 1u64 } }
+    count
+}
+
+pub fn is_complete(p: Puzzle, g: Game) -> bool {
+    filled_count(p, g) == white_count(p)
+}
+
+pub fn is_correct(p: Puzzle, g: Game) -> bool {
+    let n = p.size.to_u64()
+    for i in 0..n * n {
+        if p.solution[i] != 0u8 && g.cells[i] != p.solution[i] { return false }
+    }
+    true
+}
+
+pub fn wrong_count(p: Puzzle, g: Game) -> u64 {
+    let n = p.size.to_u64()
+    let count: u64 = 0u64
+    for i in 0..n * n {
+        if p.solution[i] != 0u8 && g.cells[i] != 0u8 && g.cells[i] != p.solution[i] { count += 1u64 }
+    }
+    count
+}
+
+/// Step one square in the active direction. Blocks and edges stop movement (-1).
+pub fn step_cell(p: Puzzle, cell: u64, dir: u8, forward: bool) -> i64 {
+    let n = p.size.to_u64()
+    let r = cell / n
+    let c = cell % n
+    let (tr, tc) = if dir == ACROSS {
+        if forward { (r, c + 1u64) } else { if c == 0u64 { return -1i64 }; (r, c - 1u64) }
+    } else {
+        if forward { (r + 1u64, c) } else { if r == 0u64 { return -1i64 }; (r - 1u64, c) }
+    }
+    if tr >= n || tc >= n { return -1i64 }
+    let t = tr * n + tc
+    if p.solution[t] == 0u8 { return -1i64 }
+    t.to_i64()
+}
+
+/// First empty square in the same entry after the cursor, or -1.
+pub fn next_empty_in_slot(p: Puzzle, g: Game, slot_ix: u64) -> i64 {
+    let s = p.slots[slot_ix]
+    let step: u64 = if s.dir == ACROSS { 1u64 } else { p.size.to_u64() }
+    let cur = g.cursor.to_u64()
+    let start = s.start.to_u64()
+    for k in 0..s.len.to_u64() {
+        let c = start + k * step
+        if c > cur && g.cells[c] == 0u8 { return c.to_i64() }
+    }
+    -1i64
+}
+
+/// Next or previous clue in (number, direction) order.
+pub fn adjacent_slot(p: Puzzle, slot_ix: i64, forward: bool) -> u64 {
+    let n = p.ordered.len()
+    if n == 0u64 { return 0u64 }
+    if slot_ix < 0i64 { return p.ordered[0] }
+    let found: i64 = -1i64
+    for i in 0..n { if p.ordered[i].to_i64() == slot_ix { found = i.to_i64(); break } }
+    if found < 0i64 { return p.ordered[0] }
+    let next = if forward { (found + 1i64) % n.to_i64() } else { mod_floor(found - 1i64, n.to_i64()) }
+    p.ordered[next.to_u64()]
+}
+
+/// "1 Across"
+pub fn slot_name(p: Puzzle, slot_ix: u64) -> str {
+    let s = p.slots[slot_ix]
+    "${s.number} ${if s.dir == ACROSS { "Across" } else { "Down" }}"
+}
+
+/// Move the cursor to the next empty square in the current entry; if the entry is
+/// done, jump to the next clue that still has an empty square.
+pub fn advance_after_letter(p: Puzzle, mut g: Game) {
+    let cur_slot = current_slot(p, g)
+    if cur_slot >= 0i64 {
+        let slot_ix = cur_slot.to_u64()
+        let nxt = next_empty_in_slot(p, g, slot_ix)
+        if nxt >= 0i64 { g.cursor = nxt.to_u8(); return }
+        // If the cursor reached the end of an entry that still has blanks earlier on
+        // (the solver jumped around), wrap to that entry's first blank before moving on.
+        if !slot_is_filled(p, g, slot_ix) {
+            g.cursor = first_empty_in_slot(p, g, slot_ix)
+            return
+        }
+    }
+    let n = p.ordered.len()
+    if n == 0u64 { return }
+    let s: i64 = cur_slot
+    for _ in 0..n {
+        s = adjacent_slot(p, s, true).to_i64()
+        let slot = p.slots[s.to_u64()]
+        for k in 0..slot.len.to_u64() {
+            let c = slot_cell(p, s.to_u64(), k)
+            if g.cells[c] == 0u8 {
+                g.dir = slot.dir
+                g.cursor = c.to_u8()
+                return
+            }
+        }
+    }
+}
+
+pub fn clear_mark(mut g: Game, cell: u64) {
+    g.wrong[cell] = 0u8
+    g.revealed[cell] = 0u8
+}
+
+pub fn type_letter(p: Puzzle, mut g: Game, ch: u8) {
+    let c = g.cursor.to_u64()
+    if p.solution[c] == 0u8 { return }
+    let overtyped = g.cells[c] != 0u8
+    g.cells[c] = ch
+    g.wrong[c] = 0u8
+    g.revealed[c] = 0u8
+    if overtyped {
+        // Writing over a word goes square by square, so the new word lands where the old one was.
+        let next = step_cell(p, c, g.dir, true)
+        if next >= 0i64 { g.cursor = next.to_u8(); return }
+    }
+    advance_after_letter(p, mut g)
+}
+
+/// Move on from an entry that was just filled in. When the grid has no blanks left, this goes
+/// to the next clue that starts outside the entry, so a stray key cannot overwrite it.
+pub fn leave_slot(p: Puzzle, mut g: Game, slot_ix: u64) {
+    let dir = p.slots[slot_ix].dir
+    let here = slot_ix.to_i64()
+    advance_after_letter(p, mut g)
+    if slot_of(p, g.cursor.to_u64(), dir) != here { return }
+    let s: i64 = here
+    for _ in 0..p.ordered.len() {
+        s = adjacent_slot(p, s, true).to_i64()
+        let slot = p.slots[s.to_u64()]
+        if slot_of(p, slot.start.to_u64(), dir) != here {
+            g.cursor = slot.start
+            g.dir = slot.dir
+            return
+        }
+    }
+}
+
+pub fn backspace(p: Puzzle, mut g: Game) {
+    let c = g.cursor.to_u64()
+    if g.cells[c] != 0u8 {
+        g.cells[c] = 0u8
+        clear_mark(mut g, c)
+        return
+    }
+    let prev = step_cell(p, c, g.dir, false)
+    if prev >= 0i64 {
+        let pi = prev.to_u64()
+        g.cursor = prev.to_u8()
+        g.cells[pi] = 0u8
+        clear_mark(mut g, pi)
+    }
+}
+
+pub fn delete_letter(mut g: Game) {
+    let c = g.cursor.to_u64()
+    g.cells[c] = 0u8
+    clear_mark(mut g, c)
+}
+
+/// Move to the next white square in a direction, crossing black squares. Stays put at the edge.
+pub fn arrow(p: Puzzle, mut g: Game, dr: i64, dc: i64) {
+    let n = p.size.to_u64()
+    let c = g.cursor.to_u64()
+    let r = (c / n).to_i64()
+    let col = (c % n).to_i64()
+    for _ in 0..n {
+        r += dr
+        col += dc
+        if r < 0i64 || col < 0i64 { return }
+        if r >= n.to_i64() || col >= n.to_i64() { return }
+        let t = r.to_u64() * n + col.to_u64()
+        if p.solution[t] == 0u8 { continue }
+        g.cursor = t.to_u8()
+        if dr == 0i64 { g.dir = ACROSS } else { g.dir = DOWN }
+        return
+    }
+}
+
+pub fn click_cell(p: Puzzle, mut g: Game, cell: u64) {
+    if p.solution[cell] == 0u8 { return }
+    if cell == g.cursor.to_u64() {
+        if slot_of(p, cell, 1u8 - g.dir) >= 0i64 { g.dir = 1u8 - g.dir }
+        return
+    }
+    g.cursor = cell.to_u8()
+    if slot_of(p, cell, g.dir) < 0i64 { g.dir = 1u8 - g.dir }
+}
+
+pub fn jump_to_slot(p: Puzzle, mut g: Game, slot_ix: u64) {
+    let s = p.slots[slot_ix]
+    g.dir = s.dir
+    g.cursor = first_empty_in_slot(p, g, slot_ix)
+}
+
+/// Check one entry. Marks wrong letters and returns (wrong, correct) counts.
+pub fn check_slot(p: Puzzle, mut g: Game, slot_ix: u64, mut flash: [u8; 225]) -> (u64, u64) {
+    let s = p.slots[slot_ix]
+    let wrong_n: u64 = 0u64
+    let right_n: u64 = 0u64
+    for k in 0..s.len.to_u64() {
+        let c = slot_cell(p, slot_ix, k)
+        if g.cells[c] == 0u8 {
+            g.wrong[c] = 0u8
+        } else if g.cells[c] == p.solution[c] {
+            g.wrong[c] = 0u8
+            flash[c] = 1u8
+            right_n += 1u64
+        } else {
+            g.wrong[c] = 1u8
+            wrong_n += 1u64
+        }
+    }
+    (wrong_n, right_n)
+}
+
+/// Check every filled square.
+pub fn check_all(p: Puzzle, mut g: Game, mut flash: [u8; 225]) -> (u64, u64) {
+    let n = p.size.to_u64()
+    let wrong_n: u64 = 0u64
+    let right_n: u64 = 0u64
+    for i in 0..n * n {
+        if p.solution[i] == 0u8 { continue }
+        if g.cells[i] == 0u8 {
+            g.wrong[i] = 0u8
+        } else if g.cells[i] == p.solution[i] {
+            g.wrong[i] = 0u8
+            flash[i] = 1u8
+            right_n += 1u64
+        } else {
+            g.wrong[i] = 1u8
+            wrong_n += 1u64
+        }
+    }
+    (wrong_n, right_n)
+}
+
+/// Fill one square with its answer. Letters she already had right stay hers.
+fn reveal_cell(p: Puzzle, mut g: Game, cell: u64) -> u64 {
+    if p.solution[cell] == 0u8 || g.cells[cell] == p.solution[cell] { return 0u64 }
+    g.cells[cell] = p.solution[cell]
+    g.revealed[cell] = 1u8
+    g.wrong[cell] = 0u8
+    1u64
+}
+
+/// Reveal one entry. Returns how many letters were actually supplied.
+pub fn reveal_slot(p: Puzzle, mut g: Game, slot_ix: u64) -> u64 {
+    let supplied: u64 = 0u64
+    for k in 0..p.slots[slot_ix].len.to_u64() {
+        supplied += reveal_cell(p, mut g, slot_cell(p, slot_ix, k))
+    }
+    supplied
+}
+
+/// Reveal the whole grid. Returns how many letters were actually supplied.
+pub fn reveal_all(p: Puzzle, mut g: Game) -> u64 {
+    let n = p.size.to_u64()
+    let supplied: u64 = 0u64
+    for i in 0..n * n { supplied += reveal_cell(p, mut g, i) }
+    supplied
+}
+
+/// Longest time a saved game may claim: seven days.
+pub const MAX_ELAPSED_MS: u64 = 604_800_000u64
+/// Most checks or reveals a saved game may claim.
+pub const MAX_COUNT: u16 = 9_999u16
+
+/// Whether a game read from a save can be played: the cursor is on a white square, the
+/// direction is real, and every square holds a letter or nothing.
+pub fn game_is_playable(p: Puzzle, g: Game) -> bool {
+    let n = p.size.to_u64()
+    let cursor = g.cursor.to_u64()
+    if cursor >= n * n || p.solution[cursor] == 0u8 { return false }
+    if g.dir > 1u8 { return false }
+    for i in 0..MAX_CELLS {
+        let ch = g.cells[i]
+        if ch != 0u8 && (ch < 'A' || ch > 'Z') { return false }
+        if ch != 0u8 && (i >= n * n || p.solution[i] == 0u8) { return false }
+        if g.revealed[i] > 1u8 || g.wrong[i] > 1u8 { return false }
+    }
+    true
+}
+
+/// A saved game made safe to use: limits its numbers, and starts over if it cannot be played.
+pub fn repaired_game(p: Puzzle, saved: Game) -> Game {
+    if !game_is_playable(p, saved) { return new_game(p) }
+    let g = saved
+    g.elapsed_ms = std.num.min<u64>(g.elapsed_ms, MAX_ELAPSED_MS)
+    g.checks = std.num.min<u16>(g.checks, MAX_COUNT)
+    g.reveals = std.num.min<u16>(g.reveals, MAX_COUNT)
+    // A solved mark on a grid that is not solved would lock it. Keep the letters instead.
+    if g.solved && !is_correct(p, g) { g.solved = false }
+    g
+}
+
+/// A fresh grid for replaying a puzzle.
+pub fn reset_game(p: Puzzle, mut g: Game) {
+    let n = p.size.to_u64()
+    for i in 0..n * n {
+        g.cells[i] = 0u8
+        g.revealed[i] = 0u8
+        g.wrong[i] = 0u8
+    }
+    g.started = false
+    g.solved = false
+    g.assisted = false
+    g.cursor = first_white(p)
+    g.dir = initial_dir(p)
+    g.elapsed_ms = 0u64
+    g.checks = 0u16
+    g.reveals = 0u16
+}
+
+pub fn difficulty_label(d: u8) -> str {
+    if d <= 1u8 { "Easy" } else if d == 2u8 { "Medium" } else { "Medium-hard" }
+}

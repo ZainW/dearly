@@ -1,0 +1,1167 @@
+namespace dearly
+
+fn demo_puzzle() -> Puzzle {
+    build_puzzle(
+        "demo", "Demo", "Mini", "A test grid.",
+        5u8, 0u8, 1u8, 3u8, "ABCDE/FGHIJ/KLMNO/PQRST/.....",
+        [
+            ClueSeed { dir: ACROSS, answer: "ABCDE", text: "First row" },
+            ClueSeed { dir: ACROSS, answer: "FGHIJ", text: "Second row" },
+            ClueSeed { dir: ACROSS, answer: "KLMNO", text: "Third row" },
+            ClueSeed { dir: ACROSS, answer: "PQRST", text: "Fourth row" },
+            ClueSeed { dir: DOWN, answer: "AFKP", text: "First column" },
+            ClueSeed { dir: DOWN, answer: "BGLQ", text: "Second column" },
+            ClueSeed { dir: DOWN, answer: "CHMR", text: "Third column" },
+            ClueSeed { dir: DOWN, answer: "DINS", text: "Fourth column" },
+            ClueSeed { dir: DOWN, answer: "EJOT", text: "Fifth column" },
+        ],
+    )
+}
+
+/// Sends one message and drops whatever it schedules.
+fn send(mut m: Model, msg: Msg) {
+    let cmds: ui.Cmds<Msg> = ui.Cmds.new<Msg>()
+    cmds = on(mut m, msg, move cmds)
+    assert cmds.len() < 8u64
+}
+
+fn type_text(mut m: Model, text: str) {
+    for i in 0..text.len() { send(mut m, Msg.Letter { ch: text.byte(i) }) }
+}
+
+/// A model with the demo grid open in place of today's puzzle.
+fn demo_model() -> Model {
+    let m = Model.new(20261224u32, 19u32, true, false)
+    let ix = m.today_ix
+    m.puzzles[ix] = demo_puzzle()
+    m.games[ix] = new_game(demo_puzzle())
+    send(mut m, Msg.OpenPuzzle { ix })
+    m
+}
+
+test "calendar round-trips and knows a Thursday" {
+    assert days_from_civil(1970i64, 1i64, 1i64) == 0i64
+    assert days_from_civil(2026i64, 12i64, 24i64) == 20811i64
+    let (y, m, d) = civil_from_days(20811i64)
+    assert y == 2026i64 && m == 12i64 && d == 24i64
+    assert weekday_name(20811i64) == "Thursday"
+    assert format_date_short(20261224u32) == "THU · DEC 24"
+    assert key_from_serial(20811i64) == 20261224u32
+    assert days_from_civil(2024i64, 2i64, 29i64) == days_from_civil(2024i64, 3i64, 1i64) - 1i64
+    assert civil_from_days(days_from_civil(2024i64, 2i64, 29i64)) == (2024i64, 2i64, 29i64)
+}
+
+test "time and greeting copy" {
+    assert format_time(0u64) == "0:00"
+    assert format_time(61_000u64) == "1:01"
+    assert format_time(3_725_000u64) == "1:02:05"
+    assert greeting_lead(8u32) == "Good morning,"
+    assert greeting_tail(8u32) == "Emily."
+    assert greeting_lead(21u32) == "Good evening,"
+    assert greeting_lead(2u32) == "Still up,"
+    assert greeting_tail(2u32) == "Emily?"
+}
+
+test "puzzle builder numbers, maps, and orders slots" {
+    let p = demo_puzzle()
+    assert missing_clues(p) == 0u64
+    assert white_count(p) == 20u64
+    assert p.slots.len() == 9u64
+    assert p.across.len() == 4u64 && p.down.len() == 5u64
+    assert p.numbers[0u64] == 1u8 && p.numbers[5u64] == 6u8
+    assert p.numbers[10u64] == 7u8 && p.numbers[15u64] == 8u8
+    // Clue order: 1A, 1D, 2D, 3D, 4D, 5D, 6A, 7A, 8A.
+    let expect: [u64; 9] = [0u64, 4u64, 5u64, 6u64, 7u64, 8u64, 1u64, 2u64, 3u64]
+    for i in 0..9u64 { assert p.ordered[i] == expect[i] }
+    assert p.across_slot[0u64] == 0i16 && p.down_slot[0u64] == 4i16
+    assert p.across_slot[9u64] == 1i16 && p.down_slot[9u64] == 8i16
+    let p2 = build_puzzle("x", "X", "Mini", "n", 5u8, 0u8, 1u8, 3u8, "ABCDE/FGHIJ/KLMNO/PQRST/.....", [
+        ClueSeed { dir: ACROSS, answer: "ABCDE", text: "Only one clue" },
+    ])
+    assert missing_clues(p2) == 8u64
+}
+
+test "typing advances through clue order, skipping filled squares" {
+    let p = demo_puzzle()
+    let g = new_game(p)
+    assert g.cursor == 0u8 && g.dir == ACROSS
+    type_letter(p, mut g, 'A')
+    assert g.cells[0u64] == 'A' && g.cursor == 1u8
+    type_letter(p, mut g, 'B')
+    assert g.cursor == 2u8
+    // Finish 1 Across: the next clue is 1 Down, whose first square is already filled,
+    // so the cursor lands on its first empty square (cell 5).
+    type_letter(p, mut g, 'C')
+    type_letter(p, mut g, 'D')
+    type_letter(p, mut g, 'E')
+    assert g.cursor == 5u8 && g.dir == DOWN
+    // 1 Down runs down column 0: F, K, P.
+    type_letter(p, mut g, 'F')
+    assert g.cursor == 10u8
+    type_letter(p, mut g, 'K')
+    assert g.cursor == 15u8
+    type_letter(p, mut g, 'P')
+    // After 1 Down comes 2 Down, first empty is cell 6.
+    assert g.cursor == 6u8 && g.dir == DOWN
+}
+
+test "typing at the end of a partly empty entry wraps to its first blank" {
+    let p = demo_puzzle()
+    let g = new_game(p)
+    click_cell(p, mut g, 4u64) // last square of 1 Across
+    assert g.cursor == 4u8 && g.dir == ACROSS
+    type_letter(p, mut g, 'E')
+    assert g.cells[4u64] == 'E'
+    assert g.cursor == 0u8 // wraps to the first blank in 1 Across instead of leaving the word
+    assert g.dir == ACROSS
+}
+
+test "backspace, delete, arrows, and clicking" {
+    let p = demo_puzzle()
+    let g = new_game(p)
+    type_letter(p, mut g, 'A')
+    type_letter(p, mut g, 'B')
+    assert g.cursor == 2u8
+    backspace(p, mut g) // cursor empty: step back and clear cell 1
+    assert g.cells[1u64] == 0u8 && g.cursor == 1u8
+    backspace(p, mut g) // cell 1 empty: step back and clear cell 0
+    assert g.cells[0u64] == 0u8 && g.cursor == 0u8
+    type_letter(p, mut g, 'A')
+    type_letter(p, mut g, 'B')
+    click_cell(p, mut g, 2u64) // the cursor cell toggles to Down
+    assert g.cursor == 2u8 && g.dir == DOWN
+    delete_letter(mut g) // clears current without moving
+    assert g.cells[2u64] == 0u8 && g.cursor == 2u8
+    arrow(p, mut g, 0i64, -1i64) // left
+    assert g.cursor == 1u8 && g.dir == ACROSS
+    arrow(p, mut g, 1i64, 0i64) // down
+    assert g.cursor == 6u8 && g.dir == DOWN
+    arrow(p, mut g, 1i64, 0i64)
+    assert g.cursor == 11u8
+    click_cell(p, mut g, 11u64)
+    assert g.dir == ACROSS // cell 11 has both directions; toggles from Down
+}
+
+test "typing over a word replaces it square by square" {
+    let p = demo_puzzle()
+    let g = new_game(p)
+    for i in 0..5u64 { type_letter(p, mut g, "VWXYZ".byte(i)) }
+    jump_to_slot(p, mut g, 0u64)
+    assert g.cursor == 0u8 && g.dir == ACROSS
+    for i in 0..4u64 { type_letter(p, mut g, "ABCD".byte(i)) }
+    assert g.cursor == 4u8 && g.dir == ACROSS
+    type_letter(p, mut g, 'E')
+    for i in 0..5u64 { assert g.cells[i] == p.solution[i] }
+    for i in 5..25u64 { assert g.cells[i] == 0u8 }
+    // From the end of the word, on to the next blank as usual.
+    assert g.cursor == 5u8 && g.dir == DOWN
+}
+
+test "arrows cross black squares and stop at the edge" {
+    let p = build_puzzle("gap", "Gap", "Mini", "n", 5u8, 0u8, 1u8, 3u8, "AB.CD/EFGHI/JKLMN/OPQRS/TU.VW", [])
+    let g = new_game(p)
+    arrow(p, mut g, 0i64, 1i64)
+    arrow(p, mut g, 0i64, 1i64)
+    assert g.cursor == 3u8 && g.dir == ACROSS
+    arrow(p, mut g, 0i64, -1i64)
+    assert g.cursor == 1u8
+    g.cursor = 7u8
+    g.dir = ACROSS
+    arrow(p, mut g, -1i64, 0i64) // only a black square above
+    assert g.cursor == 7u8 && g.dir == ACROSS
+    g.cursor = 4u8
+    arrow(p, mut g, 0i64, 1i64)
+    assert g.cursor == 4u8
+}
+
+test "backspace and check word follow the word just typed" {
+    let m = demo_model()
+    let ix = m.today_ix
+    type_text(mut m, "ABCDX")
+    assert m.games[ix].cursor == 5u8 && m.games[ix].dir == DOWN // moved on to 1 Down
+    send(mut m, Msg.CheckWord)
+    assert m.toast == "1 Across: one letter needs another look."
+    assert m.games[ix].wrong[4u64] == 1u8 && m.games[ix].checks == 1u16
+    send(mut m, Msg.Backspace)
+    assert m.games[ix].cells[4u64] == 0u8 && m.games[ix].cells[0u64] == 'A'
+    assert m.games[ix].cursor == 4u8 && m.games[ix].dir == ACROSS
+    // The check message went with the letter it was about.
+    assert m.toast == "" && m.flash_cells[0u64] == 0u8
+    send(mut m, Msg.Backspace)
+    assert m.games[ix].cells[3u64] == 0u8 && m.games[ix].cursor == 3u8
+    type_text(mut m, "DE")
+    send(mut m, Msg.CheckWord)
+    assert m.toast == "1 Across is looking good."
+    // Moving the cursor herself makes the new place the one that counts.
+    send(mut m, Msg.Down)
+    assert m.last_edit_ix == NO_EDIT
+    send(mut m, Msg.CheckWord)
+    assert m.toast == "1 Down: no wrong letters so far."
+    send(mut m, Msg.Backspace)
+    assert m.games[ix].cells[4u64] == 'E' && m.games[ix].cells[5u64] == 0u8
+}
+
+test "delete undoes the last letter after a jump, but stays put on a chosen square" {
+    let m = demo_model()
+    let ix = m.today_ix
+    type_text(mut m, "ABCDX")
+    send(mut m, Msg.Delete)
+    assert m.games[ix].cells[4u64] == 0u8 && m.games[ix].cursor == 4u8
+    type_text(mut m, "E")
+    send(mut m, Msg.Cell { ix: 7u8 })
+    send(mut m, Msg.Delete)
+    assert m.games[ix].cursor == 7u8 && m.games[ix].cells[4u64] == 'E'
+    // Typing over a filled square: Backspace takes back the new letter, not the one after it.
+    send(mut m, Msg.Cell { ix: 1u8 })
+    if m.games[ix].dir == DOWN { send(mut m, Msg.ToggleDir) }
+    type_text(mut m, "Z")
+    assert m.games[ix].cursor == 2u8
+    send(mut m, Msg.Backspace)
+    assert m.games[ix].cells[1u64] == 0u8 && m.games[ix].cells[2u64] == 'C'
+}
+
+test "a new letter never sits under an old check" {
+    let m = demo_model()
+    type_text(mut m, "A")
+    send(mut m, Msg.CheckWord)
+    assert m.flash_cells[0u64] == 1u8 && m.toast.len() > 0u64
+    send(mut m, Msg.Left)
+    type_text(mut m, "Z")
+    assert m.flash_cells[0u64] == 0u8 && m.toast == ""
+    send(mut m, Msg.CheckAll)
+    assert m.toast == "One square needs another look."
+    send(mut m, Msg.DismissToast)
+    assert m.toast == ""
+}
+
+test "revealing a word moves on, and only real help counts" {
+    let m = demo_model()
+    let ix = m.today_ix
+    type_text(mut m, "ABCDE")
+    send(mut m, Msg.Clue { ix: 0u16 })
+    send(mut m, Msg.AskReveal { scope: 1u8 })
+    send(mut m, Msg.ConfirmReveal)
+    assert m.games[ix].reveals == 0u16 && !m.games[ix].assisted
+    assert m.games[ix].revealed[0u64] == 0u8 && m.games[ix].cursor == 5u8
+    send(mut m, Msg.Clue { ix: 1u16 }) // 6 Across
+    send(mut m, Msg.AskReveal { scope: 1u8 })
+    send(mut m, Msg.ConfirmReveal)
+    assert m.toast == "Word revealed."
+    assert m.games[ix].reveals == 1u16 && m.games[ix].assisted
+    assert m.games[ix].cells[m.games[ix].cursor.to_u64()] == 0u8
+    type_text(mut m, "Z")
+    for c in 5..10u64 { assert m.games[ix].cells[c] == m.puzzles[ix].solution[c] }
+    // With no blanks left, the cursor still leaves the revealed word.
+    let p = demo_puzzle()
+    let g = new_game(p)
+    for i in 0..20u64 { g.cells[i] = 'Z' }
+    assert reveal_slot(p, mut g, 0u64) == 5u64
+    leave_slot(p, mut g, 0u64)
+    assert g.cursor > 4u8 && p.solution[g.cursor.to_u64()] != 0u8
+}
+
+test "the finished grid holds, opens the dialog, and can be looked at" {
+    let m = demo_model()
+    let ix = m.today_ix
+    type_text(mut m, "ABCDE")
+    for i in 0..20u64 { m.games[ix].cells[i] = m.puzzles[ix].solution[i] }
+    m.games[ix].cells[19u64] = 0u8
+    send(mut m, Msg.Cell { ix: 19u8 })
+    type_text(mut m, "T")
+    assert m.games[ix].solved && !m.games[ix].assisted && m.overlay == OVERLAY_NONE
+    let gen = m.solved_hold_gen
+    send(mut m, Msg.ShowSolved { gen: gen + 1u64 })
+    assert m.overlay == OVERLAY_NONE
+    send(mut m, Msg.ShowSolved { gen })
+    assert m.overlay == OVERLAY_SOLVED
+    send(mut m, Msg.ViewSolved)
+    assert m.overlay == OVERLAY_NONE && m.screen == SCREEN_SOLVE
+    // Looking is all she can do: clicks and keys leave it alone.
+    let cursor = m.games[ix].cursor
+    send(mut m, Msg.Cell { ix: 0u8 })
+    type_text(mut m, "Z")
+    send(mut m, Msg.Backspace)
+    assert m.games[ix].cursor == cursor && is_correct(m.puzzles[ix], m.games[ix])
+    // Leaving during the hold means the dialog never turns up somewhere else.
+    send(mut m, Msg.GoHome)
+    send(mut m, Msg.ShowSolved { gen })
+    assert m.screen == SCREEN_HOME && m.overlay == OVERLAY_NONE
+    send(mut m, Msg.OpenPuzzle { ix })
+    send(mut m, Msg.ShowSolved { gen })
+    assert m.screen == SCREEN_SOLVE && m.overlay == OVERLAY_NONE
+}
+
+test "a dialog opened during the hold only delays the completion dialog" {
+    for closing in 0..4u64 {
+        let m = Model.new(20261224u32, 19u32, false, false)
+        send(mut m, Msg.OpenPuzzle { ix: m.today_ix })
+        send(mut m, Msg.AskReveal { scope: 2u8 })
+        send(mut m, Msg.ConfirmReveal)
+        assert m.pending_solved && m.overlay == OVERLAY_NONE
+        send(mut m, Msg.CloseOverlay) // Escape with nothing open changes nothing
+        assert m.pending_solved && m.overlay == OVERLAY_NONE
+        let gen = m.solved_hold_gen
+        let opener = if closing == 0u64 { Msg.OpenHelp } else if closing == 1u64 { Msg.OpenLibrary } else if closing == 2u64 { Msg.OpenMenu } else { Msg.OpenClues }
+        send(mut m, opener)
+        let open = m.overlay
+        assert open != OVERLAY_NONE
+        send(mut m, Msg.ShowSolved { gen })
+        assert m.overlay == open && m.pending_solved && m.party_ms == PARTY_MS
+        if closing == 3u64 { send(mut m, Msg.Clue { ix: 1u16 }) } else { send(mut m, Msg.CloseOverlay) }
+        assert m.overlay == OVERLAY_SOLVED && !m.pending_solved && m.party_ms == 0u32
+        // It is shown once.
+        send(mut m, Msg.ViewSolved)
+        send(mut m, Msg.ShowSolved { gen })
+        send(mut m, Msg.OpenHelp)
+        send(mut m, Msg.CloseOverlay)
+        assert m.overlay == OVERLAY_NONE
+    }
+}
+
+test "leaving or starting over drops a completion dialog on its way" {
+    for way in 0..3u64 {
+        let m = demo_model()
+        let ix = m.today_ix
+        send(mut m, Msg.AskReveal { scope: 2u8 })
+        send(mut m, Msg.ConfirmReveal)
+        let gen = m.solved_hold_gen
+        if way == 0u64 { send(mut m, Msg.GoHome) }
+        else if way == 1u64 { send(mut m, Msg.OpenPuzzle { ix }) }
+        else {
+            send(mut m, Msg.AskReplay)
+            send(mut m, Msg.ConfirmReplay)
+        }
+        assert !m.pending_solved
+        send(mut m, Msg.ShowSolved { gen })
+        send(mut m, Msg.OpenHelp)
+        send(mut m, Msg.CloseOverlay)
+        assert m.overlay == OVERLAY_NONE
+    }
+}
+
+test "reveal word fills the highlighted word, not the one just typed" {
+    let m = demo_model()
+    let ix = m.today_ix
+    type_text(mut m, "ABCDX")
+    assert m.games[ix].cursor == 5u8 && m.games[ix].dir == DOWN // moved on to 1 Down
+    send(mut m, Msg.AskReveal { scope: 1u8 })
+    send(mut m, Msg.ConfirmReveal)
+    for c in [5u64, 10u64, 15u64] { assert m.games[ix].cells[c] == m.puzzles[ix].solution[c] }
+    assert m.games[ix].cells[4u64] == 'X' && m.games[ix].reveals == 1u16
+    assert m.games[ix].cursor == 6u8 && m.games[ix].dir == DOWN // on to 2 Down
+}
+
+test "playing again asks first" {
+    let m = demo_model()
+    let ix = m.today_ix
+    send(mut m, Msg.AskReplay) // not solved yet
+    assert m.overlay == OVERLAY_NONE
+    send(mut m, Msg.AskReveal { scope: 2u8 })
+    send(mut m, Msg.ConfirmReveal)
+    send(mut m, Msg.ShowSolved { gen: m.solved_hold_gen })
+    send(mut m, Msg.ConfirmReplay) // nothing was asked
+    assert m.games[ix].solved
+    send(mut m, Msg.AskReplay)
+    assert m.overlay == OVERLAY_REPLAY && m.games[ix].solved
+    send(mut m, Msg.CloseOverlay)
+    assert m.overlay == OVERLAY_SOLVED && m.games[ix].solved
+    send(mut m, Msg.ViewSolved)
+    send(mut m, Msg.OpenMenu)
+    send(mut m, Msg.AskReplay)
+    assert m.overlay == OVERLAY_REPLAY
+    send(mut m, Msg.CloseOverlay)
+    assert m.overlay == OVERLAY_NONE
+    send(mut m, Msg.AskReplay)
+    send(mut m, Msg.ConfirmReplay)
+    assert m.overlay == OVERLAY_NONE && m.screen == SCREEN_SOLVE
+    assert !m.games[ix].solved && !any_letters(m.games[ix]) && m.games[ix].reveals == 0u16
+}
+
+test "a new day moves the calendar and leaves an open puzzle alone" {
+    let m = Model.new(20261224u32, 19u32, true, true)
+    assert m.touch
+    let ix = m.today_ix
+    send(mut m, Msg.OpenPuzzle { ix })
+    type_text(mut m, "AB")
+    let g = m.games[ix]
+    send(mut m, Msg.Today { day_key: 20261225u32, hour: 8u32 })
+    assert m.today_key == 20261225u32 && m.hour == 8u32
+    assert m.today_serial == day_serial(20261225u32)
+    assert m.today_ix == puzzle_for_serial(m.today_serial, m.daily_count)
+    assert archive_ix(m, 1i64) == ix
+    assert m.screen == SCREEN_SOLVE && m.selected_ix == ix
+    assert m.games[ix].cursor == g.cursor && m.games[ix].cells[0u64] == 'A'
+}
+
+test "turning on reduced motion settles the confetti" {
+    let m = Model.new(20261224u32, 19u32, false, false)
+    send(mut m, Msg.OpenPuzzle { ix: m.today_ix })
+    send(mut m, Msg.AskReveal { scope: 2u8 })
+    send(mut m, Msg.ConfirmReveal)
+    send(mut m, Msg.ShowSolved { gen: m.solved_hold_gen })
+    assert m.party_ms == 0u32
+    let stale = m.party_gen
+    send(mut m, Msg.SetReduced { on: true })
+    assert m.reduced && m.party_ms == PARTY_MS && m.party_gen != stale
+    send(mut m, Msg.SetReduced { on: false })
+    assert !m.reduced && m.party_ms == PARTY_MS
+}
+
+test "clue navigation and jumps" {
+    let p = demo_puzzle()
+    let g = new_game(p)
+    let s0 = current_slot(p, g)
+    assert s0 == 0i64
+    let s1 = adjacent_slot(p, s0, true)
+    assert s1 == 4u64 // 1 Down
+    jump_to_slot(p, mut g, s1)
+    assert g.dir == DOWN && g.cursor == 0u8
+    type_letter(p, mut g, 'A') // fills 0, moves to 5
+    assert g.cursor == 5u8
+    jump_to_slot(p, mut g, s1) // first empty in 1 Down is now 5
+    assert g.cursor == 5u8
+    let s_last = adjacent_slot(p, 0i64, false)
+    assert s_last == 3u64 // wraps to 8 Across
+}
+
+test "check, reveal, and reset" {
+    let p = demo_puzzle()
+    let g = new_game(p)
+    g.started = true
+    g.cells[0u64] = 'A'
+    g.cells[1u64] = 'Z'
+    g.cells[2u64] = 'C'
+    g.cells[3u64] = 'D'
+    g.cells[4u64] = 'E'
+    let flash: [u8; 225] = [0u8; 225]
+    let (wrong_n, right_n) = check_slot(p, mut g, 0u64, mut flash)
+    assert wrong_n == 1u64 && right_n == 4u64
+    assert g.wrong[1u64] == 1u8 && g.wrong[0u64] == 0u8
+    assert flash[0u64] == 1u8 && flash[1u64] == 0u8
+    // Fixing the letter clears its mark.
+    g.cursor = 1u8
+    g.dir = ACROSS
+    type_letter(p, mut g, 'B')
+    assert g.wrong[1u64] == 0u8
+    // Checking all finds the empty squares as neutral, not wrong.
+    let flash2: [u8; 225] = [0u8; 225]
+    let (w2, r2) = check_all(p, mut g, mut flash2)
+    assert w2 == 0u64 && r2 == 5u64
+    // Revealing a slot fills it and marks it assisted.
+    assert reveal_slot(p, mut g, 1u64) == 5u64 // 6 Across
+    assert g.cells[5u64] == 'F' && g.cells[9u64] == 'J'
+    assert g.revealed[5u64] == 1u8 && g.revealed[9u64] == 1u8
+    // Revealing all solves it.
+    assert reveal_slot(p, mut g, 1u64) == 0u64 // nothing left to supply
+    assert reveal_all(p, mut g) == 10u64
+    assert g.revealed[0u64] == 0u8 // her own letters are not marked as revealed
+    assert is_complete(p, g) && is_correct(p, g)
+    // Reset clears letters, marks, timer, and stats.
+    g.elapsed_ms = 9000u64
+    g.checks = 2u16
+    g.reveals = 1u16
+    reset_game(p, mut g)
+    assert g.cells[0u64] == 0u8 && g.cells[5u64] == 0u8
+    assert g.revealed[0u64] == 0u8 && g.wrong[0u64] == 0u8
+    assert g.elapsed_ms == 0u64 && g.checks == 0u16 && g.reveals == 0u16
+    assert !g.started && !g.solved && !g.assisted
+    assert g.cursor == 0u8 && g.dir == ACROSS
+}
+
+test "model flow: open, reveal, solve, go home" {
+    let m = Model.new(20261224u32, 19u32, true, false)
+    assert m.screen == SCREEN_HOME
+    assert m.today_ix == puzzle_for_serial(day_serial(20261224u32), m.daily_count)
+    let cmds: ui.Cmds<Msg> = ui.Cmds.new<Msg>()
+    cmds = on(mut m, Msg.OpenPuzzle { ix: m.today_ix }, move cmds)
+    assert m.screen == SCREEN_SOLVE && m.overlay == OVERLAY_NONE
+    cmds = on(mut m, Msg.Letter { ch: 'A' }, move cmds)
+    assert m.games[m.today_ix].started
+    cmds = on(mut m, Msg.AskReveal { scope: 2u8 }, move cmds)
+    assert m.overlay == OVERLAY_REVEAL && m.pending_reveal == 2u8
+    cmds = on(mut m, Msg.ConfirmReveal, move cmds)
+    // The finished grid shows first, then the dialog.
+    assert m.overlay == OVERLAY_NONE
+    cmds = on(mut m, Msg.ShowSolved { gen: m.solved_hold_gen }, move cmds)
+    assert m.overlay == OVERLAY_SOLVED
+    assert m.games[m.today_ix].solved && m.games[m.today_ix].assisted
+    assert is_correct(m.puzzles[m.today_ix], m.games[m.today_ix])
+    cmds = on(mut m, Msg.GoHome, move cmds)
+    assert m.screen == SCREEN_HOME && m.overlay == OVERLAY_NONE
+    assert cmds.len() >= 0u64
+}
+
+test "the clock waits behind every dialog and auto-pause never resumes" {
+    let m = Model.new(20261224u32, 19u32, true, false)
+    let ix = m.today_ix
+    let cmds: ui.Cmds<Msg> = ui.Cmds.new<Msg>()
+    cmds = on(mut m, Msg.AutoPause, move cmds)
+    assert m.overlay == OVERLAY_NONE // nothing to pause on the home screen
+    cmds = on(mut m, Msg.OpenPuzzle { ix }, move cmds)
+    cmds = on(mut m, Msg.Letter { ch: 'A' }, move cmds)
+    cmds = on(mut m, Msg.Tick { gen: m.clock_gen }, move cmds)
+    assert m.games[ix].elapsed_ms == 1000u64
+    // The menu stops the clock, but keeps it scheduled.
+    cmds = on(mut m, Msg.OpenMenu, move cmds)
+    let queued = cmds.len()
+    cmds = on(mut m, Msg.Tick { gen: m.clock_gen }, move cmds)
+    assert m.games[ix].elapsed_ms == 1000u64 && cmds.len() == queued + 1u64
+    cmds = on(mut m, Msg.AutoPause, move cmds)
+    assert m.overlay == OVERLAY_MENU
+    cmds = on(mut m, Msg.CloseOverlay, move cmds)
+    cmds = on(mut m, Msg.Tick { gen: m.clock_gen }, move cmds)
+    assert m.games[ix].elapsed_ms == 2000u64
+    cmds = on(mut m, Msg.AutoPause, move cmds)
+    assert m.overlay == OVERLAY_PAUSE
+    cmds = on(mut m, Msg.AutoPause, move cmds)
+    assert m.overlay == OVERLAY_PAUSE
+    // Help over Pause comes back to Pause, so the clock can still be resumed.
+    cmds = on(mut m, Msg.OpenHelp, move cmds)
+    cmds = on(mut m, Msg.CloseOverlay, move cmds)
+    assert m.overlay == OVERLAY_PAUSE
+    cmds = on(mut m, Msg.Pause, move cmds)
+    assert m.overlay == OVERLAY_NONE
+    cmds = on(mut m, Msg.Tick { gen: m.clock_gen }, move cmds)
+    assert m.games[ix].elapsed_ms == 3000u64
+}
+
+test "confetti follows real time and settles behind another dialog" {
+    let m = Model.new(20261224u32, 19u32, false, false)
+    m.now_ns = 5_000_000_000u64
+    let cmds: ui.Cmds<Msg> = ui.Cmds.new<Msg>()
+    cmds = on(mut m, Msg.OpenPuzzle { ix: m.today_ix }, move cmds)
+    cmds = on(mut m, Msg.AskReveal { scope: 2u8 }, move cmds)
+    cmds = on(mut m, Msg.ConfirmReveal, move cmds)
+    assert m.overlay == OVERLAY_NONE && m.party_ms == PARTY_MS
+    cmds = on(mut m, Msg.ShowSolved { gen: m.solved_hold_gen }, move cmds)
+    assert m.overlay == OVERLAY_SOLVED && m.party_ms == 0u32
+    m.now_ns = 5_900_000_000u64
+    cmds = on(mut m, Msg.PartyTick { gen: m.party_gen }, move cmds)
+    assert m.party_ms == 900u32
+    let queued = cmds.len()
+    m.now_ns = 9_000_000_000u64
+    cmds = on(mut m, Msg.PartyTick { gen: m.party_gen }, move cmds)
+    assert m.party_ms == PARTY_MS && cmds.len() == queued
+    // Opening the library mid-fall settles it and drops the tick already queued.
+    m.party_ms = 100u32
+    let stale = m.party_gen
+    cmds = on(mut m, Msg.OpenLibrary, move cmds)
+    assert m.party_ms == PARTY_MS && m.party_gen != stale
+    cmds = on(mut m, Msg.CloseOverlay, move cmds)
+    assert m.overlay == OVERLAY_SOLVED
+}
+
+test "clue sheet opens on the current direction, and the menu can check a word" {
+    let m = Model.new(20261224u32, 19u32, true, false)
+    let ix = m.today_ix
+    let cmds: ui.Cmds<Msg> = ui.Cmds.new<Msg>()
+    cmds = on(mut m, Msg.OpenPuzzle { ix }, move cmds)
+    m.games[ix].dir = DOWN
+    cmds = on(mut m, Msg.OpenClues, move cmds)
+    assert m.overlay == OVERLAY_CLUES && m.clue_tab == 1u8
+    cmds = on(mut m, Msg.CloseOverlay, move cmds)
+    m.games[ix].dir = ACROSS
+    cmds = on(mut m, Msg.OpenClues, move cmds)
+    assert m.clue_tab == 0u8
+    cmds = on(mut m, Msg.CloseOverlay, move cmds)
+    cmds = on(mut m, Msg.OpenMenu, move cmds)
+    cmds = on(mut m, Msg.CheckWord, move cmds)
+    assert m.overlay == OVERLAY_NONE && m.games[ix].checks == 0u16
+    assert m.toast == "Nothing to check yet."
+    cmds = on(mut m, Msg.CheckAll, move cmds)
+    assert m.games[ix].checks == 0u16
+    cmds = on(mut m, Msg.Letter { ch: 'A' }, move cmds)
+    cmds = on(mut m, Msg.OpenMenu, move cmds)
+    cmds = on(mut m, Msg.CheckWord, move cmds)
+    assert m.overlay == OVERLAY_NONE && m.games[ix].checks == 1u16
+    cmds = on(mut m, Msg.OpenMenu, move cmds)
+    cmds = on(mut m, Msg.AskReveal { scope: 1u8 }, move cmds)
+    assert m.overlay == OVERLAY_REVEAL && m.pending_reveal == 1u8
+    assert cmds.len() > 0u64
+}
+
+test "squares describe themselves" {
+    let p = demo_puzzle()
+    let g = new_game(p)
+    assert cell_label(p, g, 0u64) == "Row 1, column 1, blank, 1 Across, 1 Down, selected"
+    g.cells[9u64] = 'Z'
+    g.wrong[9u64] = 1u8
+    assert cell_label(p, g, 9u64) == "Row 2, column 5, letter Z, 6 Across, 5 Down, needs another look"
+    g.wrong[9u64] = 0u8
+    g.revealed[9u64] = 1u8
+    assert cell_label(p, g, 9u64) == "Row 2, column 5, letter Z, 6 Across, 5 Down, revealed"
+}
+
+test "solve layouts fit the screens they are for" {
+    // (width, height, two columns, action row, smallest square)
+    let screens: [(f32, f32, bool, bool, f32); 8] = [
+        (320.0, 568.0, false, false, 18.0), (375.0, 548.0, false, false, 18.0),
+        (375.0, 667.0, false, true, 19.0), (390.0, 664.0, false, true, 19.0), (390.0, 844.0, false, true, 24.0),
+        (844.0, 390.0, true, true, 21.0), (667.0, 375.0, true, true, 19.0), (683.0, 384.0, true, true, 20.0),
+    ]
+    for (w, h, split, actions, cell) in screens {
+        let m = solve_geom(15u8, w, h, true)
+        assert !m.wide && m.split == split && m.actions == actions
+        assert m.cell >= cell && m.scroll_h == 0.0
+        assert m.content_w <= w && m.header_h + 1.0 + m.top + m.grid <= h
+    }
+    // Too short for everything: the page scrolls instead of losing its keyboard.
+    let low = solve_geom(15u8, 568.0, 260.0, true)
+    assert !low.split && low.scroll_h > 260.0 - low.header_h - 1.0
+    // A sideways tablet keeps its letter keys beside the grid, however wide it is.
+    let tablets: [(f32, f32); 3] = [(1024.0, 768.0), (1180.0, 820.0), (1366.0, 1024.0)]
+    for (w, h) in tablets {
+        let tablet = solve_geom(15u8, w, h, true)
+        assert !tablet.wide && tablet.split && tablet.key_h > 0.0
+    }
+    // The laptop grid keeps its size.
+    assert solve_geom(15u8, 1366.0, 768.0, false).cell == 40.0 && solve_geom(15u8, 1280.0, 720.0, false).cell == 37.0
+}
+
+test "no bundled clue is cut off in the clue bar" {
+    let screens: [(f32, f32); 7] = [(1280.0, 720.0), (1440.0, 900.0), (320.0, 568.0), (375.0, 667.0), (390.0, 844.0), (667.0, 375.0), (844.0, 390.0)]
+    for p in puzzles.build_all() {
+        for (w, h) in screens {
+            let m = solve_geom(p.size, w, h, w < 1040.0)
+            let width = clue_text_w(m, if m.wide { m.grid } else if m.split { m.card_w } else { m.content_w })
+            for slot in p.slots {
+                let t = clue_type(m, slot.text, width)
+                assert wrap_lines(nice(slot.text), width, t.size, ui.FACE_MEDIUM, 9u64).len() <= t.max_lines
+            }
+        }
+    }
+}
+
+test "bundled puzzles are complete and varied" {
+    let ps = puzzles.build_all()
+    assert ps.len() >= 1u64
+    for p in ps {
+        assert missing_clues(p) == 0u64
+        assert p.size == 5u8 || p.size == 7u8 || p.size == 9u8 || p.size == 15u8
+        assert p.title.len() > 0u64 && p.note.len() > 0u64
+        assert p.tone <= 4u8 && p.difficulty >= 1u8 && p.difficulty <= 3u8
+        let n = p.size.to_u64()
+        for i in 0..n * n {
+            if p.solution[i] == 0u8 { continue }
+            assert p.across_slot[i] >= 0i16 && p.down_slot[i] >= 0i16
+        }
+        for s in p.slots {
+            assert s.len >= 3u8
+            assert s.text.len() > 0u64
+            assert s.answer.len() == s.len.to_u64()
+        }
+        for i in 0..p.slots.len() {
+            for j in i + 1u64..p.slots.len() {
+                assert p.slots[i].answer != p.slots[j].answer
+            }
+        }
+    }
+    // N consecutive days should show every daily puzzle once.
+    let large: u64 = 0u64
+    for i in 0..ps.len() { if ps[i].kind == "Large" { large += 1u64 } }
+    let daily = if large > 0u64 { large } else { ps.len() }
+    let seen: Vec<u64> = []
+    for d in 0..daily {
+        let ix = puzzle_for_serial(20811i64 + d.to_i64(), daily)
+        if !seen.contains(ix) { seen.push(ix) }
+    }
+    assert seen.len() == daily
+}
+
+test "save format round-trips and rejects corruption" {
+    let h = preview.open_surface(800.0, 600.0, true, 20261224u32, 19u32, false)
+    assert h != 0u64
+    let buf: [u8; 16384] = [0u8; 16384]
+    let n = preview.save_state(h, mut buf)
+    assert n > 9u32
+    assert n.to_u64() == 9u64 + puzzles.build_all().len() * 690u64 + 427u64
+    assert buf[0u64] == 68u8 && buf[1u64] == 82u8 && buf[2u64] == 76u8 && buf[3u64] == 89u8
+    assert buf[4u64] == 4u8 && buf[5u64] == puzzles.build_all().len().to_u8()
+    let copy: [u8; 16384] = [0u8; 16384]
+    for i in 0..n.to_u64() { copy[i] = buf[i] }
+    assert preview.load_state(h, copy[0..n.to_u64()])
+    copy[0u64] = 0u8
+    assert !preview.load_state(h, copy[0..n.to_u64()])
+    assert !preview.load_state(h, buf[0..8u64])
+    assert preview.close_surface(h)
+}
+
+test "a damaged game starts over without taking the others with it" {
+    let h = preview.open_surface(800.0, 600.0, true, 20261224u32, 19u32, true)
+    let buf: [u8; 16384] = [0u8; 16384]
+    let n = preview.save_state(h, mut buf).to_u64()
+    let game: u64 = 690u64
+    let start = first_white(puzzles.build_all()[0u64]).to_u64()
+    // Six started games, each with one letter. All but the first are damaged in a different place.
+    for i in 0..6u64 {
+        buf[9u64 + i * game] = 1u8
+        buf[9u64 + i * game + 15u64 + first_white(puzzles.build_all()[i]).to_u64()] = 'Q'
+    }
+    buf[9u64 + 1u64 * game + 13u64] = 255u8 // cursor off the grid
+    buf[9u64 + 2u64 * game + 14u64] = 5u8 // no such direction
+    buf[9u64 + 3u64 * game + 15u64] = 'q' // not a capital letter
+    buf[9u64 + 4u64 * game + 240u64] = 2u8 // revealed mark
+    buf[9u64 + 5u64 * game + 465u64] = 9u8 // wrong mark
+    // The first game only claims too much time, and a solve it does not have.
+    buf[9u64] = 3u8
+    for i in 0..8u64 { buf[10u64 + i] = 255u8 }
+    assert preview.load_state(h, buf[0..n])
+    let out: [u8; 16384] = [0u8; 16384]
+    assert preview.save_state(h, mut out).to_u64() == n
+    assert out[9u64] == 1u8 && out[9u64 + 15u64 + start] == 'Q'
+    assert out[16u64] == 0u8 && out[17u64] == 0u8 // clamped to days, not centuries
+    for i in 1..6u64 {
+        let b = 9u64 + i * game
+        assert out[b] == 0u8 && out[b + 14u64] <= 1u8
+        for c in 0..675u64 { assert out[b + 15u64 + c] == 0u8 }
+    }
+    assert preview.close_surface(h)
+}
+
+test "date and motion exports reach the model" {
+    let h = preview.open_surface(800.0, 600.0, true, 20261224u32, 19u32, true)
+    assert preview.set_today(h, 20261225u32, 8u32)
+    assert preview.set_reduced(h, false) && preview.set_reduced(h, true)
+    assert preview.close_surface(h)
+}
+
+test "wrapping keeps lines within width and respects the line cap" {
+    let lines = wrap_lines("A little puzzle page, just for you. Start with today's crossword, or pick a favorite from the shelf.", 354.0, 14.5, ui.FACE_REGULAR, 6u64)
+    assert lines.len() >= 2u64 && lines.len() <= 6u64
+    for l in lines { assert l.len() > 0u64 }
+    let short = wrap_lines("Short and sweet.", 354.0, 14.5, ui.FACE_REGULAR, 2u64)
+    assert short.len() == 1u64 && short[0u64] == "Short and sweet."
+    let capped = wrap_lines("one two three four five six seven eight nine ten eleven twelve", 40.0, 14.0, ui.FACE_REGULAR, 2u64)
+    assert capped.len() == 2u64
+}
+
+// ---------------------------------------------------------------------------
+// Sudoku.
+// ---------------------------------------------------------------------------
+
+/// A model with today's sudoku open.
+fn sudoku_model() -> Model {
+    let m = Model.new(20261224u32, 19u32, true, false)
+    send(mut m, Msg.OpenSudoku)
+    m
+}
+
+/// The first square that is not a given, from `from` on.
+fn open_square(p: SudokuPuzzle, from: u64) -> u8 {
+    for i in from..81u64 { if p.givens[i] == 0u8 { return i.to_u8() } }
+    255u8
+}
+
+fn other_digit(d: u8) -> u8 { d % 9u8 + 1u8 }
+
+/// Fills every square but the last open one, straight into the game, and selects that one.
+fn all_but_one(mut m: Model) -> u8 {
+    let last: u8 = 0u8
+    for i in 0..81u64 {
+        if m.sudoku_puzzle.givens[i] == 0u8 { last = i.to_u8() }
+        m.sudoku.cells[i] = m.sudoku_puzzle.solution[i]
+    }
+    m.sudoku.cells[last.to_u64()] = 0u8
+    send(mut m, Msg.SudokuCell { ix: last })
+    last
+}
+
+test "every bundled sudoku is a legal grid whose givens match its solution" {
+    for ix in 0..sudokus.COUNT {
+        let p = build_sudoku(ix)
+        let g = new_sudoku_game(p)
+        assert p.ix == ix && p.grade <= 1u8
+        let full = g
+        full.cells = p.solution
+        let givens: u64 = 0u64
+        for i in 0..81u64 {
+            assert p.solution[i] >= 1u8 && p.solution[i] <= 9u8
+            assert g.cells[i] == (if p.givens[i] == 1u8 { p.solution[i] } else { 0u8 })
+            givens += p.givens[i].to_u64()
+        }
+        for i in 0..81u64 { assert !sudoku_conflict(p, full, i) }
+        assert givens >= 17u64 && givens < 81u64 && sudoku_filled(g) == givens
+        assert sudoku_complete(p, full) && !sudoku_complete(p, g)
+        assert g.cursor == open_square(p, 0u64)
+    }
+}
+
+test "each day has its own sudoku, before 1970 too" {
+    assert sudoku_ix_for_serial(0i64) == 0u64 && sudoku_ix_for_serial(365i64) == 365u64
+    assert sudoku_ix_for_serial(366i64) == 0u64
+    assert sudoku_ix_for_serial(-1i64) == 365u64 && sudoku_ix_for_serial(-366i64) == 0u64
+    assert build_sudoku(366u64).ix == 0u64
+}
+
+test "sudoku conflicts, counts, and movement" {
+    let p = build_sudoku(0u64)
+    let g = SudokuGame {}
+    g.cells[0u64] = 5u8
+    assert !sudoku_conflict(p, g, 0u64) && !sudoku_conflict(p, g, 1u64) && !sudoku_conflict(p, g, 81u64)
+    for (at, clash) in [(8u64, true), (72u64, true), (10u64, true), (12u64, false), (30u64, false)] {
+        let t = g
+        t.cells[at] = 5u8
+        assert sudoku_conflict(p, t, 0u64) == clash && sudoku_conflict(p, t, at) == clash
+    }
+    let full = g
+    full.cells = p.solution
+    for i in 0..9u64 { assert sudoku_digit_left(p, full, i.to_u8() + 1u8) == 0u64 }
+    let d = p.solution[0u64]
+    full.cells[0u64] = other_digit(d)
+    // One digit too few, and one too many.
+    assert sudoku_digit_left(p, full, d) == 1u64 && sudoku_digit_left(p, full, other_digit(d)) == 0u64
+    // A wrong entry counts just like a right one.
+    let fresh = new_sudoku_game(p)
+    let at = fresh.cursor.to_u64()
+    let wrong = other_digit(p.solution[at])
+    let left = sudoku_digit_left(p, fresh, wrong)
+    fresh.cells[at] = wrong
+    assert left > 0u64 && sudoku_digit_left(p, fresh, wrong) == left - 1u64
+    g.cursor = 0u8
+    sudoku_move(mut g, -1i64, 0i64)
+    sudoku_move(mut g, 0i64, -1i64)
+    assert g.cursor == 0u8
+    sudoku_move(mut g, 1i64, 0i64)
+    sudoku_move(mut g, 0i64, 1i64)
+    assert g.cursor == 10u8
+    g.cursor = 80u8
+    sudoku_move(mut g, 1i64, 0i64)
+    sudoku_move(mut g, 0i64, 1i64)
+    assert g.cursor == 80u8
+}
+
+test "sudoku digits and notes share a square, and givens never change" {
+    let m = sudoku_model()
+    assert m.screen == SCREEN_SUDOKU && !m.sudoku.started
+    let ix = m.sudoku.cursor.to_u64()
+    send(mut m, Msg.SudokuNotes)
+    send(mut m, Msg.SudokuDigit { d: 1u8 })
+    send(mut m, Msg.SudokuDigit { d: 9u8 })
+    assert m.sudoku.started && m.sudoku.notes[ix] == 257u16 && m.sudoku.cells[ix] == 0u8
+    assert sudoku_notes_has(m.sudoku, ix, 9u8) && !sudoku_notes_has(m.sudoku, ix, 2u8) && !sudoku_notes_has(m.sudoku, ix, 0u8)
+    send(mut m, Msg.SudokuDigit { d: 1u8 })
+    assert m.sudoku.notes[ix] == 256u16
+    send(mut m, Msg.SudokuNotes)
+    for d in [0u8, 10u8, 255u8] { send(mut m, Msg.SudokuDigit { d }) }
+    assert m.sudoku.cells[ix] == 0u8
+    send(mut m, Msg.SudokuDigit { d: 4u8 })
+    assert m.sudoku.cells[ix] == 4u8 && m.sudoku.notes[ix] == 256u16
+    // A note cannot go in over a digit.
+    send(mut m, Msg.SudokuNotes)
+    send(mut m, Msg.SudokuDigit { d: 2u8 })
+    assert m.sudoku.cells[ix] == 4u8 && m.sudoku.notes[ix] == 256u16
+    send(mut m, Msg.SudokuErase)
+    assert m.sudoku.cells[ix] == 0u8 && m.sudoku.notes[ix] == 256u16
+    send(mut m, Msg.SudokuErase)
+    assert m.sudoku.notes[ix] == 0u16
+    send(mut m, Msg.SudokuNotes)
+    let given: u64 = 0u64
+    for i in 0..81u64 { if m.sudoku_puzzle.givens[i] == 1u8 { given = i } }
+    send(mut m, Msg.SudokuCell { ix: given.to_u8() })
+    send(mut m, Msg.SudokuDigit { d: other_digit(m.sudoku_puzzle.solution[given]) })
+    send(mut m, Msg.SudokuErase)
+    assert m.sudoku.cells[given] == m.sudoku_puzzle.solution[given]
+    send(mut m, Msg.SudokuCell { ix: 81u8 })
+    assert m.sudoku.cursor.to_u64() == given
+}
+
+test "sudoku check marks mistakes until they are edited" {
+    let m = sudoku_model()
+    send(mut m, Msg.SudokuCheck)
+    assert m.toast == "Nothing to check yet." && m.sudoku.checks == 0u16
+    let a = open_square(m.sudoku_puzzle, 0u64)
+    let b = open_square(m.sudoku_puzzle, a.to_u64() + 1u64)
+    let right = m.sudoku_puzzle.solution[a.to_u64()]
+    send(mut m, Msg.SudokuDigit { d: right })
+    send(mut m, Msg.SudokuCheck)
+    assert m.toast == "No mistakes so far." && m.sudoku.checks == 1u16
+    send(mut m, Msg.SudokuDigit { d: other_digit(right) })
+    assert m.toast == "" // out of date
+    send(mut m, Msg.OpenMenu)
+    send(mut m, Msg.SudokuCheck)
+    assert m.overlay == OVERLAY_NONE && m.toast == "One square needs another look."
+    send(mut m, Msg.SudokuCell { ix: b })
+    send(mut m, Msg.SudokuDigit { d: other_digit(m.sudoku_puzzle.solution[b.to_u64()]) })
+    assert m.sudoku.wrong[a.to_u64()] == 1u8 && m.sudoku.wrong[b.to_u64()] == 0u8
+    send(mut m, Msg.SudokuCheck)
+    assert m.toast == "2 squares need another look." && m.sudoku.checks == 3u16
+    send(mut m, Msg.SudokuErase)
+    assert m.sudoku.wrong[b.to_u64()] == 0u8 && m.sudoku.wrong[a.to_u64()] == 1u8
+}
+
+test "revealing a sudoku square asks first, and only real help counts" {
+    let m = sudoku_model()
+    let ix = m.sudoku.cursor.to_u64()
+    send(mut m, Msg.AskReveal { scope: 2u8 })
+    assert m.overlay == OVERLAY_NONE
+    send(mut m, Msg.AskReveal { scope: 1u8 })
+    assert m.overlay == OVERLAY_REVEAL
+    send(mut m, Msg.CloseOverlay)
+    assert m.overlay == OVERLAY_NONE && m.pending_reveal == 0u8 && m.sudoku.cells[ix] == 0u8
+    send(mut m, Msg.OpenMenu)
+    send(mut m, Msg.AskReveal { scope: 1u8 })
+    send(mut m, Msg.ConfirmReveal)
+    assert m.overlay == OVERLAY_NONE && m.sudoku.cells[ix] == m.sudoku_puzzle.solution[ix]
+    assert m.sudoku.revealed[ix] == 1u8 && m.sudoku.reveals == 1u16 && m.sudoku.assisted && m.sudoku.started
+    // The answer stays where it is, and asking again is free.
+    send(mut m, Msg.SudokuDigit { d: other_digit(m.sudoku_puzzle.solution[ix]) })
+    send(mut m, Msg.SudokuErase)
+    assert m.sudoku.cells[ix] == m.sudoku_puzzle.solution[ix]
+    send(mut m, Msg.SudokuReveal)
+    assert m.toast == "That one's already right." && m.sudoku.reveals == 1u16
+}
+
+test "crossword keys and sudoku keys keep to their own games" {
+    let m = sudoku_model()
+    let ix = m.selected_ix
+    let before = m.games[ix]
+    for msg in [Msg.Letter { ch: 'A' }, Msg.Backspace, Msg.Delete, Msg.NextClue, Msg.PrevClue, Msg.ToggleDir, Msg.CheckWord, Msg.CheckAll, Msg.OpenClues, Msg.OpenLibrary, Msg.Cell { ix: 9u8 }, Msg.Clue { ix: 3u16 }, Msg.ClueTab { tab: 1u8 }] {
+        send(mut m, msg)
+        assert m.overlay == OVERLAY_NONE && m.clue_tab == 0u8 && m.toast == ""
+    }
+    send(mut m, Msg.SudokuCell { ix: 40u8 })
+    send(mut m, Msg.Right)
+    send(mut m, Msg.Down)
+    assert m.sudoku.cursor == 50u8
+    assert m.games[ix].cursor == before.cursor && m.games[ix].dir == before.dir
+    assert !any_letters(m.games[ix]) && !m.games[ix].started
+    // And the other way round.
+    for screen in 0..2u64 {
+        send(mut m, if screen == 0u64 { Msg.GoHome } else { Msg.OpenPuzzle { ix } })
+        for msg in [Msg.SudokuCell { ix: 0u8 }, Msg.SudokuDigit { d: 5u8 }, Msg.SudokuErase, Msg.SudokuNotes, Msg.SudokuCheck, Msg.SudokuReveal, Msg.Left] { send(mut m, msg) }
+        assert m.sudoku.cursor == 50u8 && !m.sudoku.started && !m.sudoku_notes && m.sudoku.reveals == 0u16 && m.toast == ""
+    }
+}
+
+test "the sudoku clock runs, pauses, and picks up where it left off" {
+    let m = sudoku_model()
+    send(mut m, Msg.Tick { gen: m.clock_gen })
+    assert m.sudoku.elapsed_ms == 0u64 // not started
+    send(mut m, Msg.SudokuDigit { d: 1u8 })
+    send(mut m, Msg.Tick { gen: m.clock_gen })
+    assert m.sudoku.elapsed_ms == 1000u64 && m.games[m.selected_ix].elapsed_ms == 0u64
+    send(mut m, Msg.OpenMenu)
+    send(mut m, Msg.Tick { gen: m.clock_gen })
+    send(mut m, Msg.CloseOverlay)
+    assert m.sudoku.elapsed_ms == 1000u64
+    for way in 0..3u64 {
+        let stale = m.clock_gen
+        send(mut m, if way == 0u64 { Msg.AutoPause } else { Msg.Pause })
+        assert m.overlay == OVERLAY_PAUSE
+        let cells = m.sudoku.cells
+        send(mut m, Msg.SudokuDigit { d: 2u8 })
+        send(mut m, Msg.Tick { gen: stale })
+        send(mut m, if way == 0u64 { Msg.Resume } else if way == 1u64 { Msg.Pause } else { Msg.CloseOverlay })
+        assert m.overlay == OVERLAY_NONE && m.sudoku.cells == cells
+        send(mut m, Msg.Tick { gen: stale })
+        assert m.sudoku.elapsed_ms == (way + 1u64) * 1000u64
+        send(mut m, Msg.Tick { gen: m.clock_gen })
+        assert m.sudoku.elapsed_ms == (way + 2u64) * 1000u64
+    }
+    // Leaving drops the old tick, and coming back starts just one new one.
+    let stale = m.clock_gen
+    send(mut m, Msg.GoHome)
+    send(mut m, Msg.OpenSudoku)
+    send(mut m, Msg.Tick { gen: stale })
+    assert m.sudoku.elapsed_ms == 4000u64 && m.sudoku.started
+    send(mut m, Msg.Tick { gen: m.clock_gen })
+    assert m.sudoku.elapsed_ms == 5000u64
+}
+
+test "the finished sudoku holds, opens its dialog, and can be looked at" {
+    let m = sudoku_model()
+    let last = all_but_one(mut m)
+    let right = m.sudoku_puzzle.solution[last.to_u64()]
+    send(mut m, Msg.SudokuDigit { d: other_digit(right) })
+    assert !m.sudoku.solved && m.toast == "So close. Something needs another look."
+    send(mut m, Msg.SudokuDigit { d: right })
+    assert m.sudoku.solved && !m.sudoku.assisted && m.overlay == OVERLAY_NONE && m.pending_solved && m.toast == ""
+    let gen = m.solved_hold_gen
+    // A dialog opened during the hold only delays it.
+    send(mut m, Msg.OpenHelp)
+    send(mut m, Msg.ShowSolved { gen })
+    assert m.overlay == OVERLAY_HELP
+    send(mut m, Msg.CloseOverlay)
+    assert m.overlay == OVERLAY_SOLVED && !m.pending_solved
+    send(mut m, Msg.ViewSolved)
+    assert m.overlay == OVERLAY_NONE && m.screen == SCREEN_SUDOKU
+    let done = m.sudoku
+    for msg in [Msg.SudokuDigit { d: 1u8 }, Msg.SudokuErase, Msg.SudokuNotes, Msg.SudokuCheck, Msg.SudokuReveal, Msg.AskReveal { scope: 1u8 }, Msg.Pause, Msg.Tick { gen: m.clock_gen }] { send(mut m, msg) }
+    assert m.sudoku.cells == done.cells && m.sudoku.elapsed_ms == done.elapsed_ms && m.sudoku.checks == done.checks
+    assert m.overlay == OVERLAY_NONE && !m.sudoku_notes
+    // Leaving during the hold drops the dialog.
+    send(mut m, Msg.GoHome)
+    send(mut m, Msg.ShowSolved { gen })
+    send(mut m, Msg.OpenSudoku)
+    assert m.overlay == OVERLAY_NONE && m.sudoku.solved
+}
+
+test "revealing the last sudoku square finishes it with help" {
+    let m = sudoku_model()
+    all_but_one(mut m)
+    send(mut m, Msg.AskReveal { scope: 1u8 })
+    send(mut m, Msg.ConfirmReveal)
+    assert m.sudoku.solved && m.sudoku.assisted && m.pending_solved && m.overlay == OVERLAY_NONE
+    send(mut m, Msg.ShowSolved { gen: m.solved_hold_gen })
+    assert m.overlay == OVERLAY_SOLVED
+    send(mut m, Msg.CloseOverlay)
+    assert m.screen == SCREEN_HOME && m.overlay == OVERLAY_NONE
+}
+
+test "clearing and replaying a sudoku ask first and leave the crossword alone" {
+    let m = Model.new(20261224u32, 19u32, true, false)
+    let ix = m.today_ix
+    send(mut m, Msg.OpenPuzzle { ix })
+    type_text(mut m, "A")
+    send(mut m, Msg.OpenSudoku)
+    let first = new_sudoku_game(m.sudoku_puzzle)
+    send(mut m, Msg.AskReplay) // not solved yet
+    assert m.overlay == OVERLAY_NONE
+    send(mut m, Msg.SudokuDigit { d: 3u8 })
+    send(mut m, Msg.OpenMenu)
+    send(mut m, Msg.AskClear)
+    assert m.overlay == OVERLAY_CLEAR
+    send(mut m, Msg.CloseOverlay)
+    assert m.sudoku.started
+    send(mut m, Msg.AskClear)
+    send(mut m, Msg.ConfirmClear)
+    assert m.overlay == OVERLAY_NONE && m.screen == SCREEN_SUDOKU && m.toast == "Fresh sudoku. Take two."
+    assert !m.sudoku.started && m.sudoku.cells == first.cells && m.sudoku.cursor == first.cursor
+    all_but_one(mut m)
+    send(mut m, Msg.SudokuReveal)
+    send(mut m, Msg.ShowSolved { gen: m.solved_hold_gen })
+    send(mut m, Msg.AskReplay)
+    assert m.overlay == OVERLAY_REPLAY
+    send(mut m, Msg.CloseOverlay)
+    assert m.overlay == OVERLAY_SOLVED
+    send(mut m, Msg.ViewSolved)
+    send(mut m, Msg.OpenMenu)
+    send(mut m, Msg.AskReplay)
+    send(mut m, Msg.ConfirmReplay)
+    assert m.screen == SCREEN_SUDOKU && m.overlay == OVERLAY_NONE && !m.pending_solved
+    assert !m.sudoku.solved && !m.sudoku.assisted && m.sudoku.reveals == 0u16 && m.sudoku.cells == first.cells
+    assert m.games[ix].started && any_letters(m.games[ix])
+}
+
+test "a new day brings a new sudoku, but not while one is open" {
+    let m = sudoku_model()
+    send(mut m, Msg.SudokuDigit { d: 1u8 })
+    let old = m.sudoku_serial
+    send(mut m, Msg.Today { day_key: 20261224u32, hour: 20u32 })
+    send(mut m, Msg.GoHome)
+    send(mut m, Msg.OpenSudoku)
+    assert m.sudoku.started && m.sudoku_serial == old // the same day keeps its progress
+    send(mut m, Msg.Today { day_key: 20261225u32, hour: 0u32 })
+    assert m.sudoku.started && m.sudoku_serial == old
+    send(mut m, Msg.GoHome)
+    assert !m.sudoku.started && m.sudoku_serial == old + 1i64
+    assert m.sudoku_puzzle.ix == sudoku_ix_for_serial(old + 1i64)
+    send(mut m, Msg.Today { day_key: 20261226u32, hour: 0u32 })
+    assert m.sudoku_serial == old + 2i64
+}
+
+/// Where the sudoku block starts in a save.
+fn sudoku_save_at() -> u64 { 9u64 + puzzles.build_all().len() * 690u64 }
+
+/// Edits a fresh save so today's sudoku is open, with a wrong digit over a note in its first open square.
+fn mark_sudoku_save(mut buf: [u8; 16384]) {
+    let b = sudoku_save_at()
+    let p = build_sudoku(sudoku_ix_for_serial(day_serial(20261224u32)))
+    let ix = open_square(p, 0u64).to_u64()
+    buf[6u64] = 2u8
+    buf[b] = 1u8
+    buf[b + 1u64] = 232u8 // 1000 ms
+    buf[b + 2u64] = 3u8
+    buf[b + 9u64] = 4u8
+    buf[b + 13u64] = 80u8
+    buf[b + 22u64 + ix] = other_digit(p.solution[ix])
+    buf[b + 103u64 + ix * 2u64 + 1u64] = 1u8 // a pencilled 9
+    buf[b + 346u64 + ix] = 1u8
+}
+
+test "a sudoku save round-trips" {
+    let h = preview.open_surface(800.0, 600.0, true, 20261224u32, 19u32, false)
+    let buf: [u8; 16384] = [0u8; 16384]
+    let n = preview.save_state(h, mut buf).to_u64()
+    mark_sudoku_save(mut buf)
+    assert n == sudoku_save_at() + 427u64
+    assert preview.load_state(h, buf[0..n])
+    let out: [u8; 16384] = [0u8; 16384]
+    assert preview.save_state(h, mut out).to_u64() == n
+    for i in 0..n { assert out[i] == buf[i] }
+    // Another day keeps the crosswords, drops the sudoku, and opens on the home screen.
+    let later = preview.open_surface(800.0, 600.0, true, 20261225u32, 8u32, false)
+    assert preview.load_state(later, buf[0..n])
+    assert preview.save_state(later, mut out).to_u64() == n
+    let b = sudoku_save_at()
+    assert out[6u64] == 0u8 && out[b] == 0u8 && out[b + 1u64] == 0u8
+    assert out[b + 14u64] == buf[b + 14u64] + 1u8
+    assert preview.close_surface(later) && preview.close_surface(h)
+}
+
+test "a version 3 save keeps its crosswords and gets a fresh sudoku" {
+    let h = preview.open_surface(800.0, 600.0, true, 20261224u32, 19u32, false)
+    let buf: [u8; 16384] = [0u8; 16384]
+    let n = preview.save_state(h, mut buf).to_u64()
+    let b = sudoku_save_at()
+    let fresh = buf
+    buf[4u64] = 3u8
+    buf[6u64] = 1u8
+    let cell = first_white(puzzles.build_all()[0u64]).to_u64()
+    buf[9u64] = 1u8
+    buf[9u64 + 15u64 + cell] = 'Q'
+    buf[7u64] = 0u8
+    assert preview.load_state(h, buf[0..b])
+    let out: [u8; 16384] = [0u8; 16384]
+    assert preview.save_state(h, mut out).to_u64() == n
+    assert out[4u64] == 4u8 && out[6u64] == 1u8 && out[9u64 + 15u64 + cell] == 'Q'
+    for i in b..n { assert out[i] == fresh[i] }
+    buf[4u64] = 2u8
+    assert !preview.load_state(h, buf[0..b])
+    buf[4u64] = 5u8
+    assert !preview.load_state(h, buf[0..n])
+    assert preview.close_surface(h)
+}
+
+test "a damaged sudoku starts over without taking the crosswords with it" {
+    let h = preview.open_surface(800.0, 600.0, true, 20261224u32, 19u32, false)
+    let fresh: [u8; 16384] = [0u8; 16384]
+    let n = preview.save_state(h, mut fresh).to_u64()
+    let good = fresh
+    mark_sudoku_save(mut good)
+    let letter = 9u64 + 15u64 + first_white(puzzles.build_all()[0u64]).to_u64()
+    good[letter] = 'Q'
+    let b = sudoku_save_at()
+    let p = build_sudoku(sudoku_ix_for_serial(day_serial(20261224u32)))
+    let ix = open_square(p, 0u64).to_u64()
+    let given: u64 = 0u64
+    for i in 0..81u64 { if p.givens[i] == 1u8 { given = i } }
+    // (where, what): cursor, digit, notes, revealed, wrong, a changed given, a wrong revealed digit.
+    let damage: [(u64, u8); 7] = [
+        (13u64, 81u8), (22u64 + ix, 10u8), (103u64 + ix * 2u64 + 1u64, 2u8), (265u64 + ix, 2u8),
+        (346u64 + ix, 2u8), (22u64 + given, 0u8), (265u64 + ix, 1u8),
+    ]
+    let out: [u8; 16384] = [0u8; 16384]
+    for (at, byte) in damage {
+        let bad = good
+        bad[b + at] = byte
+        assert preview.load_state(h, bad[0..n])
+        assert preview.save_state(h, mut out).to_u64() == n
+        assert out[letter] == 'Q'
+        for i in b..n { assert out[i] == fresh[i] }
+    }
+    // Cut short: the crosswords still load, and it opens on the home screen.
+    assert preview.load_state(h, good[0..n - 1u64])
+    assert preview.save_state(h, mut out).to_u64() == n
+    assert out[letter] == 'Q' && out[6u64] == 0u8
+    for i in b..n { assert out[i] == fresh[i] }
+    // Numbers are limited, and a solve it does not have is dropped.
+    let big = good
+    big[b] = 3u8
+    for i in 1..13u64 { big[b + i] = 255u8 }
+    assert preview.load_state(h, big[0..n])
+    assert preview.save_state(h, mut out).to_u64() == n
+    assert out[b] == 1u8 && out[6u64] == 2u8 && out[b + 8u64] == 0u8
+    assert out[b + 9u64] == 15u8 && out[b + 10u64] == 39u8 && out[b + 11u64] == 15u8 && out[b + 12u64] == 39u8
+    assert preview.close_surface(h)
+}

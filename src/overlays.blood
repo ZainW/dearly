@@ -1,0 +1,568 @@
+/// Dearly's overlays: help, library, pause, confirms, menu, clues, completion, and toasts.
+/// Every panel knows its own height up front, so it centres exactly and scrolls when it must.
+namespace dearly
+
+const PANEL_LINE: f32 = 2.0
+
+/// The open containers of one dialog, closed together by `modal_close`.
+struct Dialog {
+    root: ui.Group,
+    place: ui.Group,
+    across: ui.Group,
+    panel: ui.Group,
+}
+
+fn scrim(mut v: ui.View<Msg>, key: str, dismiss: bool) -> ui.Group {
+    let root = v.open_stack(key, ui.Box { w: .Fill, h: .Fill, style: v.style(ui.Style { overlay: true, blocks_input: true, bg: .Some(col(INK, 0.46)) }) })
+    v.rect("backdrop", ui.Box { w: .Fill, h: .Fill, style: v.style(ui.Style { bg: .Some(col(PAPER, 0.0)), pad: ui.Insets.zero() }) })
+    if dismiss { v.on_click(Msg.CloseOverlay) }
+    v.decorative()
+    root
+}
+
+/// Centres a `pw` x `ph` panel over an open scrim. What is drawn next lands inside it.
+fn panel_open(mut v: ui.View<Msg>, move root: ui.Group, vw: f32, vh: f32, pw: f32, ph: f32, pad: f32) -> Dialog {
+    let place = v.open_col("place", ui.Box { w: .Fill, h: .Fill, gap: 0.0 })
+    v.spacer("top", .Fill, .Fixed { pt: std.num.max<f32>(((vh - ph) * 0.46).floor(), 8.0) })
+    let across = v.open_row("across", ui.Box { w: .Fill, h: .Fixed { pt: ph }, gap: 0.0 })
+    v.spacer("left", .Fixed { pt: ((vw - pw) * 0.5).floor() }, .Fixed { pt: 1.0 })
+    let st = v.style(ui.Style {
+        overlay: true, blocks_input: true, bg: .Some(solid(CARD)), border_w: 1.0, border: .Some(solid(LINE)),
+        radius: 22.0, pad: ui.Insets.all(pad), shadow_blur: 40.0, shadow_dy: 16.0, shadow_alpha: 0.22,
+    })
+    let panel = v.open_col("panel", ui.Box { w: .Fixed { pt: pw }, h: .Fixed { pt: ph }, style: st, gap: 0.0 })
+    v.describe_dialog()
+    // A modal shuts off the page's own bindings, so a dialog needs its copy of the ones that still apply.
+    v.key(ui.KeyIn.Escape, ui.Mods {}, Msg.CloseOverlay)
+    v.key(ui.KeyIn.Hotkey { id: 98u32 }, ui.Mods {}, Msg.Resized)
+    Dialog { root: move root, place: move place, across: move across, panel: move panel }
+}
+
+/// A dimmed page with one centred panel. `dismiss` lets a click outside close it.
+fn modal_open(mut v: ui.View<Msg>, key: str, vw: f32, vh: f32, pw: f32, ph: f32, pad: f32, dismiss: bool) -> Dialog {
+    let root = scrim(mut v, key, dismiss)
+    panel_open(mut v, move root, vw, vh, pw, ph, pad)
+}
+
+fn modal_close(mut v: ui.View<Msg>, move d: Dialog) {
+    let Dialog { root, place, across, panel } = move d
+    v.end(move panel)
+    v.end(move across)
+    v.end(move place)
+    v.end(move root)
+}
+
+fn gap(mut v: ui.View<Msg>, key: str, h: f32) { v.spacer(key, .Fill, .Fixed { pt: h }) }
+
+/// Close button height: a thumb needs more than a cursor does.
+fn close_h(s: Model, w: f32) -> f32 { if w < 1040.0 || s.touch { 44.0 } else { 40.0 } }
+
+/// Panel title with a Close button on the same line.
+fn title_row(mut v: ui.View<Msg>, title: str, size: f32, h: f32) {
+    v.row("title-row", ui.Box { w: .Fill, h: .Fixed { pt: h }, align: .Center, justify: .SpaceBetween }, |mut v| {
+        line(mut v, "title", title, size, FACE_SERIF, INK, 40.0)
+        button_ghost(mut v, "close", "Close", Msg.CloseOverlay, false, h)
+    })
+}
+
+/// A small keyboard key.
+fn keycap(mut v: ui.View<Msg>, key: str, label: str) {
+    let w = std.num.max<f32>((text_w(label, 11.5, ui.FACE_SEMIBOLD) + 14.0).ceil(), 30.0)
+    let st = v.style(ui.Style { bg: .Some(solid(PAPER)), border_w: 1.0, border: .Some(solid(LINE)), radius: 6.0 })
+    v.col(key, ui.Box { w: .Fixed { pt: w }, h: .Fixed { pt: 24.0 }, justify: .Center, style: st }, |mut v| {
+        line_center(mut v, "k", label, 11.5, ui.FACE_SEMIBOLD, INK_SOFT, 20.0)
+    })
+}
+
+// ---------------------------------------------------------------------------
+// Toast
+// ---------------------------------------------------------------------------
+
+pub fn draw_toast(s: Model, mut v: ui.View<Msg>, w: f32, h: f32) {
+    if s.toast.len() == 0u64 { return }
+    let tw = (text_w(nice(s.toast), 14.0, ui.FACE_MEDIUM) + 36.0).ceil()
+    if s.screen == SCREEN_SUDOKU {
+        // In the header at every size: over the card it would cover the pad.
+        let header_h = sudoku_geom(w, h, s.touch).header_h
+        toast_pill(s, mut v, tw, (w - tw) * 0.5, std.num.min<f32>((header_h - 40.0) * 0.5, 6.0))
+        return
+    }
+    if s.screen != SCREEN_SOLVE { return }
+    let m = solve_geom(selected_puzzle(s).size, w, h, s.touch)
+    // Never over the grid: on a laptop it rests on the clue card, on a phone it covers the header.
+    let x = if m.wide { m.left + m.grid + 28.0 + (m.card_w - tw) * 0.5 } else { (w - tw) * 0.5 }
+    let y = if m.wide { std.num.min<f32>(m.header_h + 1.0 + m.top + m.clue_h + m.gap + m.grid, h) - 40.0 - 16.0 } else { std.num.min<f32>((m.header_h - 40.0) * 0.5, 6.0) }
+    toast_pill(s, mut v, tw, x, y)
+}
+
+fn toast_pill(s: Model, mut v: ui.View<Msg>, tw: f32, x: f32, y: f32) {
+    let bg = if s.toast_kind == TOAST_GOOD { MINT_INK } else if s.toast_kind == TOAST_WARN { TOMATO_DEEP } else { INK }
+    v.stack("toast-layer", ui.Box { w: .Fill, h: .Fill, style: v.style(ui.Style { overlay: true, blocks_input: false, bg: .Some(col(PAPER, 0.0)) }) }, |mut v| {
+        v.col("y", ui.Box { w: .Fill, h: .Fill, gap: 0.0 }, |mut v| {
+            gap(mut v, "top", y.floor())
+            v.row("x", ui.Box { w: .Fill, h: .Fixed { pt: 40.0 }, gap: 0.0 }, |mut v| {
+                v.spacer("left", .Fixed { pt: std.num.max<f32>(x.floor(), 0.0) }, .Fixed { pt: 1.0 })
+                // It takes the tap itself: a tap that fell through would land on Pause.
+                let pill = v.style(ui.Style { overlay: true, blocks_input: true, bg: .Some(solid(bg)), radius: 20.0, shadow_blur: 18.0, shadow_dy: 6.0, shadow_alpha: 0.20 })
+                v.col("toast", ui.Box { w: .Fixed { pt: tw }, h: .Fixed { pt: 40.0 }, justify: .Center, style: pill }, |mut v| {
+                    v.on_click(Msg.DismissToast)
+                    v.describe(0u8, "Dismiss message: ${nice(s.toast)}")
+                    line_center(mut v, "msg", s.toast, 14.0, ui.FACE_MEDIUM, WHITE_CELL, 20.0)
+                })
+            })
+        })
+    })
+}
+
+// ---------------------------------------------------------------------------
+// Help
+// ---------------------------------------------------------------------------
+
+fn sudoku_tips(touch: bool) -> Vec<str> {
+    let tips: Vec<str> = []
+    tips.push("Pick a square and enter 1–9. Every row, column and 3×3 box needs each number once.")
+    tips.push("Notes${if touch { "" } else { " (or N)" }} pencils in candidates; enter a digit and it takes over.")
+    tips.push("${if touch { "" } else { "Backspace or " }}Erase clears a square. Erasing a digit brings its notes back.")
+    tips.push("Check marks mistakes; Reveal fills the selected square and counts as a little help.")
+    tips.push("Progress saves in this browser, on this device. Leave any time and come back.")
+    move tips
+}
+
+fn crossword_tips(touch: bool, actions: bool) -> Vec<str> {
+    let tips: Vec<str> = []
+    if touch {
+        tips.push("Tap a square and type. The cursor moves along the word for you.")
+        if actions {
+            tips.push("Tap the same square again, or tap the clue, to switch between Across and Down.")
+            tips.push("Clues opens the full list. Tap one to jump straight to it.")
+        } else {
+            tips.push("Tap the same square again to switch between Across and Down.")
+            tips.push("Tap the clue for the full list, then tap one to jump to it.")
+        }
+    } else {
+        tips.push("Type to fill a square. The cursor moves along the word for you.")
+        tips.push("Press Space, or click the same square again, to switch between Across and Down.")
+        tips.push("Arrow keys move around. Tab jumps to the next clue, Shift+Tab goes back.")
+    }
+    tips.push("${if actions { "" } else { "In More, " }}Check marks letters that need another look. Reveal fills in the word for you.")
+    tips.push("Progress saves in this browser, on this device. Leave any time and come back.")
+    move tips
+}
+
+fn overlay_help(s: Model, mut v: ui.View<Msg>, w: f32, h: f32) {
+    let touch = w < 1040.0 || s.touch
+    let actions = !touch || solve_geom(15u8, w, h, s.touch).actions
+    let pw = std.num.min<f32>(w - 24.0, 520.0)
+    let pad: f32 = if w < 480.0 { 20.0 } else { 28.0 }
+    let inner = pw - pad * 2.0 - PANEL_LINE
+    let sudoku = s.screen == SCREEN_SUDOKU
+    let tips = if sudoku { sudoku_tips(touch) } else { crossword_tips(touch, actions) }
+    let copy_w = inner - 36.0
+    let tips_h: f32 = 0.0
+    for t in tips { tips_h += std.num.max<f32>(block_h(t, copy_w, 15.0, ui.FACE_REGULAR, 21.0, 5u64), 24.0) + 12.0 }
+    let keys_h: f32 = if touch { 0.0 } else { 60.0 }
+    let want = pad * 2.0 + PANEL_LINE + 40.0 + 12.0 + tips_h + keys_h + 8.0 + 46.0
+    let ph = std.num.min<f32>(want, h - 16.0)
+    let d = modal_open(mut v, "help-overlay", w, h, pw, ph, pad, true)
+    line(mut v, "title", "How to play", 29.0, FACE_SERIF, INK, 40.0)
+    gap(mut v, "g1", 12.0)
+    v.scroll("tips", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+        v.col("tip-list", ui.Box { w: .Fill, h: .Hug, gap: 12.0 }, |mut v| {
+            let tones: [u8; 5] = [0u8, 1u8, 4u8, 2u8, 3u8]
+            for i in 0..tips.len() {
+                let tone = tones[i % 5u64]
+                v.row("tip-${i}", ui.Box { w: .Fill, h: .Hug, gap: 12.0, align: .Start }, |mut v| {
+                    v.col("n", ui.Box { w: .Fixed { pt: 24.0 }, h: .Fixed { pt: 24.0 }, justify: .Center, style: v.style(ui.Style { bg: .Some(solid(tone_fill(tone))), radius: 12.0 }) }, |mut v| {
+                        line_center(mut v, "d", "${i + 1u64}", 12.5, ui.FACE_SEMIBOLD, tone_ink(tone), 18.0)
+                    })
+                    text_block(mut v, "copy", tips[i], copy_w, 15.0, ui.FACE_REGULAR, INK_SOFT, 21.0, 5u64, false)
+                })
+            }
+        })
+    })
+    if !touch {
+        hairline(mut v, "rule", LINE_SOFT)
+        gap(mut v, "g2", 14.0)
+        let caps: [str; 5] = ["F1", "F2", "F4", ".", "N"]
+        let names: [str; 5] = ["Help", if sudoku { "Check" } else { "Check word" }, "Pause", "More", "Notes"]
+        v.row("shortcuts", ui.Box { w: .Fill, h: .Fixed { pt: 32.0 }, gap: 0.0, align: .Center, justify: .SpaceBetween }, |mut v| {
+            for i in 0..(if sudoku { 5u64 } else { 4u64 }) {
+                v.row_ix(i, ui.Box { w: .Hug, h: .Hug, gap: 8.0, align: .Center }, |mut v| {
+                    keycap(mut v, "cap", caps[i])
+                    line(mut v, "name", names[i], 13.0, ui.FACE_MEDIUM, INK_SOFT, 20.0)
+                })
+            }
+        })
+        gap(mut v, "g3", 13.0)
+    }
+    gap(mut v, "g4", 8.0)
+    button_primary(mut v, "ok", "Got it", Msg.CloseOverlay, true, 46.0)
+    modal_close(mut v, move d)
+}
+
+// ---------------------------------------------------------------------------
+// Library
+// ---------------------------------------------------------------------------
+
+fn library_row(s: Model, mut v: ui.View<Msg>, ix: u64, w: f32) {
+    let p = s.puzzles[ix]
+    let g = s.games[ix]
+    let is_today = ix == s.today_ix
+    let st = v.style(ui.Style {
+        bg: .Some(if is_today { solid(tone_fill(p.tone)) } else { col(PAPER, 0.0) }),
+        hover_bg: .Some(if is_today { solid(tone_fill(p.tone)) } else { solid(HOVER) }),
+        pressed_bg: .Some(solid(PAPER_DEEP)), radius: 12.0, pad: ui.Insets.xy(12.0, 0.0),
+    })
+    v.row("lib-${ix}", ui.Box { w: .Fixed { pt: w }, h: .Fixed { pt: 58.0 }, align: .Center, gap: 12.0, style: st }, |mut v| {
+        v.on_click(Msg.OpenPuzzle { ix })
+        dot(mut v, "dot", 9.0, tone_bright(p.tone))
+        v.col("txt", ui.Box { w: .Fill, h: .Hug, gap: 0.0 }, |mut v| {
+            line(mut v, "title", p.title, 19.0, FACE_SERIF, INK, 25.0)
+            line(mut v, "meta", "${p.size.to_u64()}×${p.size.to_u64()}  ·  ${difficulty_label(p.difficulty)}  ·  ${p.par_minutes.to_u64()} min", 12.5, ui.FACE_MEDIUM, if is_today { INK_SOFT } else { MUTED }, 17.0)
+        })
+        if g.solved { tag(mut v, "tag", "SOLVED", MINT, MINT_INK) }
+        else if any_letters(g) { tag(mut v, "tag", status_text(p, g), PAPER_DEEP, INK_SOFT) }
+        else if is_today { tag(mut v, "tag", "TODAY", CARD, tone_ink(p.tone)) }
+    })
+}
+
+fn overlay_library(s: Model, mut v: ui.View<Msg>, w: f32, h: f32) {
+    let two = w >= 860.0
+    let pw = std.num.min<f32>(w - 24.0, if two { 780.0 } else { 520.0 })
+    let pad: f32 = if w < 480.0 { 14.0 } else { 22.0 }
+    let inner = pw - pad * 2.0 - PANEL_LINE
+    let row_w = if two { ((inner - 12.0) * 0.5).floor() } else { inner }
+    let kinds: [str; 3] = ["Large", "Midi", "Mini"]
+    let heads: [str; 3] = ["Full crosswords", "Midi", "Mini"]
+    let subs: [str; 3] = ["Bring something warm", "Longer than a coffee break", "Just a few minutes"]
+    let want: f32 = pad * 2.0 + PANEL_LINE + close_h(s, w) + 6.0
+    for k in 0..3u64 {
+        let count: u64 = 0u64
+        for p in s.puzzles { if p.kind == kinds[k] { count += 1u64 } }
+        if count > 0u64 { want += 34.0 + (if two { (count + 1u64) / 2u64 } else { count }).to_f32() * 60.0 + 14.0 }
+    }
+    let ph = std.num.min<f32>(want, h - 32.0)
+    let d = modal_open(mut v, "library-overlay", w, h, pw, ph, pad, true)
+    v.col("head", ui.Box { w: .Fill, h: .Hug, style: v.style(ui.Style { pad: ui.Insets { left: 12.0, top: 0.0, right: 0.0, bottom: 0.0, specified: true } }) }, |mut v| {
+        title_row(mut v, "All puzzles", 29.0, close_h(s, w))
+    })
+    gap(mut v, "g1", 6.0)
+    v.scroll("lib-scroll", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+        v.col("lib-items", ui.Box { w: .Fill, h: .Hug, gap: 0.0 }, |mut v| {
+            for k in 0..3u64 {
+                let ixs: Vec<u64> = []
+                for i in 0..s.puzzles.len() { if s.puzzles[i].kind == kinds[k] { ixs.push(i) } }
+                if ixs.len() == 0u64 { continue }
+                v.col_ix(k, ui.Box { w: .Fill, h: .Hug, gap: 2.0 }, |mut v| {
+                    v.row("group", ui.Box { w: .Fill, h: .Fixed { pt: 32.0 }, gap: 10.0, align: .Center, style: v.style(ui.Style { pad: ui.Insets.xy(12.0, 0.0) }) }, |mut v| {
+                        line(mut v, "name", heads[k], 17.0, FACE_SERIF, INK, 22.0)
+                        let heading_w = text_w(heads[k], 17.0, FACE_SERIF) + 10.0 + text_w(subs[k], 13.0, ui.FACE_REGULAR) + 4.0
+                        if heading_w <= inner - 24.0 { line(mut v, "sub", subs[k], 13.0, ui.FACE_REGULAR, MUTED, 20.0) }
+                    })
+                    let per: u64 = if two { 2u64 } else { 1u64 }
+                    for r in 0..(ixs.len() + per - 1u64) / per {
+                        v.row_ix(r, ui.Box { w: .Fill, h: .Fixed { pt: 58.0 }, gap: 12.0 }, |mut v| {
+                            for c in 0..per {
+                                let at = r * per + c
+                                if at < ixs.len() { library_row(s, mut v, ixs[at], row_w) }
+                            }
+                        })
+                    }
+                    gap(mut v, "after", 12.0)
+                })
+            }
+        })
+    })
+    modal_close(mut v, move d)
+}
+
+// ---------------------------------------------------------------------------
+// Pause, reveal, clear, menu, clues
+// ---------------------------------------------------------------------------
+
+fn overlay_pause(s: Model, mut v: ui.View<Msg>, w: f32, h: f32) {
+    let pw = std.num.min<f32>(w - 24.0, 400.0)
+    let inner = pw - 56.0 - PANEL_LINE
+    let copy = "The clock is stopped, and your ${if s.screen == SCREEN_SUDOKU { "numbers" } else { "letters" }} are right where you left them."
+    let copy_h = block_h(copy, inner, 15.5, ui.FACE_REGULAR, 23.0, 4u64)
+    let ph = 56.0 + PANEL_LINE + 48.0 + 6.0 + copy_h + 22.0 + 46.0
+    let d = modal_open(mut v, "pause-overlay", w, h, pw, ph, 28.0, false)
+    v.key(ui.KeyIn.F { n: 4u8 }, ui.Mods {}, Msg.Resume)
+    line_center(mut v, "title", "Take your time.", 35.0, FACE_SERIF, INK, 48.0)
+    gap(mut v, "g1", 6.0)
+    text_block(mut v, "copy", copy, inner, 15.5, ui.FACE_REGULAR, INK_SOFT, 23.0, 4u64, true)
+    gap(mut v, "g2", 22.0)
+    button_primary(mut v, "resume", "Resume", Msg.Resume, true, 46.0)
+    modal_close(mut v, move d)
+}
+
+/// A question with two answers.
+fn confirm(mut v: ui.View<Msg>, key: str, w: f32, h: f32, title: str, copy: str, keep: str, go: str, msg: Msg, warm: bool) {
+    let pw = std.num.min<f32>(w - 24.0, 430.0)
+    let pad: f32 = if w < 480.0 { 22.0 } else { 28.0 }
+    let inner = pw - pad * 2.0 - PANEL_LINE
+    let size: f32 = if w < 370.0 { 25.0 } else { 29.0 }
+    let title_h = block_h(title, inner, size, FACE_SERIF, 36.0, 2u64)
+    let copy_h = block_h(copy, inner, 15.5, ui.FACE_REGULAR, 23.0, 5u64)
+    let ph = pad * 2.0 + PANEL_LINE + title_h + 8.0 + copy_h + 24.0 + 46.0
+    let d = modal_open(mut v, key, w, h, pw, ph, pad, true)
+    text_block(mut v, "title", title, inner, size, FACE_SERIF, INK, 36.0, 2u64, false)
+    gap(mut v, "g1", 8.0)
+    text_block(mut v, "copy", copy, inner, 15.5, ui.FACE_REGULAR, INK_SOFT, 23.0, 5u64, false)
+    gap(mut v, "g2", 24.0)
+    v.row("buttons", ui.Box { w: .Fill, h: .Fixed { pt: 46.0 }, gap: 10.0 }, |mut v| {
+        button_secondary(mut v, "cancel", keep, Msg.CloseOverlay, true, 46.0)
+        if warm { button_accent(mut v, "confirm", go, msg, true, 46.0) } else { button_primary(mut v, "confirm", go, msg, true, 46.0) }
+    })
+    modal_close(mut v, move d)
+}
+
+fn menu_item(mut v: ui.View<Msg>, key: str, label: str, hint: str, msg: Msg) {
+    let st = v.style(ui.Style {
+        bg: .Some(col(PAPER, 0.0)), hover_bg: .Some(solid(HOVER)), pressed_bg: .Some(solid(PAPER_DEEP)), radius: 10.0, pad: ui.Insets.xy(12.0, 0.0),
+    })
+    v.row(key, ui.Box { w: .Fill, h: .Fixed { pt: 46.0 }, align: .Center, justify: .SpaceBetween, style: st }, |mut v| {
+        v.on_click(msg)
+        line(mut v, "label", label, 15.0, ui.FACE_MEDIUM, INK, 22.0)
+        if hint.len() > 0u64 { keycap(mut v, "hint", hint) }
+    })
+}
+
+fn menu_items(mut v: ui.View<Msg>, sudoku: bool, solved: bool, check_word: bool, keys: bool) {
+    if solved {
+        menu_item(mut v, "replay", "Play again…", "", Msg.AskReplay)
+    } else if sudoku {
+        menu_item(mut v, "check", "Check", "", Msg.SudokuCheck)
+        menu_item(mut v, "reveal", "Reveal square…", "", Msg.AskReveal { scope: 1u8 })
+        menu_item(mut v, "clear", "Clear sudoku…", "", Msg.AskClear)
+    } else {
+        if check_word { menu_item(mut v, "check-word", "Check word", "", Msg.CheckWord) }
+        menu_item(mut v, "check-all", "Check puzzle", "", Msg.CheckAll)
+        menu_item(mut v, "reveal-word", "Reveal word…", "", Msg.AskReveal { scope: 1u8 })
+        menu_item(mut v, "reveal-all", "Reveal puzzle…", "", Msg.AskReveal { scope: 2u8 })
+        menu_item(mut v, "clear-all", "Clear puzzle…", "", Msg.AskClear)
+    }
+    gap(mut v, "g2", 8.0)
+    hairline(mut v, "rule", LINE_SOFT)
+    gap(mut v, "g3", 8.0)
+    menu_item(mut v, "how", "How to play", if keys { "F1" } else { "" }, Msg.OpenHelp)
+    menu_item(mut v, "home", "Back to today", "", Msg.GoHome)
+}
+
+fn overlay_menu(s: Model, mut v: ui.View<Msg>, w: f32, h: f32) {
+    let pw = std.num.min<f32>(w - 24.0, 360.0)
+    let p = selected_puzzle(s)
+    let g = selected_game(s)
+    let keys = w >= 1040.0 && !s.touch
+    // Small phones have no action row, so Check word lives here instead.
+    let m = solve_geom(p.size, w, h, s.touch)
+    let sudoku = s.screen == SCREEN_SUDOKU
+    let check_word = !sudoku && !m.wide && !m.actions
+    let solved = if sudoku { s.sudoku.solved } else { g.solved }
+    let title = if sudoku { "Sudoku" } else { p.title.clone() }
+    let meta = if sudoku { if solved { sudoku_solved_text(s.sudoku) } else { "${sudoku_filled(s.sudoku)} of 81 squares filled" } }
+        else if solved { solved_text(g) } else { "${filled_count(p, g)} of ${white_count(p)} squares filled" }
+    let want = 28.0 + PANEL_LINE + 6.0 + 34.0 + 20.0 + 12.0 + 46.0 * (if solved { 3.0 } else if sudoku { 5.0 } else if check_word { 7.0 } else { 6.0 }) + 17.0
+    let ph = std.num.min<f32>(want, h - 16.0)
+    let d = modal_open(mut v, "menu-overlay", w, h, pw, ph, 14.0, true)
+    v.key(ui.KeyIn.F { n: 1u8 }, ui.Mods {}, Msg.OpenHelp)
+    gap(mut v, "g0", 6.0)
+    v.col("menu-head", ui.Box { w: .Fill, h: .Hug, gap: 0.0, style: v.style(ui.Style { pad: ui.Insets.xy(12.0, 0.0) }) }, |mut v| {
+        line(mut v, "title", title, 25.0, FACE_SERIF, INK, 34.0)
+        line(mut v, "meta", meta, 13.0, ui.FACE_MEDIUM, MUTED, 20.0)
+    })
+    gap(mut v, "g1", 12.0)
+    if ph < want {
+        v.scroll("menu-scroll", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+            v.col("menu-items", ui.Box { w: .Fill, h: .Hug, gap: 0.0 }, |mut v| { menu_items(mut v, sudoku, solved, check_word, keys) })
+        })
+    } else {
+        menu_items(mut v, sudoku, solved, check_word, keys)
+    }
+    modal_close(mut v, move d)
+}
+
+fn tab_button(mut v: ui.View<Msg>, key: str, label: str, on: bool, msg: Msg) {
+    let st = v.style(ui.Style {
+        bg: .Some(if on { solid(CARD) } else { col(PAPER, 0.0) }), pressed_bg: .Some(solid(CARD)),
+        color: .Some(solid(if on { INK } else { MUTED })), font: font_center(14.5, ui.FACE_SEMIBOLD),
+        radius: 9.0, pad: ui.Insets.zero(), shadow_blur: if on { 6.0 } else { 0.0 }, shadow_dy: if on { 1.0 } else { 0.0 }, shadow_alpha: if on { 0.10 } else { 0.0 },
+    })
+    v.button_box(key, label, .Fill, .Fixed { pt: 44.0 }, st, msg)
+    v.describe(ui.SELECTABLE | (if on { ui.SELECTED } else { 0u8 }), "")
+}
+
+fn overlay_clues(s: Model, mut v: ui.View<Msg>, w: f32, h: f32) {
+    let pw = std.num.min<f32>(w - 16.0, 480.0)
+    let ph = std.num.min<f32>(h - 24.0, 760.0)
+    let pad: f32 = 14.0
+    let inner = pw - pad * 2.0 - PANEL_LINE
+    let p = selected_puzzle(s)
+    let tab = if s.clue_tab == 0u8 { ACROSS } else { DOWN }
+    let d = modal_open(mut v, "clues-overlay", w, h, pw, ph, pad, true)
+    v.col("head", ui.Box { w: .Fill, h: .Hug, style: v.style(ui.Style { pad: ui.Insets { left: 8.0, top: 0.0, right: 0.0, bottom: 0.0, specified: true } }) }, |mut v| {
+        title_row(mut v, p.title, 25.0, close_h(s, w))
+    })
+    gap(mut v, "g1", 8.0)
+    v.row("tabs", ui.Box { w: .Fill, h: .Fixed { pt: 50.0 }, gap: 3.0, style: v.style(ui.Style { bg: .Some(solid(PAPER_DEEP)), radius: 12.0, pad: ui.Insets.all(3.0) }) }, |mut v| {
+        tab_button(mut v, "tab-a", "Across", tab == ACROSS, Msg.ClueTab { tab: 0u8 })
+        tab_button(mut v, "tab-d", "Down", tab == DOWN, Msg.ClueTab { tab: 1u8 })
+    })
+    gap(mut v, "g2", 8.0)
+    clue_list(s, mut v, tab, inner, 16.0, 11.0)
+    modal_close(mut v, move d)
+}
+
+// ---------------------------------------------------------------------------
+// Completion
+// ---------------------------------------------------------------------------
+
+/// Paper confetti: flat squares that fall once and flutter by narrowing as they turn.
+fn confetti(mut v: ui.View<Msg>, vw: f32, vh: f32, ms: u32) {
+    if ms >= 2400u32 { return }
+    let t = ms.to_f32() / 1000.0
+    let inks: [u32; 6] = [TOMATO, BUTTER, COBALT, TEAL, 0xE79B84u32, PLUM]
+    for i in 0..42u64 {
+        let f = i.to_f32()
+        let local = t - (i * 37u64 % 60u64).to_f32() * 0.011
+        if local <= 0.0 { continue }
+        let speed = 0.42 + (i * 53u64 % 40u64).to_f32() * 0.008
+        let y = vh * (speed * local + 0.16 * local * local) - 20.0
+        let sway = std.f32.sin(local * 3.1 + f) * 16.0
+        let x = vw * ((i * 61u64 % 100u64).to_f32() + 0.5) / 100.0 + sway
+        if y < -14.0 || y > vh - 14.0 || x < 0.0 || x > vw - 14.0 { continue }
+        let side: f32 = 8.0 + (i % 3u64).to_f32() * 2.0
+        let turn = std.f32.cos(local * (4.0 + (i % 5u64).to_f32()) + f)
+        let pw = std.num.max<f32>(side * (if turn < 0.0 { -turn } else { turn }), 1.5)
+        let fade = std.num.clamp<f32>((2.4 - t) / 0.7, 0.0, 1.0)
+        let at = v.style(ui.Style { pad: ui.Insets { left: x + (side - pw) * 0.5, top: y, right: 0.0, bottom: 0.0, specified: true } })
+        v.col_ix(i, ui.Box { w: .Fill, h: .Fill, style: at }, |mut v| {
+            v.decorative()
+            v.rect("bit", ui.Box { w: .Fixed { pt: pw }, h: .Fixed { pt: side }, style: v.style(ui.Style { bg: .Some(col(inks[i % 6u64], fade)), radius: 1.5 }) })
+        })
+    }
+}
+
+fn stat(mut v: ui.View<Msg>, key: str, value: str, label: str, ink: u32) {
+    v.col(key, ui.Box { w: .Fill, h: .Fixed { pt: 66.0 }, gap: 0.0, justify: .Center, style: v.style(ui.Style { bg: .Some(solid(PAPER)), radius: 12.0 }) }, |mut v| {
+        line_center(mut v, "v", value, 23.0, FACE_SERIF, ink, 28.0)
+        line_center(mut v, "l", label, 12.5, ui.FACE_MEDIUM, MUTED, 17.0)
+    })
+}
+
+/// B-R-A-V-O in crossword squares, dropped in one letter at a time.
+fn bravo(mut v: ui.View<Msg>, t: f32) {
+    let word = "BRAVO"
+    let fills: [u32; 5] = [BUTTER, WHITE_CELL, WORD_BG, WHITE_CELL, TOMATO_TINT]
+    v.row("bravo-row", ui.Box { w: .Fill, h: .Fixed { pt: 52.0 }, justify: .Center, align: .Start }, |mut v| {
+        v.row("bravo", ui.Box { w: .Hug, h: .Hug, gap: 1.0, style: v.style(ui.Style { bg: .Some(solid(INK)), radius: 8.0, pad: ui.Insets.all(2.0), clip_children: true }) }, |mut v| {
+            for i in 0..5u64 {
+                let k = std.num.clamp<f32>((t - 0.12 - i.to_f32() * 0.07) / 0.28, 0.0, 1.0)
+                let ease = 1.0 - (1.0 - k) * (1.0 - k) * (1.0 - k)
+                v.col_ix(i, ui.Box { w: .Fixed { pt: 44.0 }, h: .Fixed { pt: 44.0 }, gap: 0.0, style: v.style(ui.Style { bg: .Some(solid(fills[i])) }) }, |mut v| {
+                    gap(mut v, "drop", (10.0 - 8.0 * (1.0 - ease)).round())
+                    v.text_box("l", str_from_byte(word.byte(i)), .Fill, .Fixed { pt: 26.0 }, v.style(text_center_style(24.0, ui.FACE_SEMIBOLD, INK, ease)))
+                })
+            }
+        })
+    })
+}
+
+fn overlay_solved(s: Model, mut v: ui.View<Msg>, w: f32, h: f32) {
+    let sudoku = s.screen == SCREEN_SUDOKU
+    let g = selected_game(s)
+    let assisted = if sudoku { s.sudoku.assisted } else { g.assisted }
+    let stats = if sudoku { (s.sudoku.elapsed_ms, s.sudoku.checks, s.sudoku.reveals) } else { (g.elapsed_ms, g.checks, g.reveals) }
+    let small = w < 480.0
+    let pw = std.num.min<f32>(w - 24.0, 480.0)
+    let pad: f32 = if small { 20.0 } else { 30.0 }
+    let inner = pw - pad * 2.0 - PANEL_LINE
+    let t: f32 = if s.reduced { 9.0 } else { s.party_ms.to_f32() / 1000.0 }
+    let title = if assisted { "Solved, together." } else { "Beautifully done." }
+    let size: f32 = if small { 30.0 } else { 40.0 }
+    let note = if assisted { "Nudges count too. It’s yours now." } else if sudoku { "Every number in its place." } else { "You make it look easy. With love, always." }
+    let note_h = block_h(note, inner, 18.0, FACE_SERIF_ITALIC, 25.0, 3u64)
+    let copy = pad * 2.0 + PANEL_LINE + 50.0 + 2.0 + note_h + 20.0 + 66.0 + 20.0
+    let room = h - 16.0
+    // Two rows of buttons, or one on a screen too short for both.
+    let one_row = !small && copy + 102.0 > room
+    let base = copy + (if one_row { 46.0 } else { 102.0 })
+    // The tiles step aside on a screen too short for them. Past that, the copy scrolls above the buttons.
+    let tiles = base + 62.0 <= room
+    let ph = std.num.min<f32>(if tiles { base + 62.0 } else { base }, room)
+    let root = scrim(mut v, "solved-overlay", false)
+    if !s.reduced { confetti(mut v, w, h, s.party_ms) }
+    let d = panel_open(mut v, move root, w, h, pw, ph, pad)
+    if tiles {
+        bravo(mut v, t)
+        gap(mut v, "g1", 10.0)
+    }
+    if base > room {
+        v.scroll("solved-scroll", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+            v.col("solved-items", ui.Box { w: .Fill, h: .Hug, gap: 0.0 }, |mut v| { solved_copy(stats, mut v, title, size, note, inner) })
+        })
+        gap(mut v, "g6", 10.0)
+    } else {
+        solved_copy(stats, mut v, title, size, note, inner)
+    }
+    if one_row {
+        v.row("buttons", ui.Box { w: .Fill, h: .Fixed { pt: 46.0 }, gap: 10.0 }, |mut v| {
+            button_primary(mut v, "grid", "See the grid", Msg.ViewSolved, true, 46.0)
+            solved_exits(mut v, sudoku)
+        })
+    } else {
+        button_primary(mut v, "grid", "See the grid", Msg.ViewSolved, true, 46.0)
+        gap(mut v, "g5", 10.0)
+        v.row("buttons", ui.Box { w: .Fill, h: .Fixed { pt: 46.0 }, gap: 10.0 }, |mut v| { solved_exits(mut v, sudoku) })
+    }
+    modal_close(mut v, move d)
+}
+
+/// There is one sudoku a day, so only crosswords offer another.
+fn solved_exits(mut v: ui.View<Msg>, sudoku: bool) {
+    if !sudoku { button_secondary(mut v, "another", "Play another", Msg.OpenLibrary, true, 46.0) }
+    button_secondary(mut v, "home", "Back to today", Msg.GoHome, true, 46.0)
+}
+
+fn solved_copy(stats: (u64, u16, u16), mut v: ui.View<Msg>, title: str, size: f32, note: str, inner: f32) {
+    let (elapsed_ms, checks, reveals) = stats
+    line_center(mut v, "title", title, size, FACE_SERIF, INK, 50.0)
+    gap(mut v, "g2", 2.0)
+    text_block(mut v, "note", note, inner, 18.0, FACE_SERIF_ITALIC, INK_SOFT, 25.0, 3u64, true)
+    gap(mut v, "g3", 20.0)
+    v.row("stats", ui.Box { w: .Fill, h: .Fixed { pt: 66.0 }, gap: 8.0 }, |mut v| {
+        stat(mut v, "time", format_time(elapsed_ms), "Time", INK)
+        stat(mut v, "checks", "${checks.to_u64()}", if checks == 1u16 { "Check" } else { "Checks" }, INK)
+        stat(mut v, "reveals", "${reveals.to_u64()}", if reveals == 1u16 { "Reveal" } else { "Reveals" }, INK)
+    })
+    gap(mut v, "g4", 20.0)
+}
+
+pub fn draw_overlays(s: Model, mut v: ui.View<Msg>, w: f32, h: f32) {
+    match s.overlay {
+        OVERLAY_HELP => overlay_help(s, mut v, w, h),
+        OVERLAY_LIBRARY => overlay_library(s, mut v, w, h),
+        OVERLAY_PAUSE => overlay_pause(s, mut v, w, h),
+        OVERLAY_REVEAL => if s.screen == SCREEN_SUDOKU {
+            confirm(mut v, "reveal-overlay", w, h, "Reveal this square?", "I’ll fill in that square for you. The puzzle will count as solved with some help.", "Not yet", "Reveal square", Msg.ConfirmReveal, false)
+        } else if s.pending_reveal == 1u8 {
+            confirm(mut v, "reveal-overlay", w, h, "Reveal this word?", "I’ll fill in its letters for you. The puzzle will count as solved with some help.", "Not yet", "Reveal word", Msg.ConfirmReveal, false)
+        } else {
+            confirm(mut v, "reveal-overlay", w, h, "Reveal the whole puzzle?", "Every letter will be filled in. The puzzle will count as solved with some help.", "Not yet", "Reveal puzzle", Msg.ConfirmReveal, false)
+        },
+        OVERLAY_CLEAR => if s.screen == SCREEN_SUDOKU {
+            confirm(mut v, "clear-overlay", w, h, "Clear this sudoku?", "Your numbers, notes, time and stats will be cleared. The givens stay put.", "Keep going", "Clear sudoku", Msg.ConfirmClear, true)
+        } else {
+            confirm(mut v, "clear-overlay", w, h, "Clear this puzzle?", "Every letter goes, and the clock starts again from zero. There’s no undo for this one.", "Keep going", "Clear puzzle", Msg.ConfirmClear, true)
+        },
+        OVERLAY_REPLAY => if s.screen == SCREEN_SUDOKU {
+            confirm(mut v, "replay-overlay", w, h, "Start this sudoku again?", "Your numbers, notes, time and stats will be cleared.", "Not yet", "Start again", Msg.ConfirmReplay, true)
+        } else {
+            confirm(mut v, "replay-overlay", w, h, "Start this puzzle again?", "Your letters, time and stats will be cleared.", "Not yet", "Start again", Msg.ConfirmReplay, true)
+        },
+        OVERLAY_SOLVED => overlay_solved(s, mut v, w, h),
+        OVERLAY_MENU => overlay_menu(s, mut v, w, h),
+        OVERLAY_CLUES => overlay_clues(s, mut v, w, h),
+        _ => {}
+    }
+}

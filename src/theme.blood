@@ -1,0 +1,423 @@
+/// Dearly's visual language: warm paper, ink, tomato, butter, cobalt, and a little mint.
+namespace dearly
+
+pub const FACE_SERIF: u8 = 16u8
+pub const FACE_SERIF_BOLD: u8 = 17u8
+pub const FACE_SERIF_ITALIC: u8 = 18u8
+pub const FACE_SANS_ITALIC: u8 = 19u8
+/// Small tracked capitals. `web/host/render.js` draws this slot with 0.06em letter spacing.
+pub const FACE_CAPS: u8 = 20u8
+
+pub const PAPER: u32 = 0xF3EDE2u32
+pub const PAPER_DEEP: u32 = 0xE9E0D1u32
+pub const CARD: u32 = 0xFCF9F3u32
+pub const INK: u32 = 0x211C18u32
+pub const INK_SOFT: u32 = 0x4A4139u32
+pub const MUTED: u32 = 0x6B6055u32
+pub const LINE: u32 = 0xDDD3C4u32
+pub const LINE_SOFT: u32 = 0xE9E1D5u32
+pub const TOMATO: u32 = 0xC84927u32
+pub const TOMATO_DEEP: u32 = 0xA8361Au32
+pub const TOMATO_TINT: u32 = 0xF8E0D5u32
+pub const TEAL: u32 = 0x21685Du32
+pub const TEAL_TINT: u32 = 0xD9ECE7u32
+pub const PLUM: u32 = 0x7B4268u32
+pub const PLUM_TINT: u32 = 0xF0E1EAu32
+pub const MUSTARD_INK: u32 = 0x8A5A12u32
+pub const MUSTARD_TINT: u32 = 0xF7E7BEu32
+pub const COBALT: u32 = 0x2C5F8Cu32
+pub const COBALT_TINT: u32 = 0xDDE8F4u32
+pub const BUTTER: u32 = 0xF5D77Au32
+pub const WORD_BG: u32 = 0xDCE8F5u32
+pub const MINT: u32 = 0xDCEFE4u32
+/// The word being read back in a solved grid.
+pub const MINT_WORD: u32 = 0xC2E2CFu32
+pub const MINT_INK: u32 = 0x1F6B4Au32
+pub const PEACH: u32 = 0xF9D9CCu32
+/// The lightest paper: open squares, keys, and text on dark or colored fills.
+pub const WHITE_CELL: u32 = 0xFFFDF8u32
+/// Hover fill and hairline for anything clickable on a CARD.
+pub const HOVER: u32 = 0xF5EEE2u32
+pub const LINE_HOVER: u32 = 0xCDC0ADu32
+pub const YELLOW_TILE: u32 = 0xE5B84Bu32
+pub const BLUE_TILE: u32 = 0x4E78B5u32
+pub const PURPLE_TILE: u32 = 0x8A63A8u32
+
+pub fn col(h: u32, a: f32) -> ui.Color {
+    ui.Color.srgb(((h >> 16u32) & 255u32).to_u8(), ((h >> 8u32) & 255u32).to_u8(), (h & 255u32).to_u8(), a)
+}
+
+pub fn solid(h: u32) -> ui.Color { col(h, 1.0) }
+
+pub fn tone_ink(tone: u8) -> u32 {
+    match tone {
+        1u8 => TEAL
+        2u8 => PLUM
+        3u8 => MUSTARD_INK
+        4u8 => COBALT
+        _ => TOMATO_DEEP
+    }
+}
+
+pub fn tone_fill(tone: u8) -> u32 {
+    match tone {
+        1u8 => TEAL_TINT
+        2u8 => PLUM_TINT
+        3u8 => MUSTARD_TINT
+        4u8 => COBALT_TINT
+        _ => TOMATO_TINT
+    }
+}
+
+pub fn tone_bright(tone: u8) -> u32 {
+    match tone {
+        1u8 => TEAL
+        2u8 => PLUM
+        3u8 => 0xC08A2Eu32
+        4u8 => COBALT
+        _ => TOMATO
+    }
+}
+
+pub fn font(size: f32, face: u8) -> ui.Font { ui.Font.sized(size, face) }
+
+pub fn font_center(size: f32, face: u8) -> ui.Font { ui.Font.aligned(size, face, .Center) }
+
+/// A style for one text node.
+pub fn text_style(size: f32, face: u8, color: u32, alpha: f32) -> ui.Style {
+    ui.Style { font: font(size, face), color: .Some(col(color, alpha)) }
+}
+
+pub fn text_center_style(size: f32, face: u8, color: u32, alpha: f32) -> ui.Style {
+    ui.Style { font: font_center(size, face), color: .Some(col(color, alpha)) }
+}
+
+// ---------------------------------------------------------------------------
+// Text metrics. The web host lays text out at a flat 0.6em per character but
+// paints the real proportional fonts, so Dearly measures with the fonts' own
+// advances (thousandths of an em, ASCII 32..126) and sizes every node itself.
+// ---------------------------------------------------------------------------
+
+priv const ADV_REGULAR: [u16; 95] = [
+    200u16, 273u16, 384u16, 716u16, 608u16, 786u16, 755u16, 232u16, 406u16, 406u16, 408u16, 531u16,
+    255u16, 506u16, 255u16, 443u16, 666u16, 391u16, 545u16, 574u16, 600u16, 574u16, 599u16, 532u16,
+    582u16, 610u16, 255u16, 255u16, 531u16, 531u16, 531u16, 567u16, 853u16, 728u16, 636u16, 741u16,
+    752u16, 638u16, 602u16, 765u16, 736u16, 254u16, 455u16, 692u16, 588u16, 906u16, 736u16, 786u16,
+    656u16, 787u16, 656u16, 608u16, 648u16, 712u16, 728u16, 1089u16, 688u16, 676u16, 623u16, 406u16,
+    443u16, 406u16, 531u16, 426u16, 354u16, 533u16, 606u16, 533u16, 606u16, 564u16, 354u16, 606u16,
+    599u16, 240u16, 240u16, 535u16, 240u16, 922u16, 599u16, 584u16, 606u16, 606u16, 375u16, 473u16,
+    377u16, 589u16, 523u16, 767u16, 551u16, 523u16, 496u16, 406u16, 242u16, 406u16, 531u16,
+]
+priv const ADV_MEDIUM: [u16; 95] = [
+    197u16, 284u16, 417u16, 721u16, 623u16, 786u16, 761u16, 244u16, 423u16, 423u16, 419u16, 538u16,
+    265u16, 499u16, 265u16, 444u16, 671u16, 389u16, 551u16, 577u16, 607u16, 578u16, 607u16, 546u16,
+    590u16, 615u16, 265u16, 265u16, 538u16, 538u16, 538u16, 574u16, 860u16, 731u16, 640u16, 744u16,
+    753u16, 634u16, 598u16, 764u16, 731u16, 254u16, 441u16, 702u16, 589u16, 902u16, 731u16, 790u16,
+    661u16, 796u16, 660u16, 623u16, 656u16, 708u16, 731u16, 1088u16, 697u16, 688u16, 627u16, 423u16,
+    444u16, 423u16, 538u16, 446u16, 354u16, 546u16, 613u16, 543u16, 613u16, 567u16, 362u16, 613u16,
+    606u16, 250u16, 250u16, 546u16, 250u16, 931u16, 606u16, 591u16, 613u16, 613u16, 383u16, 483u16,
+    392u16, 596u16, 530u16, 783u16, 569u16, 530u16, 505u16, 423u16, 238u16, 423u16, 538u16,
+]
+priv const ADV_SEMIBOLD: [u16; 95] = [
+    193u16, 295u16, 449u16, 727u16, 637u16, 786u16, 768u16, 256u16, 439u16, 439u16, 430u16, 544u16,
+    275u16, 493u16, 275u16, 444u16, 677u16, 387u16, 557u16, 579u16, 615u16, 581u16, 615u16, 561u16,
+    598u16, 619u16, 275u16, 275u16, 544u16, 544u16, 544u16, 580u16, 867u16, 733u16, 645u16, 747u16,
+    755u16, 630u16, 594u16, 764u16, 725u16, 254u16, 427u16, 712u16, 589u16, 898u16, 725u16, 794u16,
+    667u16, 806u16, 664u16, 637u16, 664u16, 704u16, 733u16, 1087u16, 707u16, 700u16, 631u16, 439u16,
+    444u16, 439u16, 544u16, 466u16, 354u16, 558u16, 621u16, 552u16, 621u16, 571u16, 370u16, 621u16,
+    612u16, 260u16, 260u16, 558u16, 260u16, 941u16, 612u16, 597u16, 621u16, 621u16, 390u16, 494u16,
+    406u16, 604u16, 536u16, 800u16, 587u16, 536u16, 513u16, 439u16, 234u16, 439u16, 544u16,
+]
+priv const ADV_BOLD: [u16; 95] = [
+    190u16, 306u16, 482u16, 732u16, 652u16, 786u16, 774u16, 268u16, 456u16, 456u16, 441u16, 551u16,
+    285u16, 486u16, 285u16, 445u16, 682u16, 385u16, 563u16, 582u16, 622u16, 585u16, 623u16, 575u16,
+    606u16, 624u16, 285u16, 285u16, 551u16, 551u16, 551u16, 587u16, 874u16, 736u16, 649u16, 750u16,
+    756u16, 626u16, 590u16, 763u16, 720u16, 254u16, 413u16, 722u16, 590u16, 894u16, 720u16, 798u16,
+    672u16, 815u16, 668u16, 652u16, 672u16, 700u16, 736u16, 1086u16, 716u16, 712u16, 635u16, 456u16,
+    445u16, 456u16, 551u16, 486u16, 354u16, 571u16, 628u16, 562u16, 628u16, 574u16, 378u16, 628u16,
+    619u16, 270u16, 270u16, 569u16, 270u16, 950u16, 619u16, 604u16, 628u16, 628u16, 398u16, 504u16,
+    421u16, 611u16, 543u16, 816u16, 605u16, 543u16, 522u16, 456u16, 230u16, 456u16, 551u16,
+]
+priv const ADV_SERIF: [u16; 95] = [
+    215u16, 318u16, 370u16, 657u16, 601u16, 775u16, 761u16, 177u16, 362u16, 361u16, 621u16, 557u16,
+    279u16, 404u16, 268u16, 491u16, 673u16, 465u16, 616u16, 563u16, 626u16, 585u16, 617u16, 526u16,
+    614u16, 620u16, 271u16, 283u16, 515u16, 557u16, 515u16, 531u16, 912u16, 733u16, 707u16, 702u16,
+    796u16, 658u16, 611u16, 763u16, 848u16, 405u16, 508u16, 790u16, 629u16, 923u16, 771u16, 795u16,
+    695u16, 795u16, 749u16, 607u16, 695u16, 747u16, 715u16, 1055u16, 729u16, 688u16, 641u16, 345u16,
+    490u16, 351u16, 472u16, 486u16, 249u16, 557u16, 606u16, 520u16, 618u16, 530u16, 391u16, 574u16,
+    637u16, 314u16, 314u16, 612u16, 317u16, 954u16, 637u16, 592u16, 621u16, 607u16, 475u16, 485u16,
+    386u16, 625u16, 556u16, 830u16, 549u16, 567u16, 489u16, 400u16, 282u16, 400u16, 633u16,
+]
+priv const ADV_SERIF_BOLD: [u16; 95] = [
+    208u16, 331u16, 408u16, 670u16, 614u16, 818u16, 781u16, 198u16, 380u16, 379u16, 621u16, 562u16,
+    307u16, 399u16, 296u16, 496u16, 700u16, 485u16, 639u16, 589u16, 660u16, 607u16, 644u16, 548u16,
+    650u16, 645u16, 297u16, 310u16, 520u16, 562u16, 520u16, 568u16, 945u16, 757u16, 738u16, 710u16,
+    814u16, 673u16, 629u16, 772u16, 872u16, 431u16, 550u16, 824u16, 646u16, 951u16, 769u16, 798u16,
+    729u16, 799u16, 787u16, 626u16, 718u16, 755u16, 733u16, 1084u16, 739u16, 697u16, 650u16, 366u16,
+    495u16, 373u16, 470u16, 501u16, 270u16, 576u16, 625u16, 535u16, 636u16, 542u16, 420u16, 594u16,
+    658u16, 331u16, 331u16, 634u16, 332u16, 977u16, 658u16, 605u16, 640u16, 626u16, 503u16, 505u16,
+    411u16, 646u16, 566u16, 856u16, 572u16, 583u16, 508u16, 413u16, 302u16, 413u16, 634u16,
+]
+priv const ADV_SERIF_ITALIC: [u16; 95] = [
+    199u16, 326u16, 360u16, 648u16, 580u16, 748u16, 714u16, 174u16, 365u16, 363u16, 618u16, 550u16,
+    254u16, 381u16, 245u16, 454u16, 657u16, 438u16, 597u16, 543u16, 574u16, 561u16, 601u16, 525u16,
+    574u16, 600u16, 297u16, 306u16, 512u16, 555u16, 512u16, 500u16, 892u16, 648u16, 673u16, 648u16,
+    754u16, 634u16, 606u16, 710u16, 794u16, 386u16, 376u16, 723u16, 569u16, 861u16, 709u16, 767u16,
+    665u16, 767u16, 697u16, 581u16, 597u16, 707u16, 636u16, 967u16, 660u16, 593u16, 616u16, 377u16,
+    426u16, 377u16, 455u16, 461u16, 238u16, 559u16, 560u16, 465u16, 570u16, 494u16, 329u16, 528u16,
+    583u16, 322u16, 308u16, 560u16, 319u16, 862u16, 599u16, 536u16, 558u16, 543u16, 479u16, 446u16,
+    379u16, 597u16, 499u16, 761u16, 590u16, 519u16, 511u16, 406u16, 315u16, 404u16, 618u16,
+]
+
+fn advance(face: u8, cp: u32) -> f32 {
+    if cp >= 32u32 && cp < 127u32 {
+        let i = (cp - 32u32).to_u64()
+        let a = match face {
+            1u8 => ADV_MEDIUM[i]
+            2u8 => ADV_SEMIBOLD[i]
+            3u8 => ADV_BOLD[i]
+            16u8 => ADV_SERIF[i]
+            17u8 => ADV_SERIF_BOLD[i]
+            18u8 => ADV_SERIF_ITALIC[i]
+            20u8 => ADV_SEMIBOLD[i]
+            _ => ADV_REGULAR[i]
+        }
+        return a.to_f32() / 1000.0
+    }
+    match cp {
+        0x2019u32 => 0.29
+        0x2018u32 => 0.29
+        0x201Cu32 => 0.50
+        0x201Du32 => 0.50
+        0x2026u32 => 0.90
+        0x2014u32 => 0.90
+        0x2013u32 => 0.60
+        0xB7u32 => 0.29
+        0x2039u32 => 0.37
+        0x203Au32 => 0.37
+        _ => 0.62
+    }
+}
+
+/// Width in points of one line of `text`.
+pub fn text_w(text: str, size: f32, face: u8) -> f32 {
+    let em: f32 = 0.0
+    // Tracking the host applies: caps open up, large Fraunces tightens.
+    let track: f32 = if face == FACE_CAPS { 0.06 } else if face >= FACE_SERIF && face <= FACE_SERIF_ITALIC && size >= 28.0 { -0.012 } else { 0.0 }
+    let i: u64 = 0u64
+    let n = text.len()
+    while i < n {
+        let b = text.byte(i).to_u32()
+        let len: u64 = if b < 0x80u32 { 1u64 } else if b < 0xE0u32 { 2u64 } else if b < 0xF0u32 { 3u64 } else { 4u64 }
+        let cp = if len == 1u64 || i + len > n { b }
+            else if len == 2u64 { ((b & 0x1Fu32) << 6u32) | (text.byte(i + 1u64).to_u32() & 0x3Fu32) }
+            else if len == 3u64 { ((b & 0x0Fu32) << 12u32) | ((text.byte(i + 1u64).to_u32() & 0x3Fu32) << 6u32) | (text.byte(i + 2u64).to_u32() & 0x3Fu32) }
+            else { 0xFFFDu32 }
+        em += advance(face, cp) + track
+        i += len
+    }
+    // Fraunces has an optical size axis, so it sets narrower as it grows.
+    let grow = std.num.max<f32>(size - 20.0, 0.0)
+    let optical: f32 = if face < FACE_SERIF || face > FACE_SERIF_ITALIC { 1.0 }
+        else { 1.0 - grow * 0.00105 - std.num.max<f32>(size - 50.0, 0.0) * 0.0012 }
+    em * optical * size
+}
+
+/// Typographic quotes and apostrophes for authored copy: Kitten's -> Kitten’s, "hi" -> “hi”.
+pub fn nice(text: str) -> str {
+    let out = ""
+    let from: u64 = 0u64
+    let n = text.len()
+    for i in 0..n {
+        let b = text.byte(i)
+        if b != '\'' && b != '"' { continue }
+        if i > from { out.push(text[from..i]) }
+        let opens = i == 0u64 || text.byte(i - 1u64) == ' ' || text.byte(i - 1u64) == '('
+        if b == '\'' { out.push("’") } else if opens { out.push("“") } else { out.push("”") }
+        from = i + 1u64
+    }
+    if from < n { out.push(text[from..n]) }
+    out
+}
+
+/// Greedy word wrap. `max_lines` caps the block; overflowing text ends in an ellipsis.
+pub fn wrap_lines(text: str, max_w: f32, size: f32, face: u8, max_lines: u64) -> Vec<str> {
+    let out: Vec<str> = []
+    if text.len() == 0u64 || !(max_w > 0.0) || max_lines == 0u64 { return out }
+    let line = ""
+    let done = false
+    for w in text.split(" ") {
+        if done || w.len() == 0u64 { continue }
+        let candidate = if line.len() == 0u64 { w.clone() } else { "${line} ${w}" }
+        if line.len() == 0u64 || text_w(candidate, size, face) <= max_w {
+            line = candidate
+        } else if out.len() + 1u64 >= max_lines {
+            out.push("${line}…")
+            done = true
+        } else {
+            out.push(line.clone())
+            line = w.clone()
+        }
+    }
+    if !done && line.len() > 0u64 { out.push(line) }
+    move out
+}
+
+/// Height `text_block` will take for the same arguments.
+pub fn block_h(text: str, max_w: f32, size: f32, face: u8, line_h: f32, max_lines: u64) -> f32 {
+    wrap_lines(nice(text), max_w, size, face, max_lines).len().to_f32() * line_h
+}
+
+/// Like `wrap_lines`, then evened out so a short block never leaves one word alone on its last line.
+fn wrap_balanced(text: str, max_w: f32, size: f32, face: u8, max_lines: u64) -> Vec<str> {
+    let best = wrap_lines(text, max_w, size, face, max_lines + 1u64)
+    let n = best.len()
+    if n < 2u64 || n > max_lines { return wrap_lines(text, max_w, size, face, max_lines) }
+    let lo = max_w * 0.5
+    let hi = max_w
+    for _ in 0..6u64 {
+        let mid = (lo + hi) * 0.5
+        let fits = wrap_lines(text, mid, size, face, n + 1u64)
+        let widest: f32 = 0.0
+        for l in fits { widest = std.num.max<f32>(widest, text_w(l, size, face)) }
+        if fits.len() == n && widest <= max_w { hi = mid } else { lo = mid }
+    }
+    wrap_lines(text, hi, size, face, max_lines)
+}
+
+/// Emit wrapped prose as fixed-height line nodes, left or center aligned.
+pub fn text_block(
+    mut v: ui.View<Msg>, key: str, text: str, max_w: f32,
+    size: f32, face: u8, color: u32, line_h: f32, max_lines: u64, centered: bool,
+) {
+    let lines = if max_lines <= 3u64 { wrap_balanced(nice(text), max_w, size, face, max_lines) } else { wrap_lines(nice(text), max_w, size, face, max_lines) }
+    text_lines(mut v, key, lines, max_w, size, face, color, line_h, centered)
+}
+
+/// Emit lines that are already wrapped, for callers that needed their height first.
+pub fn text_lines(
+    mut v: ui.View<Msg>, key: str, lines: Vec<str>, max_w: f32,
+    size: f32, face: u8, color: u32, line_h: f32, centered: bool,
+) {
+    v.col(key, ui.Box { w: .Fixed { pt: max_w }, h: .Fixed { pt: lines.len().to_f32() * line_h }, gap: 0.0 }, |mut v| {
+        let st = v.style(if centered { text_center_style(size, face, color, 1.0) } else { text_style(size, face, color, 1.0) })
+        for i in 0..lines.len() {
+            v.text_box("ln-${i}", lines[i], .Fill, .Fixed { pt: line_h }, st)
+        }
+    })
+}
+
+/// One line of text in a box that is exactly as wide as the text.
+pub fn line(mut v: ui.View<Msg>, key: str, text: str, size: f32, face: u8, color: u32, line_h: f32) {
+    let t = nice(text)
+    let w = (text_w(t, size, face)).ceil() + 1.0
+    v.text_box(key, t, .Fixed { pt: w }, .Fixed { pt: line_h }, v.style(text_style(size, face, color, 1.0)))
+}
+
+/// One centered line that fills its parent's width.
+pub fn line_center(mut v: ui.View<Msg>, key: str, text: str, size: f32, face: u8, color: u32, line_h: f32) {
+    v.text_box(key, nice(text), .Fill, .Fixed { pt: line_h }, v.style(text_center_style(size, face, color, 1.0)))
+}
+
+/// Digits in equal cells, so a running clock never nudges its neighbours.
+pub fn clock(mut v: ui.View<Msg>, key: str, time: str, size: f32, face: u8, color: u32, line_h: f32) {
+    let digit = (size * 0.63).ceil()
+    let colon = (size * 0.30).ceil()
+    v.row(key, ui.Box { w: .Hug, h: .Fixed { pt: line_h }, gap: 0.0 }, |mut v| {
+        let st = v.style(text_center_style(size, face, color, 1.0))
+        for i in 0..time.len() {
+            let b = time.byte(i)
+            v.text_box("d-${i}", str_from_byte(b), .Fixed { pt: if b == ':' { colon } else { digit } }, .Fixed { pt: line_h }, st)
+        }
+    })
+}
+
+pub fn clock_w(time: str, size: f32) -> f32 {
+    let w: f32 = 0.0
+    for i in 0..time.len() { w += (size * (if time.byte(i) == ':' { 0.30 } else { 0.63 })).ceil() }
+    w
+}
+
+/// A round mark. Text bullets paint as squares in Instrument Sans, so dots are boxes.
+pub fn dot(mut v: ui.View<Msg>, key: str, d: f32, color: u32) {
+    v.rect(key, ui.Box { w: .Fixed { pt: d }, h: .Fixed { pt: d }, style: v.style(ui.Style { bg: .Some(solid(color)), radius: d * 0.5 }) })
+}
+
+pub fn hairline(mut v: ui.View<Msg>, key: str, color: u32) {
+    v.rect(key, ui.Box { w: .Fill, h: .Fixed { pt: 1.0 }, style: v.style(ui.Style { bg: .Some(solid(color)) }) })
+}
+
+/// "Dearly" with its tomato dot sitting on the baseline.
+pub fn wordmark(mut v: ui.View<Msg>, size: f32) {
+    let h = (size * 1.2).ceil()
+    v.row("wordmark", ui.Box { w: .Hug, h: .Fixed { pt: h }, gap: 0.0, align: .Start }, |mut v| {
+        line(mut v, "word", "Dearly", size, FACE_SERIF, INK, h)
+        let d = (size * 0.2).round()
+        v.col("dot-col", ui.Box { w: .Hug, h: .Hug, gap: 0.0 }, |mut v| {
+            v.spacer("drop", .Fixed { pt: d }, .Fixed { pt: (h * 0.5 + size * 0.33 - d).round() })
+            dot(mut v, "dot", d, TOMATO)
+        })
+    })
+}
+
+// ---------------------------------------------------------------------------
+// Buttons. Widths come from the real label width.
+// ---------------------------------------------------------------------------
+
+fn button_any(mut v: ui.View<Msg>, key: str, label: str, msg: Msg, fill: bool, h: f32, pad_x: f32, st: ui.Style) {
+    let w: ui.Sizing = if fill { .Fill } else { .Fixed { pt: (text_w(label, st.font.size_pt, st.font.face) + pad_x * 2.0).ceil() } }
+    v.button_box(key, label, w, .Fixed { pt: h }, v.style(st), msg)
+}
+
+/// Solid ink button with paper text. Use for the one most important action in a view.
+pub fn button_primary(mut v: ui.View<Msg>, key: str, label: str, msg: Msg, fill: bool, h: f32) {
+    button_any(mut v, key, label, msg, fill, h, 22.0, ui.Style {
+        bg: .Some(solid(INK)), hover_bg: .Some(solid(0x3A3028u32)), pressed_bg: .Some(solid(0x0F0C0Au32)),
+        color: .Some(solid(WHITE_CELL)), font: font_center(15.0, ui.FACE_SEMIBOLD), radius: 12.0, pad: ui.Insets.zero(),
+    })
+}
+
+/// Tomato button with paper text: the warm "let's go" action.
+pub fn button_accent(mut v: ui.View<Msg>, key: str, label: str, msg: Msg, fill: bool, h: f32) {
+    button_any(mut v, key, label, msg, fill, h, 22.0, ui.Style {
+        bg: .Some(solid(TOMATO)), hover_bg: .Some(solid(0xB03C1Fu32)), pressed_bg: .Some(solid(0x8F2E16u32)),
+        color: .Some(solid(WHITE_CELL)), font: font_center(15.0, ui.FACE_SEMIBOLD), radius: 12.0, pad: ui.Insets.zero(),
+    })
+}
+
+/// Paper button with a hairline border. At dialog height it matches the filled button beside it.
+pub fn button_secondary(mut v: ui.View<Msg>, key: str, label: str, msg: Msg, fill: bool, h: f32) {
+    let paired = h >= 46.0
+    button_any(mut v, key, label, msg, fill, h, 14.0, ui.Style {
+        bg: .Some(solid(CARD)), hover_bg: .Some(solid(HOVER)), pressed_bg: .Some(solid(0xEBE1D1u32)),
+        border_w: 1.0, border: .Some(solid(LINE)), hover_border: .Some(solid(LINE_HOVER)),
+        color: .Some(solid(INK)), font: if paired { font_center(15.0, ui.FACE_SEMIBOLD) } else { font_center(14.0, ui.FACE_MEDIUM) },
+        radius: if paired { 12.0 } else { 10.0 }, pad: ui.Insets.zero(),
+    })
+}
+
+/// Quiet text button with a paper hover.
+pub fn button_ghost(mut v: ui.View<Msg>, key: str, label: str, msg: Msg, fill: bool, h: f32) {
+    button_any(mut v, key, label, msg, fill, h, 12.0, ui.Style {
+        bg: .Some(col(PAPER, 0.0)), hover_bg: .Some(solid(PAPER_DEEP)), pressed_bg: .Some(solid(LINE)),
+        color: .Some(solid(INK_SOFT)), font: font_center(14.0, ui.FACE_MEDIUM), radius: 10.0, pad: ui.Insets.zero(),
+    })
+}
+
+/// A square chevron button (previous / next clue).
+pub fn button_chevron(mut v: ui.View<Msg>, key: str, glyph: str, msg: Msg, size: f32) {
+    let st = v.style(ui.Style {
+        bg: .Some(col(PAPER, 0.0)), hover_bg: .Some(solid(PAPER_DEEP)), pressed_bg: .Some(solid(LINE)),
+        color: .Some(solid(INK_SOFT)), font: font_center(24.0, ui.FACE_MEDIUM), radius: 10.0, pad: ui.Insets.zero(),
+    })
+    v.button_box(key, glyph, .Fixed { pt: size }, .Fixed { pt: size }, st, msg)
+}
+
+/// A small uppercase status tag.
+pub fn tag(mut v: ui.View<Msg>, key: str, label: str, bg: u32, ink: u32) {
+    let w = (text_w(label, 11.0, FACE_CAPS) + 18.0).ceil()
+    let st = v.style(ui.Style { bg: .Some(solid(bg)), radius: 11.0 })
+    v.col(key, ui.Box { w: .Fixed { pt: w }, h: .Fixed { pt: 22.0 }, align: .Center, justify: .Center, style: st }, |mut v| {
+        line_center(mut v, "t", label, 11.0, FACE_CAPS, ink, 22.0)
+    })
+}
